@@ -36,11 +36,17 @@ test('S3-005 preserves all official obligations and admits only the reviewed sou
   const annual = sourceCollections(bundle, 'A').find(item => item.id === setId);
   assert(annual);
   assert.equal(official.records.length, 80);
+  assert.deepEqual(held, []);
+  assert.equal(annual.questionRefs.length, 80);
   assert.deepEqual(sourceScope.filter(id => id.startsWith(`${collection}-`)), official.records.map(row => `${collection}-${row.number}`));
   assert.deepEqual(annual.questionRefs.map(ref => ref.questionId), published.map(row => originalId(row.number)));
   const questions = new Map(bundle.questions.map(question => [question.id, question]));
   const mix = bundle.sets.find(set => set.id === 'set-mix-a');
   assert(mix);
+  assert.deepEqual(annual.questionRefs
+    .map(ref => questions.get(ref.questionId)!)
+    .filter(question => question.origin.kind === 'official_adaptation')
+    .map(question => question.id), [originalId(40), originalId(55)]);
   for (const row of published) {
     const original = questions.get(originalId(row.number));
     assert(original);
@@ -80,6 +86,14 @@ test('S3-005 uses its year and period, the admitted count and the official 150-m
   const afternoonAvailable = sourceScope.some(id => id.startsWith('2015h27a-fe-pm-') && !Object.hasOwn(sourceExclusions, id));
   assert.deepEqual(menuSubjectOptions(group).map(option => [option.title, option.available]),
     [['旧制度・午前', true], ['旧制度・午後', afternoonAvailable]]);
+  const annual = group.collections.find(collection => collection.id === setId);
+  assert(annual);
+  const practice = bundle.exams.find(exam => exam.mode === 'practice' &&
+    annual.examConfigRefs.some(ref => ref.id === exam.id && ref.revision === exam.revision));
+  assert(practice);
+  assert.equal(practice.questionCount, 80);
+  assert.equal(practice.timeLimitSeconds, 9000);
+  assert.equal(practice.practiceScope, 'public_subset');
   const profile = mixProfile(bundle, config('mix'));
   assert.deepEqual(profile.quota, Object.fromEntries(['technology', 'management', 'strategy'].map(area =>
     [area, published.filter(row => row.officialArea === area).length])));
@@ -185,4 +199,39 @@ test('2015秋午前問40の固定改変版を原問番号で検索・保存で�
   await assert.rejects(validateBundle(bundle), {
     code: 'SOURCE_INHERITANCE', message: /年度別の改変版では公式冊子の同じ原問番号・ページ/,
   });
+});
+
+test('2015秋午前問55は公式出典と正答を保持した固定改変版を原問番号で利用できる', () => {
+  const bundle = fixture();
+  const original = bundle.questions.find(question => question.id === originalId(55));
+  assert(original);
+  assert.equal(original.origin.kind, 'official_adaptation');
+  assert.equal(original.origin.isModified, true);
+  assert.equal(original.origin.modificationBasis, 'official_source');
+  assert.deepEqual(original.origin.derivedFrom, []);
+  assert.equal(original.origin.changes[0].affectsAnswer, false);
+  assert.equal(original.choiceShuffleAllowed, false);
+  assert.deepEqual(original.assetRefs, []);
+  assert.equal(displayQuestionNumber(original, 0), '55');
+
+  const [paper] = original.origin.sourceRefs;
+  const [answer] = original.correctAnswer.attribution.sourceRefs;
+  assert.deepEqual([paper.sourceId, paper.locator.page, paper.locator.questionNumber],
+    [`source-ipa-${collection}-qs`, 24, '55']);
+  assert.equal(original.correctAnswer.attribution.origin, 'official');
+  assert.deepEqual([answer.sourceId, answer.locator.page, answer.locator.questionNumber],
+    [`source-ipa-${collection}-ans`, 1, '55']);
+  assert.equal(bundle.sources.find(source => source.id === paper.sourceId)?.sha256, official.questionPaperSHA256);
+  assert.equal(bundle.sources.find(source => source.id === answer.sourceId)?.sha256, official.answerPaperSHA256);
+  const row = official.records.find(item => item.number === 55);
+  assert(row && row.officialKey === 'イ');
+  const correctIndex = original.choices.findIndex(choice => choice.id === original.correctAnswer.choiceId);
+  assert.equal('アイウエ'[correctIndex], row.officialKey);
+
+  const { base, template } = bookmarkTemplate(bundle, refOf(original));
+  assert.deepEqual(base.origin.derivedFrom, [refOf(original)]);
+  assert.deepEqual(base.origin.sourceRefs, original.origin.sourceRefs);
+  assert.deepEqual(template.referenceParameters.values, [1]);
+  assert.equal(base.choices.findIndex(choice => choice.id === base.correctAnswer.choiceId), correctIndex);
+  assert.equal(materialPages(original).filter(page => page.commonReference).length, 2);
 });

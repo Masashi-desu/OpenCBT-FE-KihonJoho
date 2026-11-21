@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import type { Block, Bundle } from '../../../src/core/types';
 import { Content } from '../../../src/ui/Content';
 import type { GeneratedBody } from '../../../src/core/generators/definition';
-import { legacy2015AutumnAm5480Definitions as definitions } from '../../../src/core/generators/legacy-2015-autumn-am-54-80';
+import { legacy2015AutumnAm5480ReprintDefinitions as definitions } from '../../../src/core/generators/legacy-2015-autumn-am-54-80';
 import { historicalReview, knowledgeReview, reviewedWordingPins, roiReview } from '../../fixtures/legacy-2015-autumn-am-54-80-knowledge-review';
 import originals from '../../fixtures/legacy-2015-autumn-am-54-80-source-review.json';
 

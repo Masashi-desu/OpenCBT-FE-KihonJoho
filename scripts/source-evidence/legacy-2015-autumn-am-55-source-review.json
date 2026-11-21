@@ -1,0 +1,36 @@
+{
+  "collectionId": "2015h27a-fe-am",
+  "checkedOn": "2026-11-21",
+  "question": {
+    "number": 55,
+    "page": 24,
+    "answer": "イ",
+    "area": "management",
+    "questionPaper": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gxj0-att/2015h27a_fe_am_qs.pdf",
+    "questionPaperSHA256": "d9e1e4ae74f5d1736ab67339637c6ce32a3f50ec7cced76b532489a48e5a0df5",
+    "answerPaper": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gxj0-att/2015h27a_fe_am_ans.pdf",
+    "answerPaperSHA256": "326e6dd325ba0b9ae3ce9e3585d82d3cade0186edc44f24d3be088995c9d13d4"
+  },
+  "materialReview": {
+    "classification": "official_adaptation",
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "adaptation": "IPA公開問題の問55を直接参照する。ローカルサービスデスクの特徴を四肢から選ぶ形式、選択肢の役割と順序、公式正答イを維持し、日本語の説明を独立に記述した。出典・原問番号・改変を表示する。",
+    "thirdPartyBoundary": "ITIL 2011の著作物に含まれる具体的な定義文・既存の訳文・原図や、IPA冊子の問55画像・転載altは配布しない。調査した資料は分類に関する事実の確認に限った。",
+    "additionalMaterials": "問55固有の図表・注記はない。共通表記p.2のITIL 2011 editionの指定およびp.3の論理回路表記を既存の構造化表示で参照できる。"
+  },
+  "independentReferences": [
+    {
+      "label": "分類",
+      "review": "集中型は受付担当を一つ又は少数の場所に集める。ローカル型は利用者の近くで応対する。バーチャル型は離れた担当者が一つの窓口として案内する。運営上の中央統括だけではこれらの配置は決まらない。",
+      "url": "https://itsmf.cz/wp/wp-content/uploads/2017/08/itSMF_An_Introductory_Overview_of_ITIL_V3_2011.pdf",
+      "locator": "itSMFのITIL 2011概説、印刷p.46–47、7.4.1"
+    },
+    {
+      "label": "発行版",
+      "review": "2011年版の原著で三つの配置を照合した。重要利用者への専任担当はローカル型の採用理由の例であり、必須条件に加えない。",
+      "url": "https://books.google.com/books/about/ITIL_Service_Operation.html?id=w382YAAACAAJ",
+      "locator": "Cabinet Office / The Stationery Office, ITIL Service Operation (2011), 6.3.3.1–3"
+    }
+  ],
+  "generationReview": "三類型を本文で切り替える3入力を使い、全入力で四肢の意味、順序、正答の一意性、解説、不正入力を独立テストで照合する。中央統括は全入力で誤答。基準入力1の正答はイ。"
+}

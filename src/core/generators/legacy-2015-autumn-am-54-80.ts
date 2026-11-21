@@ -1,9 +1,10 @@
 import { field, p, strings, variableNotes, type GenerationDefinition } from './definition';
+import { legacy2015AutumnAm55Definition } from './legacy-2015-autumn-am-55';
 import { legacy2015AutumnAm5480Knowledge as knowledge } from './legacy-2015-autumn-am-54-80-knowledge';
 import { legacy2015AutumnAm5480Source as source } from './legacy-2015-autumn-am-54-80-source';
 import { legacy2015AutumnAm5480Tables as tables } from './legacy-2015-autumn-am-54-80-tables';
 
-export const legacy2015AutumnAm5480Definitions: GenerationDefinition[] = Object.entries(source).map(([number, original]) => {
+export const legacy2015AutumnAm5480ReprintDefinitions: GenerationDefinition[] = Object.entries(source).map(([number, original]) => {
   const n = Number(number);
   const table = tables[n];
   const content = knowledge[n];
@@ -42,3 +43,8 @@ export const legacy2015AutumnAm5480Definitions: GenerationDefinition[] = Object.
     },
   };
 });
+
+export const legacy2015AutumnAm5480Definitions: readonly GenerationDefinition[] = [
+  ...legacy2015AutumnAm5480ReprintDefinitions,
+  legacy2015AutumnAm55Definition,
+].sort((left, right) => Number(left.source.split('-').at(-1)) - Number(right.source.split('-').at(-1)));

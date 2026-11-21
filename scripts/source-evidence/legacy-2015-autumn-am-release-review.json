@@ -3,7 +3,7 @@
   "taskId": "S3-005",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -60,6 +60,7 @@
     52,
     53,
     54,
+    55,
     56,
     57,
     58,
@@ -86,36 +87,29 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 55,
-      "reason": "ITIL 2011のサービスデスク組織に関する具体的表現の由来と、転載・改変の利用条件を確認中。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "d9e1e4ae74f5d1736ab67339637c6ce32a3f50ec7cced76b532489a48e5a0df5",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "scripts/source-evidence/legacy-2015-autumn-am-40-source-review.json",
-      "sha256": "81198bb4a6c1c3234f5e250759eaa32da863f44251967505248760d12b2cad6e",
-      "byteLength": 3521
+      "path": "scripts/source-evidence/legacy-2015-autumn-am-55-source-review.json",
+      "sha256": "510ab0a800a23e10b153c8a02378d2d992837cb4de48b55a1d1edeaf2e4382d8",
+      "byteLength": 2685
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/holds-92-next/p1-2015-am/local-focused.log",
-      "sha256": "2a31654d2e47508a3fbb0cc60a4c2eabd24b533769f56b692d3a86d69a2e4f62",
-      "byteLength": 479
+      "path": "output/source-review/holds-92-next/next-2015-autumn/independent.log",
+      "sha256": "5b159efc92269cfef33ae7575c502878c9b3ab609d2dd1a999b2ab29fca3c2d8",
+      "byteLength": 429
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/holds-92-next/p1-2015-am/local-app.json",
-      "sha256": "f0cf047f10ab5475b7d5fa138235063b232618e09b7644f499ab81e71f86d76d",
+      "path": "output/source-review/holds-92-next/next-2015-autumn/local-app.json",
+      "sha256": "b1fde7f1dde60c1a2de5d58a6f616dae4b287c79cc147f696a858763e99de300",
       "byteLength": 420
     }
   },
@@ -931,6 +925,21 @@
       ]
     },
     {
+      "number": 55,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2015-autumn-am/legacy-2015-autumn-am-55.test.ts",
+        "tests/content/2015-autumn-am/legacy-2015-autumn-am-integration.test.ts",
+        "tests/booklets/2015-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 56,
       "checks": {
         "transcription": "pass",
@@ -1315,6 +1324,17 @@
         "sha256": "2c3c0dcd0848c66ccd70b8dabbd76781011f61ac46af057ff8285eadd3167e37",
         "catalogSHA256": "820e2acb9574e16d39fc47c553fbaf2e2ade98501979083590c8ee3e54abf76d"
       }
+    },
+    {
+      "previouslyHeld": [
+        55
+      ],
+      "includedNumbers": [
+        55
+      ],
+      "officialQuestionPaperSHA256": "d9e1e4ae74f5d1736ab67339637c6ce32a3f50ec7cced76b532489a48e5a0df5",
+      "candidateCatalogSHA256": "b63f98076595725617efb48f25c820b07eb630aa96725b9c7b94bc87dcbfe859",
+      "verificationDate": "2026-11-21"
     }
   ]
 }
