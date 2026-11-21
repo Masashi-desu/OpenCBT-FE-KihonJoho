@@ -1,0 +1,34 @@
+{
+  "collectionId": "2015h27h-fe-am",
+  "checkedOn": "2026-11-21",
+  "question": {
+    "number": 66,
+    "page": 32,
+    "answer": "ウ",
+    "area": "strategy",
+    "questionPaper": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_fe_am_qs.pdf",
+    "questionPaperSHA256": "64a598d846041dbcf90b4646aef1407ac31173dc2f60c91ce5393e9019834f54",
+    "answerPaper": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000000f52-att/2015h27h_fe_am_ans.pdf",
+    "answerPaperSHA256": "c0c40c0860ba769528ad6db9cb8a0fda655878f860c64e97e02c0782ccd13c44"
+  },
+  "editionReview": "問の『共通フレーム』は同冊の物理p.2が共通フレーム2013と指定する。同じ表がJIS X 0160を2012年版と指定する。2012年度秋期問66の共通フレーム2007を流用しない。",
+  "materialReview": {
+    "classification": "official_adaptation",
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "boundary": "市販書の目的文、原問の選択肢、JIS又はISO/IEC/IEEEの規格本文、問66の原紙面及び文字起こしは収録しない。IPAの公開ガイダンスと規格の照合箇所は、活動や要求の対象を確かめるための参照とする。公開ガイダンスのCC BY-SA 2.1日本を市販本や規格本文に適用しない。",
+    "additionalMaterials": "問66固有の図表・注記はない。冊子共通p.2–3は既存の構造化された表記・論理回路図へ接続する。"
+  },
+  "roleReview": [
+    {"label": "ア", "section": "共通フレーム2013 2.2.3.1、業務要件の定義", "reason": "新しい業務の作業手順、入力と出力、責任と権限、業務上のルール・制約は利用する業務の要件。"},
+    {"label": "イ", "section": "同2.2.3.1、機能要件及び非機能要件", "reason": "業務を実現するシステム機能に加え、実装に先立つ開発・運用・復旧時間の条件を定める。業務の責任分担のみを扱うアとは定義対象が異なる。"},
+    {"label": "ウ", "section": "同2.1.1、企画プロセスのシステム化構想立案", "reason": "事業目的に照らし経営上の要望や、ITで改善する必要のある現行業務の課題を決める。選択肢のうちこの役割が企画に該当する。"},
+    {"label": "エ", "section": "同2.4.2.1.1、ISO/IEC 12207:2008 7.1.2.3.1.1", "reason": "当該ソフトウェア品目の機能・能力、稼働環境、外部インタフェース、運用・保守に関わる条件が対象。システム全体の要求を並べる2012年度秋期のエとは異なる。"}
+  ],
+  "evidence": [
+    {"url": "https://www.ipa.go.jp/publish/qv6pgp000000107j-att/000062659.pdf", "locator": "IPAの共通フレーム2013 第3部ガイダンス、pp.9–16、2.1.1、2.2.3.1、2.4.2.1.1", "finding": "企画で扱う経営ニーズ・現行業務、要件定義で扱う業務の手順・制約と機能及び非機能、ソフトウェア品目の動作環境と外部インタフェースを照合。"},
+    {"url": "https://www.ipa.go.jp/archive/files/000029060.pdf", "locator": "IPAの共通フレーム2013に基づく調達管理ガイド試作版、要件定義プロセス2.2", "finding": "要件定義で発注者が扱う業務と機能・非機能の区分を照合。"},
+    {"url": "https://swehb.nasa.gov/download/attachments/16450347/12207-2008.pdf?api=v2", "locator": "ISO/IEC 12207:2008 / IEEE Std 12207-2008 p.59、7.1.2.3.1.1(a)(b)(d)", "finding": "ソフトウェア品目の機能・能力・動作環境、品目外との接続、運用・保守方法に関係する安全上の要件の対応を照合。規格本文と表を配布資料から除外する。"},
+    {"url": "https://www.ipa.go.jp/publish/secbooks20130304.html", "finding": "版・発行者と公開されたガイダンスの使用条件を確認。"}
+  ],
+  "generationReview": "ア・イは同じ要件定義プロセスの区分なので、いずれを問う場合も業務要件と、機能要件・非機能要件を設問で明示する。基準は企画のままでウ。二つの業務場面と四つの定義範囲を組み合わせ、原問順の四肢、真偽、正答、解説を全8入力で照合する。本文・選択肢とも独立事例として編集した。"
+}

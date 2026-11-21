@@ -4834,7 +4834,7 @@
       ]
     },
     "tests/booklets/2015-spring-am/content-contract.test.ts": {
-      "count": 79,
+      "count": 80,
       "scopes": [
         "2015-spring-am"
       ],
@@ -4917,7 +4917,8 @@
         "2015h27h-fe-am-79: baseline, source answer and 64 seeded parameter sets",
         "2015h27h-fe-am-80: baseline, source answer and 64 seeded parameter sets",
         "2015h27h-fe-am-56: baseline, source answer and 64 seeded parameter sets",
-        "2015h27h-fe-am-57: baseline, source answer and 64 seeded parameter sets"
+        "2015h27h-fe-am-57: baseline, source answer and 64 seeded parameter sets",
+        "2015h27h-fe-am-66: baseline, source answer and 64 seeded parameter sets"
       ]
     },
     "tests/booklets/2015-spring-am/open-ended-sessions.test.ts": {
@@ -5003,6 +5004,7 @@
           "question-ipa-2015h27h-fe-am-63",
           "question-ipa-2015h27h-fe-am-64",
           "question-ipa-2015h27h-fe-am-65",
+          "question-ipa-2015h27h-fe-am-66",
           "question-ipa-2015h27h-fe-am-67",
           "question-ipa-2015h27h-fe-am-68",
           "question-ipa-2015h27h-fe-am-69",
@@ -5084,6 +5086,7 @@
           "template-source-2015h27h-fe-am-63",
           "template-source-2015h27h-fe-am-64",
           "template-source-2015h27h-fe-am-65",
+          "template-source-2015h27h-fe-am-66",
           "template-source-2015h27h-fe-am-67",
           "template-source-2015h27h-fe-am-68",
           "template-source-2015h27h-fe-am-69",
@@ -5108,7 +5111,7 @@
         ]
       },
       "diagnostics": [
-        "2015-spring-am: 79 domains, 286 valid inputs, 1430 initial draws, 286 draws with complete prior history; current-format domains retain all five paths."
+        "2015-spring-am: 80 domains, 294 valid inputs, 1470 initial draws, 294 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2015-spring-pm/bookmarks.test.ts": {
@@ -11813,8 +11816,14 @@
         "2015-spring-am"
       ]
     },
+    "tests/content/2015-spring-am/legacy-2015-spring-am-66.test.ts": {
+      "scopes": [
+        "2015-spring-am"
+      ],
+      "count": 2
+    },
     "tests/content/2015-spring-am/legacy-2015-spring-am-integration.test.ts": {
-      "count": 6,
+      "count": 7,
       "scopes": [
         "2015-spring-am"
       ]

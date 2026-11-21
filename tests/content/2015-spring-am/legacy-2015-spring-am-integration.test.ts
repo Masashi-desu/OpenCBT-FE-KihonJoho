@@ -38,6 +38,8 @@ test('S3-007 preserves all official obligations and admits only the reviewed sou
   const annual = sourceCollections(bundle, 'A').find(item => item.id === setId);
   assert(annual);
   assert.equal(official.records.length, 80);
+  assert.deepEqual(held, []);
+  assert.equal(annual.questionRefs.length, 80);
   assert.deepEqual(sourceScope.filter(id => id.startsWith(`${collection}-`)), official.records.map(row => `${collection}-${row.number}`));
   assert.deepEqual(annual.questionRefs.map(ref => ref.questionId), published.map(row => originalId(row.number)));
   const questions = new Map(bundle.questions.map(question => [question.id, question]));
@@ -64,7 +66,7 @@ test('S3-007 preserves all official obligations and admits only the reviewed sou
   }
 });
 
-test('S3-007 refuses duplicate, foreign, unordered and held morning generator references', () => {
+test('S3-007 refuses duplicate, foreign, unordered and invalid morning generator references', () => {
   const entry = { scope: '2015-spring-am', booklet: spring2015MorningBooklet };
   assert.throws(() => validateMorningBookletExtensions([entry, entry]), /重複/);
   assert.throws(() => validateMorningBookletExtensions([{ ...entry, scope: '2015-autumn-am' }]), /対応が不正/);
@@ -74,13 +76,11 @@ test('S3-007 refuses duplicate, foreign, unordered and held morning generator re
   const identity = validateMorningBookletExtensions([{ scope: '2011-special-am', booklet: special }]);
   assert.equal(identity.get('2011h23tokubetsu-fe-am')?.period, '特別');
   const bundle = fixture();
-  const active = bundle.templates.find(template => template.id === `template-source-${collection}-1`);
+  const active = bundle.templates.find(template => template.id === 'template-source-' + collection + '-66');
   assert(active);
-  for (const number of held) {
-    const invalid = structuredClone(active);
-    invalid.generatorRef.id = `generator-source-${collection}-${number}`;
-    assert.throws(() => ensureStage3MorningGenerators({ ...bundle, templates: [invalid] }), /査読済み生成器/);
-  }
+  const invalid = structuredClone(active);
+  invalid.generatorRef.version = '0.0.0';
+  assert.throws(() => ensureStage3MorningGenerators({ ...bundle, templates: [invalid] }), /査読済み生成器/);
 });
 
 test('S3-007 uses its year and period, the admitted count and the official 150-minute limit in both modes', () => {
@@ -91,6 +91,13 @@ test('S3-007 uses its year and period, the admitted count and the official 150-m
   const afternoonAvailable = sourceScope.some(id => id.startsWith('2015h27h-fe-pm-') && !Object.hasOwn(sourceExclusions, id));
   assert.deepEqual(menuSubjectOptions(group).map(option => [option.title, option.available]),
     [['旧制度・午前', true], ['旧制度・午後', afternoonAvailable]]);
+  const annual = group.collections.find(collection => collection.id === setId);
+  assert(annual);
+  const exams = annual.examConfigRefs.map(ref =>
+    bundle.exams.find(exam => exam.id === ref.id && exam.revision === ref.revision));
+  assert.deepEqual(exams.map(exam => [exam?.mode, exam?.questionCount]), [['study', 80], ['practice', 80]]);
+  assert.equal(exams[1]?.timeLimitSeconds, 9000);
+  assert.equal(exams[1]?.practiceScope, 'public_subset');
   const profile = mixProfile(bundle, config('mix'));
   assert.deepEqual(profile.quota, Object.fromEntries(['technology', 'management', 'strategy'].map(area =>
     [area, published.filter(row => row.officialArea === area).length])));
@@ -126,15 +133,22 @@ test('S3-007 original and mix practice preserve timing, answered choices and act
     assert.equal(run.issued.length, published.length);
     assert.equal(run.instances.length, kind === 'mix' ? published.length : 0);
     assert.equal(remaining(run, 101000), official.officialTimeLimitSeconds);
-    run = updateAnswer(run, run.issued[0].correctAnswer.choiceId, 102000);
+    const answeredIndex = kind === 'annual'
+      ? run.issued.findIndex(question => question.id === originalId(66)) : 0;
+    assert(answeredIndex >= 0);
+    run.session.currentIndex = answeredIndex;
+    const correctChoice = run.issued[answeredIndex].correctAnswer.choiceId;
+    assert(correctChoice);
+    run = updateAnswer(run, correctChoice, 102000);
     const saved = JSON.parse(JSON.stringify(run)) as Run;
     await validateRun(saved);
-    assert.equal(saved.session.entries[0].selectedChoiceId, run.issued[0].correctAnswer.choiceId);
+    assert.equal(saved.session.currentIndex, answeredIndex);
+    assert.equal(saved.session.entries[answeredIndex].selectedChoiceId, correctChoice);
     const completed = finishRun(saved, 'completed', 103000);
     await validateRun(completed);
-    assert.equal(completed.result?.total, published.length);
+    assert.equal(completed.result?.total, 80);
     assert.equal(completed.result?.correct, 1);
-    assert.equal(completed.result?.unanswered, published.length - 1);
+    assert.equal(completed.result?.unanswered, 79);
   }
 });
 
@@ -158,4 +172,45 @@ test('S3-007 places its own two common pages after the question, with the spring
   assert(html.includes('data-common-reference="2015h27h-fe-am-p3"'));
   assert.equal([...html.matchAll(/data-common-gate=/g)].length, 9);
   assert(html.includes('論理状態の反転又は否定'));
+});
+
+test('2015春午前問66は原問と公式正答を直接参照し、共通フレーム2013の固定改変を出題する', () => {
+  const bundle = fixture();
+  const original = bundle.questions.find(question => question.id === originalId(66));
+  assert(original);
+  assert.equal(original.origin.kind, 'official_adaptation');
+  assert.equal(original.origin.isModified, true);
+  assert.equal(original.origin.modificationBasis, 'official_source');
+  assert.deepEqual(original.origin.derivedFrom, []);
+  assert.equal(original.origin.changes[0].affectsAnswer, false);
+  assert.equal(original.choiceShuffleAllowed, false);
+  assert.deepEqual(original.assetRefs, []);
+  assert.equal(displayQuestionNumber(original, 0), '66');
+
+  const row = official.records.find(item => item.number === 66);
+  assert(row && row.officialKey === 'ウ');
+  assert.equal(original.learning.area, row.officialArea);
+  const [paper] = original.origin.sourceRefs;
+  const [answer] = original.correctAnswer.attribution.sourceRefs;
+  assert.deepEqual([paper.sourceId, paper.locator.page, paper.locator.questionNumber],
+    ['source-ipa-' + collection + '-qs', row.physicalPage, '66']);
+  assert.equal(original.correctAnswer.attribution.origin, 'official');
+  assert.deepEqual([answer.sourceId, answer.locator.page, answer.locator.questionNumber],
+    ['source-ipa-' + collection + '-ans', row.officialAnswerPage, '66']);
+  assert.equal(bundle.sources.find(source => source.id === paper.sourceId)?.sha256, official.questionPaperSHA256);
+  assert.equal(bundle.sources.find(source => source.id === answer.sourceId)?.sha256, official.answerPaperSHA256);
+  const correctIndex = original.choices.findIndex(choice => choice.id === original.correctAnswer.choiceId);
+  assert.equal('アイウエ'[correctIndex], row.officialKey);
+
+  const { base, template } = bookmarkTemplate(bundle, refOf(original));
+  assert.deepEqual(base.origin.derivedFrom, [refOf(original)]);
+  assert.deepEqual(base.origin.sourceRefs, original.origin.sourceRefs);
+  assert.deepEqual(template.referenceParameters.values, [0]);
+  assert.equal(base.choices.findIndex(choice => choice.id === base.correctAnswer.choiceId), correctIndex);
+  const common = materialPages(original).filter(page => page.commonReference);
+  assert.equal(common.length, 2);
+  const standards = common[0].content.blocks.find(block => block.type === 'table');
+  assert(standards?.type === 'table');
+  assert(standards.rows.some(row => row[0] === '共通フレーム' && row[1] === '共通フレーム 2013'));
+  assert(standards.rows.some(row => row[0] === 'JIS X 0160' && row[1] === 'JIS X 0160:2012'));
 });
