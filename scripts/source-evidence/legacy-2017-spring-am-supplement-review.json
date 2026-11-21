@@ -1,0 +1,50 @@
+{
+  "collectionId": "2017h29h-fe-am",
+  "questionPaperSHA256": "31e5bc9c556b3da1e38ad8defe3bd34791b345550c899510cb245c1e0b5a5156",
+  "evidence": {
+    "source": {
+      "path": "scripts/source-evidence/legacy-2017-spring-am-55-66-source-review.json",
+      "sha256": "f585432c890902998e3b9bc14517d617907c09933b71b9955d6cc1f2c633b485"
+    },
+    "independent": {
+      "path": "output/source-review/holds-92-next/next-2017-spring/independent.log",
+      "sha256": "b1330f7ebc8ed80c40426ab09623099df356e4a6f8c802acdcd99b8c58a8cdb5"
+    },
+    "app": {
+      "path": "output/source-review/holds-92-next/next-2017-spring/local-app.json",
+      "sha256": "f675861093b4f2b1bda139a9b94892b62dc13c954af963c50409f4bded4907f9"
+    }
+  },
+  "questions": [
+    {
+      "number": 55,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2017-spring-am/legacy-2017-spring-am-55-66.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2017-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 66,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2017-spring-am/legacy-2017-spring-am-55-66.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2017-spring-am/content-contract.test.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "collection": "2017h29h-fe-am",
+  "checkedOn": "2026-11-21",
+  "numberOfPublished": 80,
+  "donor": 54,
+  "common": false,
+  "questionPaper": {
+    "id": "source-ipa-2017h29h-fe-am-qs",
+    "sha256": "31e5bc9c556b3da1e38ad8defe3bd34791b345550c899510cb245c1e0b5a5156"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2017h29h-fe-am-ans",
+    "sha256": "7277f378b34a3b38abc1cba611bdbbc8f21332f842f3a69ff2ff9b83dc0cb5dd"
+  },
+  "questions": [
+    {
+      "number": 55,
+      "page": 28,
+      "area": "management",
+      "key": "ア",
+      "change": "四つの定型文を独立した受注サービス・教材配信の事例に差し替え、原問の説明を選ぶ方向と四肢の役割を保持する。基準は可用性を問い、正答はア。対象サービスと問う概念の組合せ全8入力を独立fixtureで検証する。",
+      "materialBoundary": "原画像と規格・書籍の定型文を収録せず、同じ判定を行う題材・本文・選択肢を独立編集した。",
+      "references": [
+        {
+          "key": "jipdec",
+          "publisher": "日本情報経済社会推進協会",
+          "title": "ITサービスマネジメントシステム新旧版箇条比較",
+          "section": "JIP-ITSMS111-2.0",
+          "url": "https://isms.jp/itsms/doc/JIP-ITSMS111-20.pdf",
+          "fact": "JIS Q 20000-1:2012に対応するサービスの定義と個別のプロセスの役割を確認する。"
+        },
+        {
+          "key": "jsa",
+          "publisher": "日本規格協会",
+          "title": "JIS Q 20000-1:2012 試読",
+          "section": "対応する国際規格",
+          "url": "https://webdesk.jsa.or.jp/preview/pre_jis_q_20000_001_000_2012_j_ed10_ch.pdf",
+          "fact": "ISO/IEC 20000-1:2011に対応する当時の規格版である。"
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "page": 32,
+      "area": "strategy",
+      "key": "イ",
+      "change": "企画、要件定義、システム開発、ソフトウェア実装、ハードウェア実装、保守の六つの文脈と、四肢の役割・順序を保持。基準は要件定義を問い、正答はイ。ロッカーと入場予約の場面を設定し、機器とソフトウェアを組み合わせるシステム方式設計と、ソフトウェアだけの構成・試験を区別する。対象システムと問うプロセスの全8入力を独立fixtureで検証する。",
+      "materialBoundary": "原画像と規格・書籍の定型文を収録せず、同じ判定を行う題材・本文・選択肢を独立編集した。",
+      "references": [
+        {
+          "key": "ipa",
+          "publisher": "独立行政法人情報処理推進機構",
+          "title": "共通フレーム2013 第3部ガイダンス",
+          "section": "第2章 2.1〜2.4",
+          "url": "https://www.ipa.go.jp/publish/qv6pgp000000107j-att/000062659.pdf",
+          "fact": "企画、要件定義、システム開発、ソフトウェア実装の活動の範囲を確認する。"
+        }
+      ]
+    }
+  ]
+}

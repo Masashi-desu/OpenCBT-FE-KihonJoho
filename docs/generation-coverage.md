@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3087件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2508問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3089件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2510問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -825,6 +825,7 @@
 | [旧午前問52 p.26](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=26) | generator-source-2017h29h-fe-am-52@3.2.0 | 見積方法。問う対象：0〜3（2） | 文章／4択 |
 | [旧午前問53 p.27](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=27) | generator-source-2017h29h-fe-am-53@3.7.0 | テスト消化件数と累積バグ件数の安定傾向。曲線の形状条件：0〜3（0） | 文章・図／4択 |
 | [旧午前問54 p.27](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=27) | generator-source-2017h29h-fe-am-54@3.2.0 | 進捗管理などに用いる図法。問う図法：0〜3（2） | 文章／4択 |
+| [旧午前問55 p.28](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=28) | generator-source-2017h29h-fe-am-55@3.2.0 | サービスマネジメントシステムの用語。サービスと問う用語：0〜7（0） | 文章／4択 |
 | [旧午前問56 p.28](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=28) | generator-source-2017h29h-fe-am-56@3.7.0 | 開発と運用の連携。情報共有の時期：0〜2（0）、運用テストへの開発支援：0〜1（0）、運用要件への参加：0〜1（1）、運用テストと引渡しの共同確認：0〜1（0） | 文章／4択 |
 | [旧午前問57 p.29](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=29) | generator-source-2017h29h-fe-am-57@3.2.0 | ITサービスマネジメントの活動。問う管理活動：0〜3（3） | 文章／4択 |
 | [旧午前問58 p.29](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=29) | generator-source-2017h29h-fe-am-58@3.7.0 | 監査報告書原案の意見交換。取組1の実条件：0〜2（0）、取組2の実条件：0〜1（0）、取組3の実条件：0〜1（1）、取組4の実条件：0〜1（0） | 文章／4択 |
@@ -835,6 +836,7 @@
 | [旧午前問63 p.31](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=31) | generator-source-2017h29h-fe-am-63@3.7.0 | ホスティングサービスの特徴。運用と提供形態の実条件：0〜3（0） | 文章／4択 |
 | [旧午前問64 p.31](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=31) | generator-source-2017h29h-fe-am-64@3.7.0 | BYODの所有区分と管理条件。所有者と業務用途の実条件：0〜3（0） | 文章／4択 |
 | [旧午前問65 p.31](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=31) | generator-source-2017h29h-fe-am-65@3.7.0 | 非機能要件の定義で行う作業。開発条件と業務機能の状況：0〜4（0） | 文章／4択 |
+| [旧午前問66 p.32](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=32) | generator-source-2017h29h-fe-am-66@3.2.0 | システム開発のライフサイクルプロセス。対象システムと問うプロセス：0〜7（0） | 文章／4択 |
 | [旧午前問67 p.32](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=32) | generator-source-2017h29h-fe-am-67@3.2.0 | 経営の概念。問う対象：0〜3（0） | 文章／4択 |
 | [旧午前問68 p.32](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=32) | generator-source-2017h29h-fe-am-68@3.2.0 | 競争上のポジションと基本戦略。競争上のポジション：0〜3（2） | 文章／4択 |
 | [旧午前問69 p.33](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf#page=33) | generator-source-2017h29h-fe-am-69@3.2.0 | アンゾフの成長マトリクス。市場と製品の組合せ：0〜3（0） | 文章／4択 |
