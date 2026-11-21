@@ -4,7 +4,7 @@ import {createElement as h} from 'react';
 import {renderToStaticMarkup as render} from 'react-dom/server';
 import type {Block,Scene} from '../../../src/core/types';
 import type {GeneratedBody} from '../../../src/core/generators/definition';
-import {legacy2016SpringAm5780Definitions as definitions} from '../../../src/core/generators/legacy-2016-spring-am-57-80';
+import {legacy2016SpringAm5780Definitions} from '../../../src/core/generators/legacy-2016-spring-am-57-80';
 import {Legacy2016SpringAm5780Figures} from '../../../src/ui/Legacy2016SpringAm5780Figures';
 import {spring2016Am5780Knowledge as knowledge} from '../../fixtures/legacy-2016-spring-am-57-80-oracle';
 import facts from '../../fixtures/legacy-2016-spring-am-57-80-review.json';
@@ -93,6 +93,8 @@ function inspectPareto(markup:string){
  let sum=0;const cumulative=points.length===heights.length+1&&points.every(([x,y],i)=>{if(i)sum+=heights[i-1];return Math.abs(x-(25+48*i))<epsilon&&Math.abs(192-y-sum)<epsilon;});
  return descending&&cumulative;
 }
+
+const definitions = legacy2016SpringAm5780Definitions.filter(definition => facts.questions.some(question => question.source === definition.source));
 
 test('source57–80 keeps all24 dispositions, 23 candidate originals, complete original wording and official answers',()=>{
  assert.deepEqual([...facts.questions.map(q=>q.number),...facts.held.map(q=>q.number)].sort((a,b)=>a-b),Array.from({length:24},(_,i)=>57+i));

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fixture } from "../fixtures";
+import { expectedPublishedQuestionCount } from "../helpers/published-source-scope";
 import { refOf, type Selection } from "../../src/core/types";
 import { menuSourceGroups, menuSourceGroup, chooseMenuSourceGroup, menuSubjectOptions, menuSubjectNotice, patchMenuSelection } from "../../src/core/menu-selection";
 import { sourceCollections } from "../../src/core/source-collections";
@@ -131,15 +132,23 @@ test("legacy menu choices group AM/PM by year and period while issuing each exac
   // choices are grouped; spring, autumn and special exams remain separate.
   const actualBooklets = legacy.filter(group => !synthetic.includes(group));
   assert.equal(actualBooklets.length, 8);
-  assert.deepEqual(actualBooklets.map(group => [group.year, group.period, group.collections[0].questionRefs.length]), [
-    [2019, "秋期", 78], [2019, "春期", 77], [2018, "秋期", 78], [2018, "春期", 77], [2017, "秋期", 79], [2017, "春期", 78], [2016, "秋期", 78], [2016, "春期", 77],
-  ]);
+  const editions = [
+    [2019, "秋期", "2019r01a-fe"], [2019, "春期", "2019h31h-fe"],
+    [2018, "秋期", "2018h30a-fe"], [2018, "春期", "2018h30h-fe"],
+    [2017, "秋期", "2017h29a-fe"], [2017, "春期", "2017h29h-fe"],
+    [2016, "秋期", "2016h28a-fe"], [2016, "春期", "2016h28h-fe"],
+  ] as const;
+  assert.deepEqual(
+    actualBooklets.map(group => [group.year, group.period, ...group.collections.map(set => set.questionRefs.length)]),
+    editions.map(([year, period, paper]) => [
+      year, period, expectedPublishedQuestionCount(`${paper}-am`), expectedPublishedQuestionCount(`${paper}-pm`),
+    ]),
+  );
   const pairedBooklets=actualBooklets.filter(group=>group.collections.length===2);
   assert.equal(pairedBooklets.length,8);
   for (const group of pairedBooklets) {
     const [morning, afternoon] = group.collections;
     assert.deepEqual(group.timeSlots, { A: "午前", B: "午後" });
-    assert.equal(afternoon.questionRefs.length, 13);
     assert.deepEqual(menuSubjectOptions(group).map(o => [o.subject, o.title, o.available]), [
       ["A", "旧制度・午前", true], ["B", "旧制度・午後", true],
     ]);

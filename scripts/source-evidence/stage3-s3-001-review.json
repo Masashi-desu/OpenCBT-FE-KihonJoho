@@ -72,6 +72,7 @@
     63,
     64,
     65,
+    66,
     67,
     68,
     69,
@@ -99,33 +100,30 @@
       "reason": "インシデント等の記録に関する規格要求の具体的表現の用途別利用条件を未確認",
       "status": "material_conditions_unconfirmed",
       "bodyPublished": false
-    },
-    {
-      "number": 66,
-      "reason": "グリーン購入の具体的表現の出自・GPN等の第三者部分に適用する利用条件を未確認。後年の政府資料のPDLだけで原問題の権利を確認済みにしない",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
     }
   ],
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-001-2016-spring-am/root-final/material-result.json",
-      "sha256": "e22e445d8a87be942811c2ae95927f0af1464d1b5bd79abfd09e43d480fe0a05"
+      "path": "scripts/source-evidence/legacy-2016-spring-am-66-source-review.json",
+      "sha256": "68288898b088e6af4522d96488accebf7715509bdad5db99aacfbd6738429813",
+      "byteLength": 1221
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-001-2016-spring-am/root-final/independent-result.json",
-      "sha256": "06e634ba28b1fb559ffc008698f708db3dfca2d37a646a4984e0df137beea3ee"
+      "path": "output/source-review/holds-92-next/p3-2016-am/independent.log",
+      "sha256": "08c8a76a19a5d00ae7953b65d1ad460c9c680f6eea6ed81c72469148a7fa611b",
+      "byteLength": 414
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-001-2016-spring-am/root-final/normal-app-result.json",
-      "sha256": "e63fd7aed2fd1aeaa40511d59936f0be1d1a3b9127afc2674fe9d471611d4ac7"
+      "path": "output/source-review/holds-92-next/p3-2016-am/local-app.json",
+      "sha256": "89f179051810249dd5377d9446acb09b0bd2170f86f6e298e2e8d8d8987883ca",
+      "byteLength": 420
     }
   },
   "questions": [
@@ -1009,6 +1007,21 @@
       "testFiles": [
         "tests/legacy-2016-spring-am-57-80.test.ts",
         "tests/stage3-2016-spring-am-integration.test.ts"
+      ]
+    },
+    {
+      "number": 66,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2016-spring-am/legacy-2016-spring-am-66.test.ts",
+        "tests/content/2016-spring-am/stage3-2016-spring-am-integration.test.ts",
+        "tests/booklets/2016-spring-am/content-contract.test.ts"
       ]
     },
     {

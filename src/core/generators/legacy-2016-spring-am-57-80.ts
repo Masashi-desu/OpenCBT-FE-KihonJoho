@@ -1,3 +1,4 @@
+import { legacy2016SpringAm66Definition } from './legacy-2016-spring-am-66';
 import {field,p,strings,figure,list,variableNotes,type GenerationDefinition,type GeneratedBody} from './definition';
 import sourceRows from './legacy-2016-spring-am-57-80-sources.json';
 import {spring2016Am5780FigureAlt, spring2016Am5780Profiles, spring2016ParetoDomains} from './legacy-2016-spring-am-57-80-figures';
@@ -155,4 +156,7 @@ function build(number:number,caseIndex:number):GeneratedBody{
  if(number===69){const block=figure(spring2016Am5780Profiles.ppm,[0],'事業のマトリックス',spring2016Am5780FigureAlt(spring2016Am5780Profiles.ppm,[0]));if(block.type!=='diagram')throw Error('SOURCE_FORMAT');prompt.push({...block,captionPresentation:'accessible'});}
  return{prompt,choices:strings(row.choices),correctIndex:row.answer,explanation:row.explanation};
 }
-export const legacy2016SpringAm5780Definitions:GenerationDefinition[]=sourceRows.map(src=>({source:`2016h28h-fe-am-${src.number}`,title:src.title,sourceAnswer:src.officialKey,version:'3.2.0',reference:[0],fields:[field('caseIndex',0,src.number===77?spring2016ParetoDomains.length-1:3)],...(src.number===77?{answerVariation:'fixed' as const}:{}),notes:variableNotes+' 原基準はcaseIndex=0。有限候補の実際の条件・対象・全選択肢を同時に確定する。知識の選択肢は独立した資料と全択真偽を査読し，名称・位置だけを変えたものを意味容量に数えない。数値計算，丸め，原にない解法補助表は追加しない。'+src.notes,build:v=>{if(v.length!==1)throw Error('PARAMETER_CONSTRAINT');return build(src.number,v[0]);}}));
+const originalMaterialDefinitions: GenerationDefinition[] = sourceRows.map(src=>({source:`2016h28h-fe-am-${src.number}`,title:src.title,sourceAnswer:src.officialKey,version:'3.2.0',reference:[0],fields:[field('caseIndex',0,src.number===77?spring2016ParetoDomains.length-1:3)],...(src.number===77?{answerVariation:'fixed' as const}:{}),notes:variableNotes+' 原基準はcaseIndex=0。有限候補の実際の条件・対象・全選択肢を同時に確定する。知識の選択肢は独立した資料と全択真偽を査読し，名称・位置だけを変えたものを意味容量に数えない。数値計算，丸め，原にない解法補助表は追加しない。'+src.notes,build:v=>{if(v.length!==1)throw Error('PARAMETER_CONSTRAINT');return build(src.number,v[0]);}}));
+
+export const legacy2016SpringAm5780Definitions = [...originalMaterialDefinitions, legacy2016SpringAm66Definition]
+  .sort((left, right) => Number(left.source.split('-').at(-1)) - Number(right.source.split('-').at(-1)));
