@@ -30,10 +30,11 @@ import { materialPages } from '../../../src/ui/MaterialViewer';
 import { questionStudyTerms } from '../../../src/core/study-terms';
 import { refKey, refOf, type Selection, type Run } from '../../../src/core/types';
 
+const heldQuestions: readonly { number: number }[] = review.held;
 const bundle=readDistributionBundle();
 await validateBundle(bundle);
 const collection='2016h28h-fe-am',id='set-annual-'+collection;
-const expected=Array.from({length:80},(_,i)=>i+1).filter(n=>![46,56].includes(n));
+const expected=Array.from({length:80},(_,i)=>i+1);
 const annual=sourceCollections(bundle,'A').find(s=>s.id===id)!;
 assert(annual,'S3-001 must be admitted in the complete actual distribution; no reduced candidate fallback');
 const byRef=new Map(bundle.questions.map(q=>[refKey(refOf(q)),q]));
@@ -49,20 +50,20 @@ test('S3-001 release admission requires the recorded source, independent and rea
     assert.equal(gate.status,'pass');assert(gate.evidence && typeof gate.evidence==='object');
     const e=gate.evidence as {path?:unknown;sha256?:unknown};assert.equal(typeof e.path,'string');assert.match(String(e.sha256),/^[a-f0-9]{64}$/);
   }
-  assert.equal(review.questions.length,78);assert(review.questions.every(q=>Object.values(q.checks).every(c=>c==='pass')&&q.testFiles.length>0));
-  assert.equal(review.wholeScopeReady,false);assert.equal(review.held.length,2);
+  assert.equal(review.questions.length,80);assert(review.questions.every(q=>Object.values(q.checks).every(c=>c==='pass')&&q.testFiles.length>0));
+  assert.equal(review.wholeScopeReady,true);assert.equal(review.held.length,0);
 });
 
-test('S3-001 retains all80 obligations and publishes exactly78 source/base/generator pairs, with both material holds absent',async()=>{
+test('S3-001 retains all80 obligations and publishes exactly80 source/base/generator pairs, with unreviewed source images excluded',async()=>{
   assert.equal(review.expectedTotal,80);assert.deepEqual(review.includedNumbers,expected);
-  assert.deepEqual(review.held.map(h=>h.number),[46,56]);
-  assert(review.held.every(h=>h.reason.length>10 && !h.bodyPublished));assert.equal(review.wholeScopeReady,false);
-  assert.equal(expected.length,78);assert.deepEqual(annual.questionRefs.map(r=>sourceNumber(byRef.get(refKey(r))!)),expected);
+  assert.deepEqual(review.held,[]);assert.equal(review.wholeScopeReady,true);
+  assert.equal(expected.length,80);assert.deepEqual(annual.questionRefs.map(r=>sourceNumber(byRef.get(refKey(r))!)),expected);
   assert.deepEqual(stage3MorningDefinitions.map(d=>Number(d.source.split('-').at(-1))),expected);
   for(const n of expected){
     const original=originalsById.get(`question-ipa-${collection}-${n}`)!;
-    assert.equal(original.origin.kind,n===66?'official_adaptation':'official_reprint');
-    if(n===66) assert.deepEqual(original.assetRefs,[]);assert.equal(original.learning.area,answers.questions[n-1].area);
+    const adapted = [46,56,66].includes(n);
+    assert.equal(original.origin.kind,adapted?'official_adaptation':'official_reprint');
+    if(adapted) assert.deepEqual(original.assetRefs,[]);assert.equal(original.learning.area,answers.questions[n-1].area);
     assert.equal(original.correctAnswer.choiceId,original.choices['アイウエ'.indexOf(answers.questions[n-1].key)].id);
     const {base,template}=bookmarkTemplate(bundle,refOf(original),coverage);
     for(const q of [original,base]){const pages=materialPages(q);assert.deepEqual(pages[0].content.blocks,q.prompt.blocks);assert.equal(pages.filter(p=>p.commonReference).length,2);}
@@ -73,7 +74,7 @@ test('S3-001 retains all80 obligations and publishes exactly78 source/base/gener
     assert(original.contexts.some(c=>c.content.attribution.sourceRefs.some(r=>r.locator.page===3)));
     for(const assetId of original.assetRefs){const a=bundle.assets.find(a=>a.id===assetId)!;const bytes=fs.readFileSync('public/data/'+a.path);assert.equal(await sha256(bytes),a.sha256);assert.equal(bytes.length,a.byteLength);assert(a.alt.length>30);}
   }
-  for(const held of review.held){
+  for(const held of heldQuestions){
     for(const prefix of ['question-ipa-','question-template-source-'])assert(!bundle.questions.some(q=>q.id===prefix+collection+'-'+held.number));
     assert(!bundle.templates.some(t=>t.id==='template-source-'+collection+'-'+held.number));
     assert(!bundle.assets.some(a=>a.id==='asset-ipa-'+collection+'-'+held.number));
@@ -95,18 +96,18 @@ test('S3-001 morning remains selectable while its same-period afternoon follows 
   }
 });
 
-test('S3-001 uses78 admitted questions, official150 minutes and independently fixed49/10/19 area counts',()=>{
-  const p=mixProfile(bundle,select('mix'));assert.equal(p.publicCount,78);assert.equal(p.questionCount,78);assert.equal(p.fullCount,undefined);
-  assert.deepEqual(p.quota,{technology:49,management:10,strategy:19});assert.equal(p.timeLimitSeconds,9000);
+test('S3-001 uses80 admitted questions, official150 minutes and independently fixed50/11/19 area counts',()=>{
+  const p=mixProfile(bundle,select('mix'));assert.equal(p.publicCount,80);assert.equal(p.questionCount,80);assert.equal(p.fullCount,undefined);
+  assert.deepEqual(p.quota,{technology:50,management:11,strategy:19});assert.equal(p.timeLimitSeconds,9000);
   assert.throws(()=>mixProfile(bundle,{...select('mix'),size:'full'}),{code:'PROFILE_SCOPE'});
-  for(const kind of ['annual','mix'] as const){const selected=selectQuestions(bundle,select(kind),a=>a);assert.equal(selected.questions.length,78);assert.equal(selected.exam.questionCount,78);assert.equal(selected.exam.timeLimitSeconds,9000);assert.equal(selected.exam.practiceScope,'public_subset');}
+  for(const kind of ['annual','mix'] as const){const selected=selectQuestions(bundle,select(kind),a=>a);assert.equal(selected.questions.length,80);assert.equal(selected.exam.questionCount,80);assert.equal(selected.exam.timeLimitSeconds,9000);assert.equal(selected.exam.practiceScope,'public_subset');}
 });
 
-test('S3-001 search and bookmarks expose all78 originals, preserve source numbers after gaps and never expose held questions',()=>{
+test('S3-001 search and bookmarks expose all80 originals, preserve source numbers after gaps and never expose held questions',()=>{
   const own=new Set(expected.map(n=>'question-ipa-'+collection+'-'+n));
   assert.deepEqual(searchableQuestions(bundle).filter(q=>own.has(q.id)).map(q=>q.id).sort(),[...own].sort());
   const docs=questionSearchDocuments(bundle),found=findSearchDocuments(docs,{...emptySearch,year:2016,subject:'A',kind:'question'});
-  assert.equal(docs.filter(d=>own.has(d.question.id)).length,78);assert.equal(found.filter(d=>own.has(d.question.id)).length,78);
+  assert.equal(docs.filter(d=>own.has(d.question.id)).length,80);assert.equal(found.filter(d=>own.has(d.question.id)).length,80);
   for(const n of [1,47,57,60,61,63,64,67,80]){
     const original=originalsById.get('question-ipa-'+collection+'-'+n)!;
     assert.match(sourceQuestionLabel(original),new RegExp('問'+n+'$'));assert.equal(displayQuestionNumber(original,0),String(n));
@@ -114,25 +115,25 @@ test('S3-001 search and bookmarks expose all78 originals, preserve source number
     assert.deepEqual(makeBookmark(bundle,refOf(base),100000),mark);
     assert.deepEqual(selectQuestions(bundle,bookmarkGroupSelection([mark]),a=>a).set.questionRefs,[refOf(base)]);
   }
-  for(const held of review.held)assert(!docs.some(d=>d.question.id==='question-ipa-'+collection+'-'+held.number));
+  for(const held of heldQuestions)assert(!docs.some(d=>d.question.id==='question-ipa-'+collection+'-'+held.number));
 });
 
-test('S3-001 actual annual and generated sessions preserve answers through JSON restore,150-minute timing and78-question grading',async()=>{
+test('S3-001 actual annual and generated sessions preserve answers through JSON restore,150-minute timing and80-question grading',async()=>{
   for(const kind of ['annual','mix'] as const){
     const selection=select(kind),prepared=selectQuestions(bundle,selection,a=>a);
     let run=startRun(await prepareRun(bundle,selection,{},100000,undefined,prepared),101000);
-    assert.equal(run.issued.length,78);assert.equal(remaining(run,101000),9000);assert.equal(run.instances.length,kind==='mix'?78:0);
+    assert.equal(run.issued.length,80);assert.equal(remaining(run,101000),9000);assert.equal(run.instances.length,kind==='mix'?80:0);
     assert.deepEqual(run.issued.map(sourceNumber).sort((a,b)=>a-b),expected);
     run=updateAnswer(run,run.issued[0].correctAnswer.choiceId,102000);
     const saved=JSON.parse(JSON.stringify(run)) as Run;await validateRun(saved);
     assert.equal(saved.session.entries[0].selectedChoiceId,run.issued[0].correctAnswer.choiceId);assert.equal(remaining(saved,103000),8998);
     const finished=finishRun(saved,'completed',104000);await validateRun(finished);
-    assert.equal(finished.result!.total,78);assert.equal(finished.result!.correct,1);assert.equal(finished.result!.unanswered,77);
-    const wrong=structuredClone(finished);wrong.exam.questionCount=80;await assert.rejects(validateRun(wrong),{code:'SESSION_CONFIG'});
+    assert.equal(finished.result!.total,80);assert.equal(finished.result!.correct,1);assert.equal(finished.result!.unanswered,79);
+    const wrong=structuredClone(finished);wrong.exam.questionCount=79;await assert.rejects(validateRun(wrong),{code:'SESSION_CONFIG'});
   }
 });
 
-test('S3-001 can start a78-question mix after the two original Q1 conditions were consumed in one saved bookmark practice',async ctx=>{
+test('S3-001 can start an80-question mix after the two original Q1 conditions were consumed in one saved bookmark practice',async ctx=>{
   const original=bundle.questions.find(q=>q.id==='question-ipa-'+collection+'-1')!;
   const {base,template}=bookmarkTemplate(bundle,refOf(original),coverage),seeds=new Map<number,string>();
   for(let i=0;i<4096&&seeds.size<3;i++){
@@ -152,11 +153,11 @@ test('S3-001 can start a78-question mix after the two original Q1 conditions wer
   const saved=JSON.parse(JSON.stringify(finishRun(run,'completed',103000))) as Run;await validateRun(saved);
   seed=seeds.get(2)!;
   const mixed=await prepareRun(bundle,select('mix','study'),{},104000,undefined,undefined,saved.instances);
-  await validateRun(mixed);assert.equal(mixed.issued.length,78);
+  await validateRun(mixed);assert.equal(mixed.issued.length,80);
   assert.deepEqual(mixed.instances.find(i=>i.templateRef.id===template.id)!.parameters.values,[2]);
 });
 
-test('S3-001 all 700 finite bindings renders through ordinary Content/AnswerChoices, with shared matrices and strict correlated diagrams',async()=>{
+test('S3-001 all 708 finite bindings renders through ordinary Content/AnswerChoices, with shared matrices and strict correlated diagrams',async()=>{
   let total=0;
   for(const definition of stage3MorningDefinitions){
     const n=Number(definition.source.split('-').at(-1)),base=bundle.questions.find(q=>q.id==='question-template-source-'+definition.source)!,template=bundle.templates.find(t=>t.id==='template-source-'+definition.source)!;
@@ -174,7 +175,7 @@ test('S3-001 all 700 finite bindings renders through ordinary Content/AnswerChoi
       total++;
     }
   }
-  assert.equal(total,700);
+  assert.equal(total,708);
   assert.throws(()=>validateSourceFigure({kind:'source_figure',profile:'legacy-2016-spring-am-23-logic',values:[1,2,3,0]}));
   assert.throws(()=>validateSourceFigure({kind:'source_figure',profile:'legacy-2016-spring-am-49',values:[0,0,1,1,1,2]}));
 });

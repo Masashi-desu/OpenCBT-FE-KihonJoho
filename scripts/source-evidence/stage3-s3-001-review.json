@@ -2,7 +2,7 @@
   "schema": "stage3-booklet-release-review/v1",
   "taskId": "S3-001",
   "collectionId": "2016h28h-fe-am",
-  "checkedOn": "2026-11-01",
+  "checkedOn": "2026-11-21",
   "status": "reviewed_source_and_normal_app",
   "expectedTotal": 80,
   "officialTimeLimitSeconds": 9000,
@@ -54,6 +54,7 @@
     43,
     44,
     45,
+    46,
     47,
     48,
     49,
@@ -63,6 +64,7 @@
     53,
     54,
     55,
+    56,
     57,
     58,
     59,
@@ -88,42 +90,29 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 46,
-      "reason": "ソフトウェア方式設計に関する規格・共通フレーム等の具体的表現の用途別利用条件を未確認",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    },
-    {
-      "number": 56,
-      "reason": "インシデント等の記録に関する規格要求の具体的表現の用途別利用条件を未確認",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "scripts/source-evidence/legacy-2016-spring-am-66-source-review.json",
-      "sha256": "68288898b088e6af4522d96488accebf7715509bdad5db99aacfbd6738429813",
-      "byteLength": 1221
+      "path": "scripts/source-evidence/legacy-2016-spring-am-46-56-source-review.json",
+      "sha256": "bd4ddf22912246a626428be884d7e451b818f1c8bf4c33fa0de7d2687643edcb",
+      "byteLength": 4701
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/holds-92-next/p3-2016-am/independent.log",
-      "sha256": "08c8a76a19a5d00ae7953b65d1ad460c9c680f6eea6ed81c72469148a7fa611b",
-      "byteLength": 414
+      "path": "output/source-review/holds-92-next/next-2016-spring-46-56/independent.log",
+      "sha256": "3a92892bdf971ab3baec06b4e7965832a131bf59555b01455991e60edbe2d023",
+      "byteLength": 1639
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/holds-92-next/p3-2016-am/local-app.json",
-      "sha256": "89f179051810249dd5377d9446acb09b0bd2170f86f6e298e2e8d8d8987883ca",
-      "byteLength": 420
+      "path": "output/source-review/holds-92-next/next-2016-spring-46-56/local-app.json",
+      "sha256": "f9accc0c274a6e29b113440cdf6804f44e439aa9a3eb1183f14b34c80159a2c2",
+      "byteLength": 428
     }
   },
   "questions": [
@@ -758,6 +747,21 @@
       ]
     },
     {
+      "number": 46,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2016-spring-am/legacy-2016-spring-am-46-56.test.ts",
+        "tests/content/2016-spring-am/stage3-2016-spring-am-integration.test.ts",
+        "tests/booklets/2016-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 47,
       "checks": {
         "transcription": "pass",
@@ -881,6 +885,21 @@
       "testFiles": [
         "tests/legacy-2016-spring-am-33-56.test.ts",
         "tests/stage3-2016-spring-am-integration.test.ts"
+      ]
+    },
+    {
+      "number": 56,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2016-spring-am/legacy-2016-spring-am-46-56.test.ts",
+        "tests/content/2016-spring-am/stage3-2016-spring-am-integration.test.ts",
+        "tests/booklets/2016-spring-am/content-contract.test.ts"
       ]
     },
     {
@@ -1221,13 +1240,9 @@
       ]
     }
   ],
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "releaseUnitReady": true,
-  "limits": [
-    "掲載条件を満たした75問の先行公開候補。全80問の完成とは区別する。",
-    "2001〜2003年度の取得境界・未知の問題数は未確定。既知52問題集を追加範囲の上限とはしない。",
-    "科目A免除制度の修了試験は対象外。"
-  ],
+  "limits": "IPAの冊子と公式解答を参照する。問46・56・66は第三者の原文や画像を使わず、正答と役割を維持した固定改変版。この冊子の確認で追加範囲全体の完了とは扱わない。",
   "supplement": {
     "checkedOn": "2026-11-18",
     "numbers": [
@@ -1238,6 +1253,10 @@
       "path": "scripts/source-evidence/legacy-2016-spring-am-60-63-source-review.json",
       "sha256": "cd56ecbbfe2330ec6ae92c6a68cd5ac30b9e312cf03b2cbf8e9c2d2bcda6949e",
       "byteLength": 10187
-    }
+    },
+    "latestIncludedNumbers": [
+      46,
+      56
+    ]
   }
 }

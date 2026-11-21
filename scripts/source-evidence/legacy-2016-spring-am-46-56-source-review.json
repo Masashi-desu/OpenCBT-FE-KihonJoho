@@ -1,0 +1,118 @@
+{
+  "collection": "2016h28h-fe-am",
+  "scope": "2016-spring-am",
+  "checkedOn": "2026-11-21",
+  "verifiedPreviousPublished": 78,
+  "verifiedPreviousHeld": [
+    46,
+    56
+  ],
+  "numberOfPublished": 80,
+  "officialQuestionCount": 80,
+  "officialTimeLimitSeconds": 9000,
+  "donor": 66,
+  "donorId": "question-ipa-2016h28h-fe-am-66",
+  "donorBaseId": "question-template-source-2016h28h-fe-am-66",
+  "donorRightId": "rights-ipa-2016h28h-fe-am",
+  "commonPages": [
+    2,
+    3
+  ],
+  "commonRightsIds": [
+    "rights-ipa-2016h28h-fe-am"
+  ],
+  "commonAssetIds": [],
+  "questionPaper": {
+    "id": "source-ipa-2016h28h-fe-am-qs",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf",
+    "sha256": "d68dd03ec4beccc2a80c482ada27c67e4370c2bdacd600d9d3fc10b18ea6ef34"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2016h28h-fe-am-ans",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_ans.pdf",
+    "sha256": "3fdd9ff26142d487e509b0de25d2fcb24485d442eafd81103d5e2609310f83f9"
+  },
+  "answerPage": 1,
+  "questions": [
+    {
+      "number": 46,
+      "page": 21,
+      "key": "イ",
+      "area": "technology",
+      "referenceInput": [
+        0
+      ],
+      "finiteInputs": 4,
+      "fixedAnswer": false,
+      "rightId": "rights-ipa-2016h28h-fe-am-46",
+      "change": "既に承認された要件を使う方式設計を、要求を具体化する作業や実装に近い設計と分け、原問の四つの役割を保つ。",
+      "materialBoundary": "共通フレーム2013・JISの条文、翻訳、図版、問46の冊子画像を配布対象にしない。独自の図書館向け事例で仕様の合意、方式設計、詳細設計、要求分析を聞き分ける。2018春問47とは別のlocatorsを保つ。",
+      "references": [
+        {
+          "publisher": "IPA",
+          "title": "共通フレーム2013 第3部ガイダンス",
+          "url": "https://www.ipa.go.jp/publish/qv6pgp000000107j-att/000062659.pdf#page=16",
+          "section": "2.4.3",
+          "key": "primary-1",
+          "fact": "出題時点の版における活動と選択肢の区別に用いた。"
+        },
+        {
+          "publisher": "IPA",
+          "title": "当時の国際規格とJISの対応",
+          "url": "https://www.ipa.go.jp/digital/kaihatsu/slcp/slcp-evolution-keypoints.html",
+          "section": "共通フレーム2013とJIS X 0160:2012",
+          "key": "primary-2",
+          "fact": "出題時点の版における活動と選択肢の区別に用いた。"
+        },
+        {
+          "publisher": "ISO",
+          "title": "ISO/IEC 12207:2008",
+          "url": "https://www.iso.org/standard/43447.html",
+          "section": "7.1.3.3.1.1",
+          "key": "primary-3",
+          "fact": "出題時点の版における活動と選択肢の区別に用いた。"
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "page": 24,
+      "key": "ウ",
+      "area": "management",
+      "referenceInput": [
+        0
+      ],
+      "finiteInputs": 4,
+      "fixedAnswer": true,
+      "rightId": "rights-ipa-2016h28h-fe-am-56",
+      "change": "インシデントと問題の記録の関係を事例にし、原問が問う起点の記録への参照と残りの三つの役割を保つ。",
+      "materialBoundary": "起点レコードへの参照は当時のITIL運用として扱い、JISが日時・機器を必須指定したとは説明しない。規格・原書・グロッサリーの文言、図版、問56画像を使わない。",
+      "references": [
+        {
+          "publisher": "JSA",
+          "title": "JIS Q 20000-1:2012",
+          "url": "https://webdesk.jsa.or.jp/preview/pre_jis_q_20000_001_000_2012_j_ed10_ch.pdf",
+          "section": "8.1・8.2（手続の記録要件）",
+          "key": "primary-1",
+          "fact": "出題時点の版における活動と選択肢の区別に用いた。"
+        },
+        {
+          "publisher": "JIPDEC",
+          "title": "ITSMSユーザーズガイド（2012年版対応）",
+          "url": "https://www.jipdec.or.jp/archives/publications/JIP-ITSMS111-20.pdf",
+          "section": "pp.92–96（手続と記録の例）",
+          "key": "primary-2",
+          "fact": "出題時点の版における活動と選択肢の区別に用いた。"
+        },
+        {
+          "publisher": "ISO",
+          "title": "ISO/IEC 20000-1:2011",
+          "url": "https://www.iso.org/standard/51986.html",
+          "section": "対応国際規格",
+          "key": "primary-3",
+          "fact": "出題時点の版における活動と選択肢の区別に用いた。"
+        }
+      ]
+    }
+  ]
+}

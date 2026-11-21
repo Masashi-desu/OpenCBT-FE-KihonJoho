@@ -5631,7 +5631,7 @@
       ]
     },
     "tests/booklets/2016-spring-am/content-contract.test.ts": {
-      "count": 78,
+      "count": 80,
       "scopes": [
         "2016-spring-am"
       ],
@@ -5713,7 +5713,9 @@
         "2016h28h-fe-am-80: baseline, source answer and 64 seeded parameter sets",
         "2016h28h-fe-am-60: baseline, source answer and 64 seeded parameter sets",
         "2016h28h-fe-am-63: baseline, source answer and 64 seeded parameter sets",
-        "2016h28h-fe-am-66: baseline, source answer and 64 seeded parameter sets"
+        "2016h28h-fe-am-66: baseline, source answer and 64 seeded parameter sets",
+        "2016h28h-fe-am-46: baseline, source answer and 64 seeded parameter sets",
+        "2016h28h-fe-am-56: baseline, source answer and 64 seeded parameter sets"
       ],
       "sourceIds": [
         "2016h28h-fe-am-1",
@@ -5854,6 +5856,7 @@
           "question-ipa-2016h28h-fe-am-43",
           "question-ipa-2016h28h-fe-am-44",
           "question-ipa-2016h28h-fe-am-45",
+          "question-ipa-2016h28h-fe-am-46",
           "question-ipa-2016h28h-fe-am-47",
           "question-ipa-2016h28h-fe-am-48",
           "question-ipa-2016h28h-fe-am-49",
@@ -5864,6 +5867,7 @@
           "question-ipa-2016h28h-fe-am-53",
           "question-ipa-2016h28h-fe-am-54",
           "question-ipa-2016h28h-fe-am-55",
+          "question-ipa-2016h28h-fe-am-56",
           "question-ipa-2016h28h-fe-am-57",
           "question-ipa-2016h28h-fe-am-58",
           "question-ipa-2016h28h-fe-am-59",
@@ -5934,6 +5938,7 @@
           "template-source-2016h28h-fe-am-43",
           "template-source-2016h28h-fe-am-44",
           "template-source-2016h28h-fe-am-45",
+          "template-source-2016h28h-fe-am-46",
           "template-source-2016h28h-fe-am-47",
           "template-source-2016h28h-fe-am-48",
           "template-source-2016h28h-fe-am-49",
@@ -5944,6 +5949,7 @@
           "template-source-2016h28h-fe-am-53",
           "template-source-2016h28h-fe-am-54",
           "template-source-2016h28h-fe-am-55",
+          "template-source-2016h28h-fe-am-56",
           "template-source-2016h28h-fe-am-57",
           "template-source-2016h28h-fe-am-58",
           "template-source-2016h28h-fe-am-59",
@@ -5979,7 +5985,7 @@
         ]
       },
       "diagnostics": [
-        "2016-spring-am: 78 domains, 717 valid inputs, 3585 initial draws, 717 draws with complete prior history; current-format domains retain all five paths."
+        "2016-spring-am: 80 domains, 725 valid inputs, 3625 initial draws, 725 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2016-spring-pm/bookmarks.test.ts": {
@@ -19548,6 +19554,12 @@
         "2017-autumn-am"
       ],
       "count": 2
+    },
+    "tests/content/2016-spring-am/legacy-2016-spring-am-46-56.test.ts": {
+      "scopes": [
+        "2016-spring-am"
+      ],
+      "count": 3
     }
   }
 }

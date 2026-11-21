@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3090件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2511問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3092件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2513問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -1021,6 +1021,7 @@
 | [旧午前問43 p.20](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=20) | generator-source-2016h28h-fe-am-43@3.2.0 | WAFと通信基盤の機能。candidate：0〜3（0） | 文章・表・図／4択 |
 | [旧午前問44 p.20](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=20) | generator-source-2016h28h-fe-am-44@3.7.0 | フォレンジックスでのハッシュ値の目的。candidate：0〜2（0） | 文章・表・図／4択 |
 | [旧午前問45 p.20](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=20) | generator-source-2016h28h-fe-am-45@3.7.0 | 磁気ディスク廃棄時の情報漏えい対策。candidate：0〜2（0） | 文章・表・図／4択 |
+| [旧午前問46 p.21](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=21) | generator-source-2016h28h-fe-am-46@3.2.0 | ソフトウェア方式設計。caseIndex：0〜3（0） | 文章・表・図／4択 |
 | [旧午前問47 p.21](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=21) | generator-source-2016h28h-fe-am-47@3.7.0 | モジュール結合度の比較。candidate：0〜2（0） | 文章・表・図／4択 |
 | [旧午前問48 p.21](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=21) | generator-source-2016h28h-fe-am-48@3.2.0 | 状態遷移テストとテスト技法。candidate：0〜1（0） | 文章・表・図／4択 |
 | [旧午前問49 p.22](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=22) | generator-source-2016h28h-fe-am-49@3.8.0 | 二つの分岐の命令網羅。candidate：0〜3（0） | 文章・表・図／4択 |
@@ -1030,6 +1031,7 @@
 | [旧午前問53 p.23](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=23) | generator-source-2016h28h-fe-am-53@3.7.0 | クラッシングで優先する作業。candidate：0〜2（0） | 文章・表・図／4択 |
 | [旧午前問54 p.24](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=24) | generator-source-2016h28h-fe-am-54@3.2.0 | 全員の顔合わせ会の延べ時間。candidate：0〜3（0） | 文章・表・図／4択 |
 | [旧午前問55 p.24](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=24) | generator-source-2016h28h-fe-am-55@3.7.0 | ミッションクリティカルシステム。candidate：0〜4（0） | 文章・表・図／4択 |
+| [旧午前問56 p.24](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=24) | generator-source-2016h28h-fe-am-56@3.2.0 | インシデントと問題の記録。caseIndex：0〜3（0） | 文章・表・図／4択 |
 | [旧午前問57 p.25](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=25) | generator-source-2016h28h-fe-am-57@3.2.0 | 容量・能力の監視。caseIndex：0〜3（0） | 文章・表・図／4択 |
 | [旧午前問58 p.25](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=25) | generator-source-2016h28h-fe-am-58@3.2.0 | 雷サージ対策。caseIndex：0〜3（0） | 文章・表・図／4択 |
 | [旧午前問59 p.25](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_fe_am_qs.pdf#page=25) | generator-source-2016h28h-fe-am-59@3.2.0 | アクセス制御の監査。caseIndex：0〜3（0） | 文章・表・図／4択 |
