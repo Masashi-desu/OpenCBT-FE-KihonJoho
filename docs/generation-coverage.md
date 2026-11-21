@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3107件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2528問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3109件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2530問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -2484,7 +2484,9 @@
 | [旧午前問63 p.25](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=25) | generator-source-2009h21h-fe-am-63@3.7.0 | 業務改善の六つのステップ。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問64 p.25](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=25) | generator-source-2009h21h-fe-am-64@3.7.0 | 4段階評価のスコアリングモデル。問いの対象・判断条件：0〜3（0） | 図・文章・表／4択 |
 | [旧午前問65 p.26](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=26) | generator-source-2009h21h-fe-am-65@3.7.0 | 共通フレーム2007におけるシステム化計画。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
+| [旧午前問66 p.26](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=26) | generator-source-2009h21h-fe-am-66@3.7.0 | 共通フレーム2007のプロセスの目的。目的を選ぶプロセス：0〜3（0） | 図・文章／4択 |
 | [旧午前問67 p.26](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=26) | generator-source-2009h21h-fe-am-67@3.7.0 | 一括請負契約と対価の支払。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
+| [旧午前問68 p.27](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=27) | generator-source-2009h21h-fe-am-68@3.7.0 | 企業経営で用いられる考え方。説明を選ぶ経営手法：0〜3（2） | 図・文章／4択 |
 | [旧午前問69 p.27](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=27) | generator-source-2009h21h-fe-am-69@3.7.0 | ニッチ戦略と競争上の地位。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問70 p.27](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=27) | generator-source-2009h21h-fe-am-70@3.7.0 | プロダクトライフサイクルの成長期。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問71 p.28](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=28) | generator-source-2009h21h-fe-am-71@3.7.0 | TLO法に基づく技術移転事業者の役割。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |

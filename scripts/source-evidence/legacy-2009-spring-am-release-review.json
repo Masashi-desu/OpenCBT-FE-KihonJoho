@@ -3,7 +3,7 @@
   "taskId": "S3-031",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -71,7 +71,9 @@
     63,
     64,
     65,
+    66,
     67,
+    68,
     69,
     70,
     71,
@@ -85,56 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 66,
-      "sourceId": "source-ipa-2009h21h-fe-am-qs",
-      "checkedOn": "2026-11-12",
-      "reason": "共通フレーム2007の企画とISO/IEC 12207（JIS X 0160）系の品質保証・問題解決・文書化の目的文に近い表現を比較する。規格・書籍の文言の公開Git同梱、ブラウザ再配布・改変の条件を確認できず、保留。",
-      "references": [
-        "https://www.ipa.go.jp/archive/digital/iot-en-ci/process/ent02-a.html",
-        "https://www.ipa.go.jp/archive/files/000004771.pdf",
-        "https://www.jisc.go.jp/qa/a2-1.html"
-      ],
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    },
-    {
-      "number": 68,
-      "sourceId": "source-ipa-2009h21h-fe-am-qs",
-      "checkedOn": "2026-11-12",
-      "reason": "ウの比較対象と評価する三項目の構成がRobert C. Camp（1989年p.10）のベンチマーキング定義に対応する。日本語表現の出典と原定義の再配布・改変条件が確認できず、保留。",
-      "references": [
-        "https://hbr.org/1987/01/how-to-measure-yourself-against-the-best",
-        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3359088/"
-      ],
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "d7f9a710ab1d970cb75c30411eec903f529b619bd2aeda964eb01b2b69d0ff7d",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-031-2009-spring-am/PREFLIGHT-REVIEW.json",
-      "sha256": "10ef01ee2718eead60460a3f004e375780666998c7eafd9379c7fb74b0f956e1",
-      "byteLength": 7071
+      "path": "scripts/source-evidence/legacy-2009-spring-am-66-68-source-review.json",
+      "sha256": "02422f51282a4ef31edbf92848f12f16bfd0e7b388d4a1eee82f67cb815a688b",
+      "byteLength": 8452
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-031-2009-spring-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "0968b7d1cfcf75c332a1a369cf74b12025de381ffa513a600e4e8c88eca001ef",
-      "byteLength": 1446
+      "path": "output/source-review/holds-92-next/next-2009-spring/independent.log",
+      "sha256": "2064e54a18617b7c747649063160eacee37a36606ca7b197a21a2144c879b3a1",
+      "byteLength": 547
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-031/local.json",
-      "sha256": "9fa27345d6b3030c1c9242b9bac43f9d724b3280fcb24dfaafa7488ee6b0bb05",
-      "byteLength": 2395
+      "path": "output/source-review/holds-92-next/next-2009-spring/local-app.json",
+      "sha256": "3fe2cd7f63747e9a2700c5db0fe2bc47a3da21533d6d4b56a81a2c69b6d7d9b4",
+      "byteLength": 428
     }
   },
   "questions": [
@@ -1114,6 +1090,21 @@
       ]
     },
     {
+      "number": 66,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2009-spring-am/legacy-2009-spring-am-66-68.test.ts",
+        "tests/content/2009-spring-am/legacy-2009-spring-am-integration.test.ts",
+        "tests/booklets/2009-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 67,
       "checks": {
         "transcription": "pass",
@@ -1124,6 +1115,21 @@
       },
       "testFiles": [
         "tests/content/2009-spring-am/legacy-2009-spring-am-54-80.test.ts",
+        "tests/content/2009-spring-am/legacy-2009-spring-am-integration.test.ts",
+        "tests/booklets/2009-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 68,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2009-spring-am/legacy-2009-spring-am-66-68.test.ts",
         "tests/content/2009-spring-am/legacy-2009-spring-am-integration.test.ts",
         "tests/booklets/2009-spring-am/content-contract.test.ts"
       ]
@@ -1307,6 +1313,21 @@
         "tests/content/2009-spring-am/legacy-2009-spring-am-integration.test.ts",
         "tests/booklets/2009-spring-am/content-contract.test.ts"
       ]
+    }
+  ],
+  "supplements": [
+    {
+      "previouslyHeld": [
+        66,
+        68
+      ],
+      "includedNumbers": [
+        66,
+        68
+      ],
+      "officialQuestionPaperSHA256": "d7f9a710ab1d970cb75c30411eec903f529b619bd2aeda964eb01b2b69d0ff7d",
+      "candidateCatalogSHA256": "ac698287e9ed0819b467b0e45a47b54d2ea869219222a14ce21fe15aba96e4b9",
+      "verificationDate": "2026-11-21"
     }
   ]
 }

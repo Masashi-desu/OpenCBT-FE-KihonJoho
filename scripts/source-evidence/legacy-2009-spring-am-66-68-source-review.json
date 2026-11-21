@@ -1,0 +1,177 @@
+{
+  "collectionId": "2009h21h-fe-am",
+  "taskId": "S3-031",
+  "checkedOn": "2026-11-21",
+  "status": "official_source_and_adaptations_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2009h21h-fe-am-qs",
+    "sha256": "d7f9a710ab1d970cb75c30411eec903f529b619bd2aeda964eb01b2b69d0ff7d",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2009h21h-fe-am-ans",
+    "sha256": "d7ccf424f11472b8247bea350a84e83eef4007aa59eb00d1d7de51364f4b2a87",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_ans.pdf"
+  },
+  "materialReview": {
+    "classification": "official_adaptation",
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "commonNotation": "原冊子p.2の論理回路表記は冊子ラッパーがネイティブ図を生成する。供与元のPNGと問66・68の原紙面は新規固定版・基準版・生成版に資産参照として付与しない。",
+    "commonFigureProfile": "legacy-2017-autumn-am-common-gates",
+    "additionalMaterials": "両問に個別の図表・注記はなく、本文で問う内容と公式四肢の順序を保つ。"
+  },
+  "questions": [
+    {
+      "number": 66,
+      "physicalAndPrintedPage": 26,
+      "officialAnswerPage": 1,
+      "officialKey": "ア",
+      "area": "strategy",
+      "officialQuestion": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=26",
+      "officialAnswer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_ans.pdf#page=1",
+      "privatePageRenderSHA256": "a22ade368360f14b8feb92495622b8ce04280bcd5b040292872a40b3f71bc5c5",
+      "wordingReview": "共通フレーム2007初版を対象とし、企画・品質保証・問題解決・文書化の順と各目的を保持する。",
+      "rightsBoundary": "共通フレームや規格の定型訳・原冊子の文言や画像を収録せず、工程の開始条件と成果を独立に記述する。",
+      "choices": [
+        {
+          "label": "ア",
+          "role": "企画",
+          "match": "事業目標に沿うシステム化の方針と実施計画。"
+        },
+        {
+          "label": "イ",
+          "role": "品質保証",
+          "match": "作業工程と成果物が決められた条件・計画に沿うことを確認。"
+        },
+        {
+          "label": "ウ",
+          "role": "問題解決",
+          "match": "発見した問題を特定・分析し、対処と解決までを追跡。"
+        },
+        {
+          "label": "エ",
+          "role": "文書化",
+          "match": "作業で得たシステム・ソフトウェア情報を文書化し、更新・維持。"
+        }
+      ],
+      "referenceInput": [
+        0
+      ],
+      "finiteInputs": 4,
+      "independentReferences": [
+        {
+          "key": "ipa-frame-2007",
+          "publisher": "独立行政法人情報処理推進機構（IPA）",
+          "title": "SEC journal 第10号 共通フレーム2007の概要",
+          "section": "印刷p.11、図1と企画の節",
+          "url": "https://www.ipa.go.jp/archive/files/000024476.pdf#page=13",
+          "fact": "2007年の第1版が企画・品質保証・問題解決・文書化を別のプロセスに配置する。"
+        },
+        {
+          "key": "ipa-frame-comparison",
+          "publisher": "独立行政法人情報処理推進機構（IPA）",
+          "title": "共通フレーム2013と旧版との比較",
+          "section": "企画プロセスの目的、共通フレーム2007の比較欄",
+          "url": "https://www.ipa.go.jp/archive/files/000027415.pdf",
+          "fact": "事業の目標をもとにシステム化を方向付け、その計画を定める。"
+        },
+        {
+          "key": "iso-12207",
+          "publisher": "International Organization for Standardization",
+          "title": "ISO/IEC 12207:1995",
+          "section": "6.1、6.3、6.8の対象版",
+          "url": "https://www.iso.org/standard/21208.html",
+          "fact": "共通フレーム2007が土台としたライフサイクルの旧版を特定する。"
+        },
+        {
+          "key": "frame-first-edition",
+          "publisher": "国立情報学研究所（CiNii Books）",
+          "title": "共通フレーム2007 初版",
+          "section": "書誌 BA83888122",
+          "url": "https://ci.nii.ac.jp/ncid/BA83888122",
+          "fact": "2007年10月の初版を識別する。"
+        }
+      ]
+    },
+    {
+      "number": 68,
+      "physicalAndPrintedPage": 27,
+      "officialAnswerPage": 1,
+      "officialKey": "ウ",
+      "area": "strategy",
+      "officialQuestion": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_qs.pdf#page=27",
+      "officialAnswer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_am_ans.pdf#page=1",
+      "privatePageRenderSHA256": "c0a9077017fce0baf357ab551964e8289bd3a3f98e8b3f5871b2fa757c68fe47",
+      "wordingReview": "ERP・BPR・ベンチマーキング・コアコンピタンス経営の順、比較主体・対象、製品・サービス・業務と数値・取組の質という範囲を保持する。",
+      "rightsBoundary": "著作の定義文・翻訳・原冊子の画像を収録せず、四つの経営手法の役割を独立に記述する。",
+      "choices": [
+        {
+          "label": "ア",
+          "role": "ERP",
+          "match": "全社の経営資源の配分を計画・管理する。"
+        },
+        {
+          "label": "イ",
+          "role": "BPR",
+          "match": "ITを用いて業務の進め方、役割や仕組みを抜本的に再設計する。"
+        },
+        {
+          "label": "ウ",
+          "role": "ベンチマーキング",
+          "match": "最も手強い競合や先進企業を基準に、自社の製品・サービス・業務について数値と取組の質の両面を比較する。"
+        },
+        {
+          "label": "エ",
+          "role": "コアコンピタンス経営",
+          "match": "収益と競争優位を生む自社独自の能力に資源を集中する。"
+        }
+      ],
+      "referenceInput": [
+        2
+      ],
+      "finiteInputs": 4,
+      "independentReferences": [
+        {
+          "key": "nta-comparison",
+          "publisher": "国税庁税務大学校",
+          "title": "税務大学校論叢 第50号",
+          "section": "印刷p.114以降、業績評価のモニタリング",
+          "url": "https://www.nta.go.jp/about/organization/ntc/kenkyu/ronsou/50/02/ronsou.pdf",
+          "fact": "組織が最も競争力のある相手又は先行する組織と比較して差を把握する。"
+        },
+        {
+          "key": "camp-comparison",
+          "publisher": "Harvard Business Review",
+          "title": "How to Measure Yourself Against the Best",
+          "section": "1987年の比較事例",
+          "url": "https://hbr.org/1987/01/how-to-measure-yourself-against-the-best",
+          "fact": "当事者による製品・サービス・業務実務のベンチマークの事例。"
+        },
+        {
+          "key": "ipa-erp",
+          "publisher": "独立行政法人情報処理推進機構（IPA）",
+          "title": "用語解説 ERPパッケージ",
+          "section": "ERPパッケージ",
+          "url": "https://www.ipa.go.jp/archive/publish/qv6pgp0000000y34-att/000005124.pdf",
+          "fact": "全社の経営資源を統合的に計画・管理する。"
+        },
+        {
+          "key": "ipa-bpr",
+          "publisher": "独立行政法人情報処理推進機構（IPA）",
+          "title": "BPRに着目した業務改革の説明",
+          "section": "BPRと抜本的な業務改革",
+          "url": "https://dx.ipa.go.jp/dx-future-column2",
+          "fact": "業務プロセスを根本から作り直すBPRの目的を確認する。"
+        },
+        {
+          "key": "jpo-core",
+          "publisher": "特許庁",
+          "title": "経営における知的財産戦略事例集",
+          "section": "コアコンピタンスと知財戦略",
+          "url": "https://www.jpo.go.jp/support/example/document/chizai_senryaku_2020/all.pdf",
+          "fact": "独自の技術・能力と事業の競争優位の関係を確認する。"
+        }
+      ]
+    }
+  ]
+}

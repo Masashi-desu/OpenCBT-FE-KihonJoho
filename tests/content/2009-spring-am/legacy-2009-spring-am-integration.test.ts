@@ -20,11 +20,13 @@ import { displayQuestionNumber } from '../../../src/core/source-label';
 import { refOf, type Run, type Selection } from '../../../src/core/types';
 import { AnswerChoices } from '../../../src/ui/AnswerChoices';
 import { materialPages } from '../../../src/ui/MaterialViewer';
+import { SourceFigure } from '../../../src/ui/SourceFigure';
 
 const collection = official.collectionId;
 const setId = `set-annual-${collection}`;
-const held = review.held.map((row: { number: number }) => row.number);
+const held = official.records.filter(row => Object.hasOwn(sourceExclusions, row.source)).map(row => row.number);
 const published = official.records.filter(row => !held.includes(row.number));
+const adaptedNumbers = [66, 68];
 const originalId = (n: number) => `question-ipa-${collection}-${n}`;
 const config = (kind: 'annual' | 'mix'): Selection => ({ subject: 'A', kind, mode: 'practice', size: 'public',
   bindingMode: kind === 'annual' ? 'original_data' : 'generated_values',
@@ -38,6 +40,8 @@ test('S3-031 preserves all official obligations and admits only the reviewed sou
   const annual = sourceCollections(bundle, 'A').find(item => item.id === setId);
   assert(annual);
   assert.equal(official.records.length, 80);
+  assert.deepEqual(held, []);
+  assert.equal(annual.questionRefs.length, 80);
   assert.equal(published.length + held.length, official.officialQuestionCount);
   assert.deepEqual(sourceScope.filter(id => id.startsWith(`${collection}-`)), official.records.map(row => `${collection}-${row.number}`));
   assert.deepEqual(annual.questionRefs.map(ref => ref.questionId), published.map(row => originalId(row.number)));
@@ -81,8 +85,13 @@ test('S3-031 uses its year and period, the admitted count and the official 150-m
   const afternoonAvailable = sourceScope.some(id => id.startsWith('2009h21h-fe-pm-') && !Object.hasOwn(sourceExclusions, id));
   assert.deepEqual(menuSubjectOptions(group).map(option => [option.title, option.available]),
     [['旧制度・午前', true], ['旧制度・午後', afternoonAvailable]]);
-  const configured = bundle.exams.find(exam => exam.id === `exam-${collection}-practice`);
-  assert.equal(configured?.practiceScope, 'public_subset');
+  const annual = group.collections.find(collection => collection.id === setId);
+  assert(annual);
+  const exams = annual.examConfigRefs.map(ref =>
+    bundle.exams.find(exam => exam.id === ref.id && exam.revision === ref.revision));
+  assert.deepEqual(exams.map(exam => [exam?.mode, exam?.questionCount]), [['study', 80], ['practice', 80]]);
+  assert.equal(exams[1]?.timeLimitSeconds, 9000);
+  assert.equal(exams[1]?.practiceScope, 'public_subset');
   const profile = mixProfile(bundle, config('mix'));
   assert.deepEqual(profile.quota, Object.fromEntries(['technology', 'management', 'strategy'].map(area =>
     [area, published.filter(row => row.officialArea === area).length])));
@@ -118,15 +127,26 @@ test('S3-031 original and mix practice preserve timing, answered choices and act
     assert.equal(run.issued.length, published.length);
     assert.equal(run.instances.length, kind === 'mix' ? published.length : 0);
     assert.equal(remaining(run, 101000), official.officialTimeLimitSeconds);
-    run = updateAnswer(run, run.issued[0].correctAnswer.choiceId, 102000);
+    const answeredIndexes = kind === 'annual'
+      ? adaptedNumbers.map(number => run.issued.findIndex(question => question.id === originalId(number))) : [0];
+    const answers = new Map<number, string>();
+    for (const [offset, index] of answeredIndexes.entries()) {
+      assert(index >= 0);
+      const choice = run.issued[index].correctAnswer.choiceId;
+      assert(choice);
+      answers.set(index, choice);
+      run.session.currentIndex = index;
+      run = updateAnswer(run, choice, 102000 + offset * 1000);
+    }
     const saved = JSON.parse(JSON.stringify(run)) as Run;
     await validateRun(saved);
-    assert.equal(saved.session.entries[0].selectedChoiceId, run.issued[0].correctAnswer.choiceId);
-    const completed = finishRun(saved, 'completed', 103000);
+    assert.equal(saved.session.currentIndex, answeredIndexes.at(-1));
+    for (const [index, choice] of answers) assert.equal(saved.session.entries[index].selectedChoiceId, choice);
+    const completed = finishRun(saved, 'completed', 104000);
     await validateRun(completed);
-    assert.equal(completed.result?.total, published.length);
-    assert.equal(completed.result?.correct, 1);
-    assert.equal(completed.result?.unanswered, published.length - 1);
+    assert.equal(completed.result?.total, 80);
+    assert.equal(completed.result?.correct, answers.size);
+    assert.equal(completed.result?.unanswered, 80 - answers.size);
   }
 });
 
@@ -178,7 +198,10 @@ test('S3-031 attributes each original and adaptation to the correct booklet and 
   assert(Object.values(rights.uses).every(value => value === 'allowed'));
   for (const row of published) {
     const original = bundle.questions.find(question => question.id === originalId(row.number));
-    assert(original && !original.origin.isModified);
+    assert(original);
+    const isAdapted = adaptedNumbers.includes(row.number);
+    assert.equal(original.origin.kind, isAdapted ? 'official_adaptation' : 'official_reprint');
+    assert.equal(original.origin.isModified, isAdapted);
     const { base, template } = bookmarkTemplate(bundle, refOf(original));
     assert(base.origin.isModified);
     assert.equal(original.prompt.attribution.sourceRefs[0].sourceId, `source-ipa-${collection}-qs`);
@@ -186,6 +209,13 @@ test('S3-031 attributes each original and adaptation to the correct booklet and 
     assert(original.prompt.attribution.rightsRefs.includes(rightId));
     assert(base.prompt.attribution.rightsRefs.includes(rightId));
     assert(template.attribution.rightsRefs.includes(rightId));
+    if (isAdapted) {
+      const questionRight = rightId + '-' + row.number + '-adapted';
+      assert.equal(bundle.rights.find(row => row.id === questionRight)?.licenseId, 'LicenseRef-IPA-Past-Exam');
+      assert.deepEqual(original.correctAnswer.attribution.rightsRefs, [questionRight]);
+      for (const attribution of [original.prompt.attribution, base.prompt.attribution, template.attribution])
+        assert(attribution.rightsRefs.includes(questionRight));
+    }
     assert.deepEqual(original.explanation.attribution.rightsRefs, ['rights-original']);
     assert.deepEqual(base.explanation.attribution.rightsRefs, ['rights-original']);
   }
@@ -210,5 +240,59 @@ test('S3-031 preserves the original choice matrix headings and groups', () => {
     assert.equal((body.match(/type="radio"/g) ?? []).length, 4);
     assert.deepEqual([...body.matchAll(/scope="col"[^>]*><p>([^<]+)<\/p>/g)].map(match => match[1]), headers);
     assert(!markup(number, false).includes('legacy-am-matrix'));
+  }
+});
+
+test('2009春午前問66・68の公式正答と原問番号を維持し、共通p.2をネイティブ図で表示する', () => {
+  const bundle = fixture();
+  assert.deepEqual(review.held.map(row => row.number), adaptedNumbers);
+  const donor = bundle.questions.find(question => question.id === originalId(1));
+  assert(donor?.assetRefs.includes('asset-ipa-' + collection + '-common-2'));
+  for (const [number, expectedKey, parameter] of [[66, 'ア', 0], [68, 'ウ', 2]] as const) {
+    const original = bundle.questions.find(question => question.id === originalId(number));
+    assert(original);
+    assert.equal(original.origin.kind, 'official_adaptation');
+    assert.equal(original.origin.modificationBasis, 'official_source');
+    assert.deepEqual(original.origin.derivedFrom, []);
+    assert.equal(original.origin.changes[0].affectsAnswer, false);
+    assert.equal(original.choiceShuffleAllowed, false);
+    assert(!bundle.assets.some(asset => asset.id === 'asset-ipa-' + collection + '-' + number));
+    assert.equal(displayQuestionNumber(original, 0), String(number));
+
+    const row = official.records.find(item => item.number === number);
+    assert(row && row.officialKey === expectedKey);
+    const [paper, shared] = original.origin.sourceRefs;
+    const [answer] = original.correctAnswer.attribution.sourceRefs;
+    assert.deepEqual([paper.sourceId, paper.locator.page, paper.locator.questionNumber],
+      ['source-ipa-' + collection + '-qs', row.physicalPage, String(number)]);
+    assert.deepEqual([shared.sourceId, shared.locator.page, shared.locator.questionNumber],
+      [paper.sourceId, 2, undefined]);
+    assert.equal(original.correctAnswer.attribution.origin, 'official');
+    assert.deepEqual([answer.sourceId, answer.locator.page, answer.locator.questionNumber],
+      ['source-ipa-' + collection + '-ans', 1, String(number)]);
+    assert.equal(bundle.sources.find(source => source.id === paper.sourceId)?.sha256, official.questionPaperSHA256);
+    assert.equal(bundle.sources.find(source => source.id === answer.sourceId)?.sha256, official.answerPaperSHA256);
+    const correctIndex = original.choices.findIndex(choice => choice.id === original.correctAnswer.choiceId);
+    assert.equal('アイウエ'[correctIndex], row.officialKey);
+
+    const { base, template } = bookmarkTemplate(bundle, refOf(original));
+    assert.deepEqual(base.origin.derivedFrom, [refOf(original)]);
+    assert.deepEqual(base.origin.sourceRefs, original.origin.sourceRefs);
+    assert.deepEqual(template.referenceParameters.values, [parameter]);
+    const generated = bindQuestion(base, template, [parameter], '2009-spring-am-adaptation', '2026-11-21T00:00:00Z');
+    for (const question of [original, base, generated]) {
+      assert.deepEqual(question.assetRefs, []);
+      assert.equal(question.choices.findIndex(choice => choice.id === question.correctAnswer.choiceId), correctIndex);
+      const pages = materialPages(question).filter(page => page.commonReference);
+      assert.equal(pages.length, 1);
+      assert.equal(pages[0].content.blocks.length, 1);
+      const diagram = pages[0].content.blocks[0];
+      assert(diagram.type === 'diagram' && diagram.scene.kind === 'source_figure');
+      assert.equal(diagram.scene.profile, 'legacy-2017-autumn-am-common-gates');
+      const markup = renderToStaticMarkup(createElement(SourceFigure, { scene: diagram.scene, caption: diagram.caption }));
+      assert.equal([...markup.matchAll(/data-common-gate=/g)].length, 9);
+      assert(markup.includes('論理状態の反転又は否定'));
+      assert(!markup.includes('<img'));
+    }
   }
 });
