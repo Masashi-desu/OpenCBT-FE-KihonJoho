@@ -29,10 +29,11 @@ import { questionStudyTerms } from '../../../src/core/study-terms';
 import { refKey, refOf, type Selection, type Run } from '../../../src/core/types';
 import { sourceScope, sourceExclusions } from '../../../scripts/source-inventory';
 
+const heldQuestions: readonly { number: number }[] = review.held;
 const bundle=readDistributionBundle();
 await validateBundle(bundle);
 const collection='2016h28a-fe-am',id='set-annual-'+collection;
-const expected=Array.from({length:80},(_,i)=>i+1).filter(n=>![55,56].includes(n));
+const expected=Array.from({length:80},(_,i)=>i+1);
 const annual=sourceCollections(bundle,'A').find(s=>s.id===id)!;
 assert(annual,'S3-002 must be admitted in the complete actual distribution; no reduced candidate fallback');
 const byRef=new Map(bundle.questions.map(q=>[refKey(refOf(q)),q]));
@@ -42,27 +43,54 @@ const sourceNumber=(q:Run['issued'][number])=>Number(q.origin.sourceRefs.find(r=
 const select=(kind:'annual'|'mix',mode:'study'|'practice'='practice'):Selection=>({kind,mode,subject:'A',year:2016,size:'public',bindingMode:kind==='annual'?'original_data':'generated_values',
   ...(kind==='annual'?{sourceCollectionId:id}:{mixProfileCollectionId:id})});
 
-test('S3-002 release admission requires the recorded source, independent and real-app review while retaining all material holds',()=>{
+test('S3-002 release admission requires the recorded source, independent and real-app review and verifies all 80 registered questions',()=>{
   assert.equal(review.status,'reviewed_source_and_normal_app');assert.equal(review.releaseUnitReady,true);
   for(const gate of [review.rootSourceReview,review.independent,review.normalApp]){
     assert.equal(gate.status,'pass');assert(gate.evidence && typeof gate.evidence==='object');
     const e=gate.evidence as {path?:unknown;sha256?:unknown};assert.equal(typeof e.path,'string');assert.match(String(e.sha256),/^[a-f0-9]{64}$/);
   }
-  assert.equal(review.questions.length,78);assert(review.questions.every(q=>Object.values(q.checks).every(c=>c==='pass')&&q.testFiles.length>0));
-  assert.equal(review.wholeScopeReady,false);assert.equal(review.held.length,2);
+  assert.equal(review.questions.length,80);assert(review.questions.every(q=>Object.values(q.checks).every(c=>c==='pass')&&q.testFiles.length>0));
+  assert.equal(review.wholeScopeReady,true);assert.equal(review.held.length,0);
 });
 
-test('S3-002 retains all80 obligations and publishes exactly78 source/base/generator pairs, with both material holds absent',async()=>{
+test('S3-002 retains all80 obligations and registers all 80 source/base/generator pairs, with independent adaptations for 55 and 56',async()=>{
   assert.equal(review.expectedTotal,80);assert.deepEqual(review.includedNumbers,expected);
-  assert.deepEqual(review.held.map(h=>h.number),[55,56]);
-  assert(review.held.every(h=>h.reason.length>10 && !h.bodyPublished));assert.equal(review.wholeScopeReady,false);
-  assert.equal(expected.length,78);assert.deepEqual(annual.questionRefs.map(r=>sourceNumber(byRef.get(refKey(r))!)),expected);
+  assert.deepEqual(review.held,[]);assert.equal(review.wholeScopeReady,true);
+  assert.equal(expected.length,80);assert.deepEqual(annual.questionRefs.map(r=>sourceNumber(byRef.get(refKey(r))!)),expected);
   assert.deepEqual(stage3AutumnMorningDefinitions.map(d=>Number(d.source.split('-').at(-1))),expected);
   for(const n of expected){
     const original=originalsById.get(`question-ipa-${collection}-${n}`)!;
-    assert.equal(original.origin.kind,'official_reprint');assert.equal(original.learning.area,({T:'technology',M:'management',S:'strategy'} as const)[answers.records[n-1].officialArea as 'T'|'M'|'S']);
+    const adapted = n === 55 || n === 56;
+    assert.equal(original.origin.kind, adapted ? 'official_adaptation' : 'official_reprint');
+    assert.equal(original.learning.area,({T:'technology',M:'management',S:'strategy'} as const)[answers.records[n-1].officialArea as 'T'|'M'|'S']);
     assert.equal(original.correctAnswer.choiceId,original.choices['アイウエ'.indexOf(answers.records[n-1].officialKey)].id);
     const {base,template}=bookmarkTemplate(bundle,refOf(original),coverage);
+    if (adapted) {
+      assert.equal(original.origin.isModified,true);
+      assert.equal(original.origin.modificationBasis,'official_source');
+      assert.deepEqual(original.origin.derivedFrom,[]);
+      assert(original.origin.sourceRefs.some(r=>r.sourceId==='source-ipa-'+collection+'-qs'
+        && r.locator.questionNumber===String(n) && r.locator.page===(n===55?26:27)));
+      assert(original.correctAnswer.attribution.sourceRefs.some(r=>r.sourceId==='source-ipa-'+collection+'-ans'
+        && r.locator.questionNumber===String(n) && r.locator.page===1));
+      assert(!bundle.assets.some(a=>a.id==='asset-ipa-'+collection+'-'+n));
+      for (const q of [original,base]) {
+        assert.deepEqual(q.assetRefs,[]);
+        assert.equal(q.contexts.length,2);
+        q.contexts.forEach((context,index)=>{
+          const page=index+2;
+          assert(context.title.includes('p.'+page));
+          assert(context.content.attribution.sourceRefs.some(r=>r.sourceId==='source-ipa-'+collection+'-qs'
+            && r.locator.page===page));
+          assert(context.content.blocks.every(b=>b.type!=='image'));
+        });
+      }
+      const markup=render(h(Content,{content:original.prompt,bundle,assetUrls:{},showAttribution:false}));
+      const choices=render(h(AnswerChoices,{question:original,entry:{choiceOrder:original.choices.map(c=>c.id)},bundle,assetUrls:{},disabled:false,revealed:false}));
+      assert(!markup.includes('<img'));
+      assert(!choices.includes(' 正答'));
+      assert.equal((choices.match(/type="radio"/g)??[]).length,4);
+    }
     for(const q of [original,base]){const pages=materialPages(q);assert.deepEqual(pages[0].content.blocks,q.prompt.blocks);assert.equal(pages.filter(p=>p.commonReference).length,2);}
     if(n===8||n===41)for(const q of [original,base])assert(questionStudyTerms(q,bundle.assets).some(t=>t.sources?.includes(collection+'-'+n)),'source-specific study aids are connected in the ordinary runtime');
     assert.equal(await contentHash(base),template.originalContentSha256);assert.equal(template.generatorRef.id,'generator-source-'+collection+'-'+n);
@@ -79,7 +107,7 @@ test('S3-002 retains all80 obligations and publishes exactly78 source/base/gener
     assert(original.contexts.some(c=>c.content.attribution.sourceRefs.some(r=>r.locator.page===3)));
     for(const assetId of original.assetRefs){const a=bundle.assets.find(a=>a.id===assetId)!;const bytes=fs.readFileSync('public/data/'+a.path);assert.equal(await sha256(bytes),a.sha256);assert.equal(bytes.length,a.byteLength);assert(a.alt.length>30);}
   }
-  for(const held of review.held){
+  for(const held of heldQuestions){
     for(const prefix of ['question-ipa-','question-template-source-'])assert(!bundle.questions.some(q=>q.id===prefix+collection+'-'+held.number));
     assert(!bundle.templates.some(t=>t.id==='template-source-'+collection+'-'+held.number));
     assert(!bundle.assets.some(a=>a.id==='asset-ipa-'+collection+'-'+held.number));
@@ -97,44 +125,53 @@ test('S3-002 morning stays selectable in its year/period group while afternoon a
   }
 });
 
-test('S3-002 uses78 admitted questions, official150 minutes and independently fixed50/8/20 area counts',()=>{
-  const p=mixProfile(bundle,select('mix'));assert.equal(p.publicCount,78);assert.equal(p.questionCount,78);assert.equal(p.fullCount,undefined);
-  assert.deepEqual(p.quota,{technology:50,management:8,strategy:20});assert.equal(p.timeLimitSeconds,9000);
+test('S3-002 uses 80 admitted questions, official 150 minutes and independently fixed 50/10/20 area counts',()=>{
+  const p=mixProfile(bundle,select('mix'));assert.equal(p.publicCount,80);assert.equal(p.questionCount,80);assert.equal(p.fullCount,undefined);
+  assert.deepEqual(p.quota,{technology:50,management:10,strategy:20});assert.equal(p.timeLimitSeconds,9000);
   assert.throws(()=>mixProfile(bundle,{...select('mix'),size:'full'}),{code:'PROFILE_SCOPE'});
-  for(const kind of ['annual','mix'] as const){const selected=selectQuestions(bundle,select(kind),a=>a);assert.equal(selected.questions.length,78);assert.equal(selected.exam.questionCount,78);assert.equal(selected.exam.timeLimitSeconds,9000);assert.equal(selected.exam.practiceScope,'public_subset');}
+  for(const kind of ['annual','mix'] as const){const selected=selectQuestions(bundle,select(kind),a=>a);assert.equal(selected.questions.length,80);assert.equal(selected.exam.questionCount,80);assert.equal(selected.exam.timeLimitSeconds,9000);assert.equal(selected.exam.practiceScope,'public_subset');}
 });
 
-test('S3-002 search and bookmarks expose all78 originals, preserve source numbers after gaps and never expose held questions',()=>{
+test('S3-002 search and bookmarks expose all 80 questions with original source numbering',()=>{
   const own=new Set(expected.map(n=>'question-ipa-'+collection+'-'+n));
   assert.deepEqual(searchableQuestions(bundle).filter(q=>own.has(q.id)).map(q=>q.id).sort(),[...own].sort());
   const docs=questionSearchDocuments(bundle),found=findSearchDocuments(docs,{...emptySearch,year:2016,subject:'A',kind:'question'});
-  assert.equal(docs.filter(d=>own.has(d.question.id)).length,78);assert.equal(found.filter(d=>own.has(d.question.id)).length,78);
-  for(const n of [1,54,57,58,61,64,67,80]){
+  assert.equal(docs.filter(d=>own.has(d.question.id)).length,80);assert.equal(found.filter(d=>own.has(d.question.id)).length,80);
+  for(const n of [1,54,55,56,57,58,61,64,67,80]){
     const original=originalsById.get('question-ipa-'+collection+'-'+n)!;
     assert.match(sourceQuestionLabel(original),new RegExp('問'+n+'$'));assert.equal(displayQuestionNumber(original,0),String(n));
     const mark=makeBookmark(bundle,refOf(original),100000),{base}=bookmarkTemplate(bundle,refOf(original),coverage);
     assert.deepEqual(makeBookmark(bundle,refOf(base),100000),mark);
     assert.deepEqual(selectQuestions(bundle,bookmarkGroupSelection([mark]),a=>a).set.questionRefs,[refOf(base)]);
   }
-  for(const held of review.held)assert(!docs.some(d=>d.question.id==='question-ipa-'+collection+'-'+held.number));
+  for(const held of heldQuestions)assert(!docs.some(d=>d.question.id==='question-ipa-'+collection+'-'+held.number));
 });
 
-test('S3-002 actual annual and generated sessions preserve answers through JSON restore,150-minute timing and78-question grading',async()=>{
+test('S3-002 actual annual and generated sessions preserve answers through JSON restore,150-minute timing and 80-question grading',async()=>{
   for(const kind of ['annual','mix'] as const){
     const selection=select(kind),prepared=selectQuestions(bundle,selection,a=>a);
     let run=startRun(await prepareRun(bundle,selection,{},100000,undefined,prepared),101000);
-    assert.equal(run.issued.length,78);assert.equal(remaining(run,101000),9000);assert.equal(run.instances.length,kind==='mix'?78:0);
+    assert.equal(run.issued.length,80);assert.equal(remaining(run,101000),9000);assert.equal(run.instances.length,kind==='mix'?80:0);
     assert.deepEqual(run.issued.map(sourceNumber).sort((a,b)=>a-b),expected);
-    run=updateAnswer(run,run.issued[0].correctAnswer.choiceId,102000);
+    const answered = [55,56].map(number=>run.issued.findIndex(q=>sourceNumber(q)===number));
+    for (const index of answered) {
+      assert(index>=0);
+      // The app sets the current question index before passing its answer to updateAnswer.
+      run.session.currentIndex=index;
+      run=updateAnswer(run,run.issued[index].correctAnswer.choiceId,102000);
+    }
     const saved=JSON.parse(JSON.stringify(run)) as Run;await validateRun(saved);
-    assert.equal(saved.session.entries[0].selectedChoiceId,run.issued[0].correctAnswer.choiceId);assert.equal(remaining(saved,103000),8998);
+    for (const index of answered) {
+      assert.equal(saved.session.entries[index].selectedChoiceId,run.issued[index].correctAnswer.choiceId);
+    }
+    assert.equal(remaining(saved,103000),8998);
     const finished=finishRun(saved,'completed',104000);await validateRun(finished);
-    assert.equal(finished.result!.total,78);assert.equal(finished.result!.correct,1);assert.equal(finished.result!.unanswered,77);
-    const wrong=structuredClone(finished);wrong.exam.questionCount=80;await assert.rejects(validateRun(wrong),{code:'SESSION_CONFIG'});
+    assert.equal(finished.result!.total,80);assert.equal(finished.result!.correct,2);assert.equal(finished.result!.unanswered,78);
+    const wrong=structuredClone(finished);wrong.exam.questionCount=79;await assert.rejects(validateRun(wrong),{code:'SESSION_CONFIG'});
   }
 });
 
-test('S3-002 every445 finite binding renders through ordinary Content/AnswerChoices, with shared matrices and strict correlated diagrams',async()=>{
+test('S3-002 every 453 finite binding renders through ordinary Content/AnswerChoices, with shared matrices and strict correlated diagrams',async()=>{
   let total=0;
   for(const definition of stage3AutumnMorningDefinitions){
     const n=Number(definition.source.split('-').at(-1)),base=bundle.questions.find(q=>q.id==='question-template-source-'+definition.source)!,template=bundle.templates.find(t=>t.id==='template-source-'+definition.source)!;
@@ -175,5 +212,5 @@ test('S3-002 every445 finite binding renders through ordinary Content/AnswerChoi
       total++;
     }
   }
-  assert.equal(total,445);
+  assert.equal(total,453);
 });

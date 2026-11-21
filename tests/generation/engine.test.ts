@@ -46,8 +46,10 @@ test("distribution gate: real sources, official answer keys, JIS exclusion and S
   const autumnAssetPrefix = 'asset-ipa-2016h28a-fe-am-';
   const retainedAssets = b.assets.filter(asset => !isDeclaredExtensionAsset(asset));
   const autumnAssets = retainedAssets.filter(asset => asset.id.startsWith(autumnAssetPrefix));
+  const numbersWithOriginalImages = reviewedAutumn2016.includedNumbers.filter(number =>
+    !reviewedAutumn2016.numbersWithoutOriginalImages.includes(number));
   assert.deepEqual(autumnAssets.map(asset => asset.id).sort(), [
-    ...reviewedAutumn2016.includedNumbers.map(number => autumnAssetPrefix + number),
+    ...numbersWithOriginalImages.map(number => autumnAssetPrefix + number),
     autumnAssetPrefix + 'common-2', autumnAssetPrefix + 'common-3',
   ].sort());
   assert.equal(retainedAssets.length - autumnAssets.length, 1284,

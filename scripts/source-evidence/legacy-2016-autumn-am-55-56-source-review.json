@@ -1,0 +1,110 @@
+{
+  "collection": "2016h28a-fe-am",
+  "scope": "2016-autumn-am",
+  "checkedOn": "2026-11-21",
+  "verifiedPreviousPublished": 78,
+  "verifiedPreviousHeld": [
+    55,
+    56
+  ],
+  "numberOfPublished": 80,
+  "officialQuestionCount": 80,
+  "officialTimeLimitSeconds": 9000,
+  "donor": 1,
+  "donorId": "question-ipa-2016h28a-fe-am-1",
+  "donorBaseId": "question-template-source-2016h28a-fe-am-1",
+  "donorRightId": "rights-ipa-2016h28a-fe-am",
+  "commonPages": [
+    2,
+    3
+  ],
+  "commonRightsIds": [
+    "rights-ipa-2016h28a-fe-am"
+  ],
+  "commonAssetIds": [],
+  "questionPaper": {
+    "id": "source-ipa-2016h28a-fe-am-qs",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_fe_am_qs.pdf",
+    "sha256": "e288f1f0d8f8287702bbbba0b00643b0c24bfdb92660172806bbe137e93df7e5"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2016h28a-fe-am-ans",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_fe_am_ans.pdf",
+    "sha256": "7ed521a518b3d9d04a27cda699a0b29de9f911eb569fdb3cb6bf1ba39589bf90"
+  },
+  "answerPage": 1,
+  "questions": [
+    {
+      "number": 55,
+      "page": 26,
+      "key": "ア",
+      "area": "management",
+      "referenceInput": [
+        0
+      ],
+      "finiteInputs": 4,
+      "fixedAnswer": false,
+      "rightId": "rights-ipa-2016h28a-fe-am-55",
+      "change": "サービスデスクの組織構造の四つの役割を保ち、担当者の配置、仕事、窓口の違いを独立事例で表現した。",
+      "materialBoundary": "仮想・中央・ローカルの配置と部署兼任の誤答を保つ。兼任をフォロー・ザ・サンとして扱わない。ITIL原文・図版・提供者ロゴ・問55原画像を使わない。",
+      "references": [
+        {
+          "publisher": "University of Wollongong in Dubai",
+          "title": "ITIL 2011 Service Operation 第2版の書誌",
+          "url": "https://library.uowdubai.ac.ae/cgi-bin/koha/opac-detail.pl?biblionumber=23569",
+          "section": "ISBN 9780113313075",
+          "key": "primary-1",
+          "fact": "出題時点の分類・活動と各選択肢の対応を確認した。"
+        },
+        {
+          "publisher": "IPA",
+          "title": "2016年度春期 応用情報技術者試験 午前問55",
+          "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gn5o-att/2016h28h_ap_am_qs.pdf#page=25",
+          "section": "拠点に分かれた要員を単一の窓口として運用する仮想配置の公式設問",
+          "key": "primary-2",
+          "fact": "出題時点の分類・活動と各選択肢の対応を確認した。"
+        }
+      ]
+    },
+    {
+      "number": 56,
+      "page": 27,
+      "key": "イ",
+      "area": "management",
+      "referenceInput": [
+        0
+      ],
+      "finiteInputs": 4,
+      "fixedAnswer": false,
+      "rightId": "rights-ipa-2016h28a-fe-am-56",
+      "change": "サービスマネジメントの四つの活動を独立事例にし、該当するプロセスを判定する原問の条件を維持した。",
+      "materialBoundary": "SMSとサービスの双方が対象。Planの権限・責任・役割、Doの資源配分、Checkのレビュー、Actの承認済み改善実施を独自の業務事例で表現する。規格本文・引用文・問56原画像を使わない。",
+      "references": [
+        {
+          "publisher": "JSA",
+          "title": "JIS Q 20000-1:2012",
+          "url": "https://webdesk.jsa.or.jp/preview/pre_jis_q_20000_001_000_2012_j_ed10_ch.pdf",
+          "section": "4.5.2 e)、4.5.3 a)、4.5.4.3、4.5.5.2",
+          "key": "primary-1",
+          "fact": "出題時点の分類・活動と各選択肢の対応を確認した。"
+        },
+        {
+          "publisher": "JIPDEC",
+          "title": "ITSMSユーザーズガイド（2012年版対応）",
+          "url": "https://www.jipdec.or.jp/archives/publications/JIP-ITSMS111-20.pdf",
+          "section": "SMSとサービスへのPDCA適用",
+          "key": "primary-2",
+          "fact": "出題時点の分類・活動と各選択肢の対応を確認した。"
+        },
+        {
+          "publisher": "ISO",
+          "title": "ISO/IEC 20000-1:2011",
+          "url": "https://www.iso.org/standard/51986.html",
+          "section": "対応国際規格",
+          "key": "primary-3",
+          "fact": "出題時点の分類・活動と各選択肢の対応を確認した。"
+        }
+      ]
+    }
+  ]
+}

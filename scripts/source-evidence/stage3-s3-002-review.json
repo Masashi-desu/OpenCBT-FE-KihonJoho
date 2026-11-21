@@ -141,6 +141,8 @@
     52,
     53,
     54,
+    55,
+    56,
     57,
     58,
     59,
@@ -166,23 +168,11 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 55,
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false,
-      "reason": "ITIL2011に基づくサービスデスク組織の具体的な説明について、第三者表現の対応範囲と本アプリでの転載・改変条件の確認が未完了。単にITILという名称があることだけを理由にはしない。"
-    },
-    {
-      "number": 56,
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false,
-      "reason": "JIS Q20000-1:2012のPlan等の具体的活動を挙げる本文・選択肢について、規格内容の引用・転載・改変を認める条件が未確認。規格番号への言及だけとは区別する。"
-    }
-  ],
+  "numbersWithoutOriginalImages": [55, 56],
+  "held": [],
   "unprepared": [],
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "questionPaperSHA256": "e288f1f0d8f8287702bbbba0b00643b0c24bfdb92660172806bbe137e93df7e5",
   "answerPaperSHA256": "7ed521a518b3d9d04a27cda699a0b29de9f911eb569fdb3cb6bf1ba39589bf90",
   "candidateContentSHA256": "27aea56a0d426e8a4def8fd7aa661c614d112f887ee4e717c40c545c1122f355",
@@ -1241,6 +1231,44 @@
       ]
     },
     {
+      "number": 55,
+      "originalId": "question-ipa-2016h28a-fe-am-55",
+      "baseId": "question-template-source-2016h28a-fe-am-55",
+      "templateId": "template-source-2016h28a-fe-am-55",
+      "generatorId": "generator-source-2016h28a-fe-am-55",
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2016-autumn-am/legacy-2016-autumn-am-55-56.test.ts",
+        "tests/content/2016-autumn-am/stage3-2016-autumn-am-integration.test.ts",
+        "tests/booklets/2016-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 56,
+      "originalId": "question-ipa-2016h28a-fe-am-56",
+      "baseId": "question-template-source-2016h28a-fe-am-56",
+      "templateId": "template-source-2016h28a-fe-am-56",
+      "generatorId": "generator-source-2016h28a-fe-am-56",
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2016-autumn-am/legacy-2016-autumn-am-55-56.test.ts",
+        "tests/content/2016-autumn-am/stage3-2016-autumn-am-integration.test.ts",
+        "tests/booklets/2016-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 57,
       "originalId": "question-ipa-2016h28a-fe-am-57",
       "baseId": "question-template-source-2016h28a-fe-am-57",
@@ -1697,14 +1725,48 @@
     }
   ],
   "limits": [
-    "The initial 77 eligible questions retain their original review; the supplement has its own source and content record.",
-    "All 80 obligations remain with holds 55 and 56.",
-    "Static/pure metadata never replaces actual filesystem admission and actual release evidence."
+    "従前の78問と問57の個別査読は従前の記録を参照する。",
+    "問55・56は公式原問の正答・条件と四肢の役割を維持した独立改変版。第三者の原文・画像を含めない。",
+    "80問の候補に対する査読・実画面検証の記録であり、配信済みの証跡は公開CIと配信結果で確認する。"
   ],
   "supplements": [
     {
       "number": 57,
       "sourceReview": "scripts/source-evidence/legacy-2016-autumn-am-57-source-review.json"
+    },
+    {
+      "number": 55,
+      "sourceReview": "scripts/source-evidence/legacy-2016-autumn-am-55-56-source-review.json"
+    },
+    {
+      "number": 56,
+      "sourceReview": "scripts/source-evidence/legacy-2016-autumn-am-55-56-source-review.json"
     }
-  ]
+  ],
+  "checkedOn": "2026-11-21",
+  "latestSupplementCandidate": {
+    "numbers": [
+      55,
+      56
+    ],
+    "status": "verified_candidate",
+    "catalogSHA256": "5a4d7e9221c10728453dff30596c3200cbfcf185b5d1be86461cc33eaa06242d",
+    "evidence": {
+      "sourceReview": {
+        "path": "scripts/source-evidence/legacy-2016-autumn-am-55-56-source-review.json",
+        "sha256": "300095e4d49bdbeb1018c67e621d6bfd66c3f850c619ae2f7cd46aee48b66825",
+        "byteLength": 4482
+      },
+      "independent": {
+        "path": "output/source-review/holds-92-next/next-2016-autumn/independent.log",
+        "sha256": "a09d5fc4d47ad70254a06b7a4c4224aa477be5aab423f9c77360b513e9217a37",
+        "byteLength": 493
+      },
+      "normalApp": {
+        "path": "output/source-review/holds-92-next/next-2016-autumn/local-app.json",
+        "sha256": "c33204fe05f20e348c1529a2ab1c5d71b1253c5e968964273e6b77e2dc05778b",
+        "byteLength": 428
+      }
+    }
+  }
 }

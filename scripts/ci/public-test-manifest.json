@@ -5193,7 +5193,7 @@
       ]
     },
     "tests/booklets/2016-autumn-am/content-contract.test.ts": {
-      "count": 78,
+      "count": 80,
       "scopes": [
         "2016-autumn-am"
       ],
@@ -5275,7 +5275,9 @@
         "2016h28a-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2016h28a-fe-am-79: baseline, source answer and 64 seeded parameter sets",
         "2016h28a-fe-am-80: baseline, source answer and 64 seeded parameter sets",
-        "2016h28a-fe-am-57: baseline, source answer and 64 seeded parameter sets"
+        "2016h28a-fe-am-57: baseline, source answer and 64 seeded parameter sets",
+        "2016h28a-fe-am-55: baseline, source answer and 64 seeded parameter sets",
+        "2016h28a-fe-am-56: baseline, source answer and 64 seeded parameter sets"
       ],
       "sourceIds": [
         "2016h28a-fe-am-1",
@@ -5428,6 +5430,8 @@
           "question-ipa-2016h28a-fe-am-52",
           "question-ipa-2016h28a-fe-am-53",
           "question-ipa-2016h28a-fe-am-54",
+          "question-ipa-2016h28a-fe-am-55",
+          "question-ipa-2016h28a-fe-am-56",
           "question-ipa-2016h28a-fe-am-57",
           "question-ipa-2016h28a-fe-am-58",
           "question-ipa-2016h28a-fe-am-59",
@@ -5508,6 +5512,8 @@
           "template-source-2016h28a-fe-am-52",
           "template-source-2016h28a-fe-am-53",
           "template-source-2016h28a-fe-am-54",
+          "template-source-2016h28a-fe-am-55",
+          "template-source-2016h28a-fe-am-56",
           "template-source-2016h28a-fe-am-57",
           "template-source-2016h28a-fe-am-58",
           "template-source-2016h28a-fe-am-59",
@@ -5543,7 +5549,7 @@
         ]
       },
       "diagnostics": [
-        "2016-autumn-am: 78 domains, 454 valid inputs, 2270 initial draws, 454 draws with complete prior history; current-format domains retain all five paths."
+        "2016-autumn-am: 80 domains, 462 valid inputs, 2310 initial draws, 462 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2016-autumn-pm/bookmarks.test.ts": {
@@ -11866,6 +11872,12 @@
     },
     "tests/content/2016-autumn-am/legacy-2016-autumn-am-41-80.test.ts": {
       "count": 9,
+      "scopes": [
+        "2016-autumn-am"
+      ]
+    },
+    "tests/content/2016-autumn-am/legacy-2016-autumn-am-55-56.test.ts": {
+      "count": 3,
       "scopes": [
         "2016-autumn-am"
       ]
