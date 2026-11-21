@@ -1,0 +1,54 @@
+{
+  "collectionId": "2012h24a-fe-am",
+  "paperUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002h5m-att/2012h24a_fe_am_qs.pdf",
+  "answerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002h5m-att/2012h24a_fe_am_ans.pdf",
+  "questionPaperSHA256": "d6384768e2e84d3154ec4e6bf3bd477e683d67b20a360709d409079e93c56aea",
+  "answerPaperSHA256": "cd684f1f9742b266d610719114b0508cff48d6f58c0d05fdf141b645a7914d8b",
+  "checkedOn": "2026-11-21",
+  "number": 56,
+  "physicalPage": 24,
+  "printedPage": 24,
+  "answerPage": 1,
+  "officialArea": "management",
+  "officialKey": "ウ",
+  "evidence": [
+    {
+      "url": "https://www.itil.co.il/wp-content/uploads/2015/04/ITIL_2011_Glossary_GB-v1-0.pdf",
+      "locator": "AXELOS 2011 英語用語集 v1.0。change management、incident management、problem management、function、root cause、service desk。定義の事実照合用。"
+    },
+    {
+      "url": "https://itsmf.cz/wp/wp-content/uploads/2017/08/itSMF_An_Introductory_Overview_of_ITIL_V3_2011.pdf",
+      "locator": "itSMF ITIL 2011の概説。Service Transitionの変更管理、Service Operationのインシデント管理・問題管理・サービスデスク。"
+    }
+  ],
+  "choiceRoles": [
+    {
+      "key": "ア",
+      "name": "変更管理",
+      "kind": "process",
+      "indicators": ["インシデントへの対応", "既存サービスの変更", "新しいサービスの導入", "無駄を抑え", "安全"],
+      "distinction": "現状回復や障害原因の診断そのものより，変更を安全かつ効率的に実施することが中心。"
+    },
+    {
+      "key": "イ",
+      "name": "インシデント管理",
+      "kind": "process",
+      "indicators": ["障害で使えなくなった", "ITサービス", "約束した期限", "使える状態へ戻す"],
+      "distinction": "発生した障害からのサービス回復を扱う。原因除去の完了を回復条件に含めない。"
+    },
+    {
+      "key": "ウ",
+      "name": "問題管理",
+      "kind": "process",
+      "indicators": ["障害を引き起こす根本の要因", "見つけて取り除く", "障害が起きる前", "対策"],
+      "distinction": "障害原因を取り除き，予防する。単なる期限内回復より長期の改善を対象にする。"
+    },
+    {
+      "key": "エ",
+      "name": "サービスデスク",
+      "kind": "function",
+      "indicators": ["利用者", "一つの窓口", "業務への支障", "通常のサービスに戻す", "支援"],
+      "distinction": "利用者と提供組織をつなぐ受付の役割で，この問いでは三つのプロセスと区別する。"
+    }
+  ]
+}

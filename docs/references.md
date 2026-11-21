@@ -485,9 +485,9 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 ### 第3段階 S3-017 2012年度秋期・旧午前
 
-公式80問は全問必須で制限時間150分。掲載できる78問を年度別オリジナルとランダムミックスに収録し、時間付き練習の問数は収録数に合わせる。共通の論理回路表記はp.2、問題はp.3–35。[IPAの公式問題・解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html)・[公表問題の利用条件](https://www.ipa.go.jp/shiken/faq.html)。
+公式80問は全問必須で制限時間150分。問56・66を含む80問を年度別オリジナルとランダムミックスに収録し、時間付き練習の問数は収録数に合わせる。共通の論理回路表記はp.2、問題はp.3–35。[IPAの公式問題・解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/2012h24.html)・[公表問題の利用条件](https://www.ipa.go.jp/shiken/faq.html)。
 
-問56はITIL v3の日本語記述、問66は共通フレーム2007第2版の記述に関する利用条件を確認中で、原問番号を保留台帳に残す。問59は平成23年12月1日改訂の営業秘密管理指針を参照した監査設問で、指針の事例や本文を配布データへ同梱しない。[当時版の公表元を示す経済産業省報告書](https://www.meti.go.jp/policy/economy/chizai/chiteki/pdf/honpen.pdf)・[当時版の確認資料](https://www.it-shikaku.jp/kougi/doc/eigyouhimitsukanri.pdf)。
+問56はITIL v3で問題管理が目指す結果を、問66は共通フレーム2007第2版の対象別の要求事項を、それぞれ独立した事例で示す。四択の原順と公式正答ウを保持し、規格・書籍の定義文と原紙面は収録しない。問59は平成23年12月1日改訂の営業秘密管理指針を参照した監査設問で、指針の事例や本文を配布データへ同梱しない。[当時版の公表元を示す経済産業省報告書](https://www.meti.go.jp/policy/economy/chizai/chiteki/pdf/honpen.pdf)・[当時版の確認資料](https://www.it-shikaku.jp/kougi/doc/eigyouhimitsukanri.pdf)。
 
 問61は経済産業省の平成16年版システム管理基準と利用条件を確認して追加した。照合記録は `scripts/source-evidence/legacy-2012-autumn-am-61-source-review.json` に記録した。
 

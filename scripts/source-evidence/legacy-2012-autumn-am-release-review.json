@@ -3,7 +3,7 @@
   "taskId": "S3-017",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -61,6 +61,7 @@
     53,
     54,
     55,
+    56,
     57,
     58,
     59,
@@ -70,6 +71,7 @@
     63,
     64,
     65,
+    66,
     67,
     68,
     69,
@@ -85,20 +87,7 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 56,
-      "reason": "ITIL v3 Service Operation・同時代の用語集のプロセス目標とサービスデスクの複合的な具体表現を含む。四択の日本語表現の由来と旧版の再配布・改変条件を確認できるまで保留。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    },
-    {
-      "number": 66,
-      "reason": "共通フレーム2007第2版1.4／1.5／1.6.2の要求事項の具体的な記述。企画・要件定義のIPA拡張は確認できるが、選択肢全体の市販書籍・JIS系原文との表現境界を確認できるまで保留。同じ選択肢構成の2015年度春期問66も保留。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "d6384768e2e84d3154ec4e6bf3bd477e683d67b20a360709d409079e93c56aea",
   "rootSourceReview": {
     "status": "pass",
@@ -951,6 +940,21 @@
       ]
     },
     {
+      "number": 56,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2012-autumn-am/legacy-2012-autumn-am-56.test.ts",
+        "tests/content/2012-autumn-am/legacy-2012-autumn-am-integration.test.ts",
+        "tests/booklets/2012-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 57,
       "checks": {
         "transcription": "pass",
@@ -1081,6 +1085,21 @@
       "testFiles": [
         "tests/legacy-2012-autumn-am-54-80.test.ts",
         "tests/legacy-2012-autumn-am-integration.test.ts",
+        "tests/booklets/2012-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 66,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2012-autumn-am/legacy-2012-autumn-am-66.test.ts",
+        "tests/content/2012-autumn-am/legacy-2012-autumn-am-integration.test.ts",
         "tests/booklets/2012-autumn-am/content-contract.test.ts"
       ]
     },
@@ -1304,6 +1323,32 @@
       "path": "scripts/source-evidence/legacy-2012-autumn-am-61-source-review.json",
       "sha256": "53aac8d5d0b470cab02f778f43117bc32d867bacc08741b6669a405adef48083",
       "byteLength": 5604
+    }
+  },
+  "latestSupplementCandidate": {
+    "numbers": [
+      56,
+      66
+    ],
+    "status": "verified_candidate",
+    "checkedOn": "2026-11-21",
+    "catalogSHA256": "2fbc979184e15892a50295f0e1d30deb7916677c114c8c29c8e9eb8eb5e1e336",
+    "evidence": {
+      "sourceReview": {
+        "path": "scripts/source-evidence/legacy-2012-autumn-am-56-66-source-review.json",
+        "sha256": "f1b3bb8cb3ead58d7072bfc31bdb509c59a768672749b03bf3e38cc86f92bf72",
+        "byteLength": 7885
+      },
+      "independent": {
+        "path": "output/source-review/holds-92-next/next-2012-autumn-integrated/independent.log",
+        "sha256": "581b0cfa7df6d7caf4500c3ff04636682d06773f286ce9b1a02d3be6b9e42723",
+        "byteLength": 674
+      },
+      "normalApp": {
+        "path": "output/source-review/holds-92-next/next-2012-autumn-integrated/local-app.json",
+        "sha256": "602761bc366c67ac73668b0a5c37dfa704cc507f5e0851b0f20eb67ff630ea41",
+        "byteLength": 428
+      }
     }
   }
 }

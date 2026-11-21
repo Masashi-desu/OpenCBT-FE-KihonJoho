@@ -1,0 +1,151 @@
+{
+  "collection": "2012h24a-fe-am",
+  "scope": "2012-autumn-am",
+  "checkedOn": "2026-11-21",
+  "verifiedPreviousPublished": 78,
+  "verifiedPreviousHeld": [
+    56,
+    66
+  ],
+  "numberOfPublished": 80,
+  "admissionStatus": "candidate_pending_public_release",
+  "officialQuestionCount": 80,
+  "officialTimeLimitSeconds": 9000,
+  "practiceScope": "public_subset",
+  "donor": 55,
+  "donorId": "question-ipa-2012h24a-fe-am-55",
+  "donorBaseId": "question-template-source-2012h24a-fe-am-55",
+  "donorRightId": "rights-ipa-2012h24a-fe-am",
+  "commonPages": [
+    2
+  ],
+  "commonRightsIds": [
+    "rights-ipa-2012h24a-fe-am"
+  ],
+  "commonAssetIds": [],
+  "questionPaper": {
+    "id": "source-ipa-2012h24a-fe-am-qs",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002h5m-att/2012h24a_fe_am_qs.pdf",
+    "sha256": "d6384768e2e84d3154ec4e6bf3bd477e683d67b20a360709d409079e93c56aea"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2012h24a-fe-am-ans",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002h5m-att/2012h24a_fe_am_ans.pdf",
+    "sha256": "cd684f1f9742b266d610719114b0508cff48d6f58c0d05fdf141b645a7914d8b"
+  },
+  "answerPage": 1,
+  "questions": [
+    {
+      "number": 56,
+      "page": 24,
+      "key": "ウ",
+      "area": "management",
+      "referenceInput": [
+        2
+      ],
+      "finiteInputs": 3,
+      "fixedAnswer": false,
+      "rightId": "rights-ipa-2012h24a-fe-am-56",
+      "change": "ITIL v3の問題管理を問う。変更管理、インシデント管理、問題管理の目標と利用者向け単一窓口の機能を区別する。",
+      "materialBoundary": "ITIL原文、既存訳文、原図、原問題画像・転載altは同梱せず、公式問題と公式正答だけを直接参照し、独立で書いた本文・四肢・解説を配布する。参照資料の閲覧可能性を再配布の許諾に使わない。",
+      "references": [
+        {
+          "key": "primary-1",
+          "publisher": "AXELOS",
+          "title": "ITIL 2011 英語用語集 v1.0",
+          "section": "change management / incident management / problem management / service desk",
+          "url": "https://www.itil.co.il/wp-content/uploads/2015/04/ITIL_2011_Glossary_GB-v1-0.pdf",
+          "fact": "AXELOS 2011 英語用語集 v1.0。change management、incident management、problem management、function、root cause、service desk。定義の事実照合用。"
+        },
+        {
+          "key": "primary-2",
+          "publisher": "itSMF International",
+          "title": "An Introductory Overview of ITIL V3",
+          "section": "Service Transition / Service Operation",
+          "url": "https://itsmf.cz/wp/wp-content/uploads/2017/08/itSMF_An_Introductory_Overview_of_ITIL_V3_2011.pdf",
+          "fact": "itSMF ITIL 2011の概説。Service Transitionの変更管理、Service Operationのインシデント管理・問題管理・サービスデスク。"
+        }
+      ]
+    },
+    {
+      "number": 66,
+      "page": 30,
+      "key": "ウ",
+      "area": "strategy",
+      "referenceInput": [
+        0
+      ],
+      "finiteInputs": 8,
+      "fixedAnswer": false,
+      "rightId": "rights-ipa-2012h24a-fe-am-66",
+      "change": "原問は共通フレーム2007を明示。当時の第2版で、エはシステム全体を対象とする。2015春のソフトウェア品目と区別する。",
+      "materialBoundary": "共通フレーム2007の市販本の表現、原問の選択肢、JIS系の原文、問66の原紙面及び文字起こしは使わない。IPAによる当時の公開補足資料でプロセス境界と役割を判定し、本文・四肢を別の業務で独立記述する。2007年版の定義・要求事項の転載許諾を判断したものではない。",
+      "references": [
+        {
+          "key": "primary-1",
+          "publisher": "IPA",
+          "title": "共通フレーム2007第1版・第2版の位置づけ図",
+          "section": "第2版とJIS X 0160:2007追補1",
+          "url": "https://www.ipa.go.jp/archive/files/000004771.pdf",
+          "fact": "第2版発行時点、JIS X 0160:2007追補1と第2版との関係を照合。"
+        },
+        {
+          "key": "primary-2",
+          "publisher": "IPA",
+          "title": "機能要件の合意形成ガイド 概要編",
+          "section": "図1.1-2、図1.3-2、図1.3-3",
+          "url": "https://www.ipa.go.jp/archive/files/000004517.pdf",
+          "fact": "発注者側の業務要件及び機能要件、開発者が外部設計で行うシステム・ソフトウェア要件の具体化の区別を照合。図1.3-2は共通フレーム2007第2版p.25を明示。"
+        },
+        {
+          "key": "primary-3",
+          "publisher": "IPA",
+          "title": "非ウォーターフォール型開発WG活動報告書",
+          "section": "共通フレーム2007第2版の対応図",
+          "url": "https://www.ipa.go.jp/archive/files/000004565.pdf",
+          "fact": "企画1.4、要件定義1.5と、開発者が取り扱う開発1.6のうちシステム要件定義1.6.2を区別。"
+        },
+        {
+          "key": "primary-4",
+          "publisher": "IPA",
+          "title": "信頼性向上に向けたシステム開発共通リファレンス",
+          "section": "表5-1",
+          "url": "https://www.ipa.go.jp/archive/files/000004481.pdf",
+          "fact": "企画・システム化構想、要件定義・利害関係者要件、開発・システム要件定義1.6.2とソフトウェア要件定義1.6.4を別の項目とする。"
+        },
+        {
+          "key": "primary-5",
+          "publisher": "オーム社",
+          "title": "共通フレーム2007 第2版",
+          "section": "書誌情報と目次1.4、1.5、1.6",
+          "url": "https://www.ohmsha.co.jp/book/9784274502477.html",
+          "fact": "出版版の発行年と目次の1.4、1.5、1.6を確認。頒布や改変の許諾根拠としては使用しない。"
+        }
+      ],
+      "editionReview": "設問が共通フレーム2007を指定する。2009年10月の第2版を参照し、JIS X 0160:2007の追補1を含む版との関係をIPAの当時資料で照合した。第2版と2013年版の利用条件を区別する。",
+      "roleReview": [
+        {
+          "label": "ア",
+          "section": "共通フレーム2007第2版 1.5",
+          "reason": "業務の進め方と入出力、作業の責任・権限、業務上の規則や制約を、業務要件を定義する立場で扱う。"
+        },
+        {
+          "label": "イ",
+          "section": "同1.5",
+          "reason": "発注者側の要件定義で、業務を支えるシステムの機能と開発方式、運用手順や復旧時間などの要件をまとめる。"
+        },
+        {
+          "label": "ウ",
+          "section": "同1.4、1.4.2",
+          "reason": "経営・事業の目的に照らし、システムで取り組む必要がある現行業務の課題を捉え、システム化の構想を立てる。"
+        },
+        {
+          "label": "エ",
+          "section": "同1.6、1.6.2",
+          "reason": "開発者側のシステム要件定義で扱うシステム全体の機能、処理能力、ライフサイクル、信頼性、安全性、セキュリティ。2015年度春期問66のエが示すソフトウェア品目とは対象が異なる。"
+        }
+      ],
+      "generationReview": "企画で定義する内容を選ぶ基準問題ではウが正答。四肢の順序、各役割、取得・開発双方の境界を保持する。アとイを問う変化では、同じ要件定義プロセスでも定義する内容を区別できるように業務要件と機能要件・非機能要件を本文に明示した。二場面×四つの範囲の全8入力を独立内容テストで検査する。"
+    }
+  ]
+}

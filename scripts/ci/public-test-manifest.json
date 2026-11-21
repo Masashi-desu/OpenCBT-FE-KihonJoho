@@ -1881,7 +1881,7 @@
       ]
     },
     "tests/booklets/2012-autumn-am/content-contract.test.ts": {
-      "count": 78,
+      "count": 80,
       "scopes": [
         "2012-autumn-am"
       ],
@@ -1963,7 +1963,9 @@
         "2012h24a-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2012h24a-fe-am-79: baseline, source answer and 64 seeded parameter sets",
         "2012h24a-fe-am-80: baseline, source answer and 64 seeded parameter sets",
-        "2012h24a-fe-am-61: baseline, source answer and 64 seeded parameter sets"
+        "2012h24a-fe-am-61: baseline, source answer and 64 seeded parameter sets",
+        "2012h24a-fe-am-56: baseline, source answer and 64 seeded parameter sets",
+        "2012h24a-fe-am-66: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -2119,6 +2121,7 @@
           "question-ipa-2012h24a-fe-am-53",
           "question-ipa-2012h24a-fe-am-54",
           "question-ipa-2012h24a-fe-am-55",
+          "question-ipa-2012h24a-fe-am-56",
           "question-ipa-2012h24a-fe-am-57",
           "question-ipa-2012h24a-fe-am-58",
           "question-ipa-2012h24a-fe-am-59",
@@ -2129,6 +2132,7 @@
           "question-ipa-2012h24a-fe-am-63",
           "question-ipa-2012h24a-fe-am-64",
           "question-ipa-2012h24a-fe-am-65",
+          "question-ipa-2012h24a-fe-am-66",
           "question-ipa-2012h24a-fe-am-67",
           "question-ipa-2012h24a-fe-am-68",
           "question-ipa-2012h24a-fe-am-69",
@@ -2199,6 +2203,7 @@
           "template-source-2012h24a-fe-am-53",
           "template-source-2012h24a-fe-am-54",
           "template-source-2012h24a-fe-am-55",
+          "template-source-2012h24a-fe-am-56",
           "template-source-2012h24a-fe-am-57",
           "template-source-2012h24a-fe-am-58",
           "template-source-2012h24a-fe-am-59",
@@ -2209,6 +2214,7 @@
           "template-source-2012h24a-fe-am-63",
           "template-source-2012h24a-fe-am-64",
           "template-source-2012h24a-fe-am-65",
+          "template-source-2012h24a-fe-am-66",
           "template-source-2012h24a-fe-am-67",
           "template-source-2012h24a-fe-am-68",
           "template-source-2012h24a-fe-am-69",
@@ -2233,7 +2239,7 @@
         ]
       },
       "diagnostics": [
-        "2012-autumn-am: 78 domains, 297 valid inputs, 1485 initial draws, 297 draws with complete prior history; current-format domains retain all five paths."
+        "2012-autumn-am: 80 domains, 308 valid inputs, 1540 initial draws, 308 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2012-autumn-pm/bookmarks.test.ts": {
@@ -11473,6 +11479,18 @@
     },
     "tests/content/2012-autumn-am/legacy-2012-autumn-am-54-80.test.ts": {
       "count": 26,
+      "scopes": [
+        "2012-autumn-am"
+      ]
+    },
+    "tests/content/2012-autumn-am/legacy-2012-autumn-am-56.test.ts": {
+      "count": 3,
+      "scopes": [
+        "2012-autumn-am"
+      ]
+    },
+    "tests/content/2012-autumn-am/legacy-2012-autumn-am-66.test.ts": {
+      "count": 2,
       "scopes": [
         "2012-autumn-am"
       ]
