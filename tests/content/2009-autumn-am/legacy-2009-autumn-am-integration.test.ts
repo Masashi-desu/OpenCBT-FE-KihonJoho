@@ -19,6 +19,7 @@ import { sourceCollections } from '../../../src/core/source-collections';
 import { displayQuestionNumber } from '../../../src/core/source-label';
 import { refOf, type Run, type Selection } from '../../../src/core/types';
 import { AnswerChoices } from '../../../src/ui/AnswerChoices';
+import { Content } from '../../../src/ui/Content';
 import { materialPages } from '../../../src/ui/MaterialViewer';
 
 const collection = official.collectionId;
@@ -38,6 +39,8 @@ test('S3-029 preserves all official obligations and admits only the reviewed sou
   const annual = sourceCollections(bundle, 'A').find(item => item.id === setId);
   assert(annual);
   assert.equal(official.records.length, 80);
+  assert.deepEqual(held, []);
+  assert.equal(annual.questionRefs.length, 80);
   assert.equal(published.length + held.length, official.officialQuestionCount);
   assert.deepEqual(sourceScope.filter(id => id.startsWith(`${collection}-`)), official.records.map(row => `${collection}-${row.number}`));
   assert.deepEqual(annual.questionRefs.map(ref => ref.questionId), published.map(row => originalId(row.number)));
@@ -93,8 +96,12 @@ test('S3-029 uses its year and period, the admitted count and the official 150-m
   const afternoonAvailable = sourceScope.some(id => id.startsWith('2009h21a-fe-pm-') && !Object.hasOwn(sourceExclusions, id));
   assert.deepEqual(menuSubjectOptions(group).map(option => [option.title, option.available]),
     [['旧制度・午前', true], ['旧制度・午後', afternoonAvailable]]);
-  const configured = bundle.exams.find(exam => exam.id === `exam-${collection}-practice`);
-  assert.equal(configured?.practiceScope, 'public_subset');
+  const study = bundle.exams.find(exam => exam.id === `exam-${collection}-study`);
+  const practice = bundle.exams.find(exam => exam.id === `exam-${collection}-practice`);
+  assert.equal(study?.questionCount, 80);
+  assert.equal(practice?.questionCount, 80);
+  assert.equal(practice?.practiceScope, 'public_subset');
+  assert.equal(practice?.timeLimitSeconds, official.officialTimeLimitSeconds);
   const profile = mixProfile(bundle, config('mix'));
   assert.deepEqual(profile.quota, Object.fromEntries(['technology', 'management', 'strategy'].map(area =>
     [area, published.filter(row => row.officialArea === area).length])));
@@ -113,6 +120,8 @@ test('S3-029 keeps search, bookmark identity and original numbering across publi
   assert.deepEqual(originals.map(question => question.id).sort(), published.map(row => originalId(row.number)).sort());
   const matched = findSearchDocuments(questionSearchDocuments(bundle), { ...emptySearch, query: 'プロジェクト', year: 2009 });
   assert(matched.some(result => result.question.id === originalId(51)));
+  const itService = findSearchDocuments(questionSearchDocuments(bundle), { ...emptySearch, query: 'サービスサポート', year: 2009 });
+  assert(itService.some(result => result.question.id === originalId(56)));
   for (const row of published) {
     const original = originals.find(item => item.id === originalId(row.number));
     assert(original);
@@ -130,10 +139,18 @@ test('S3-029 original and mix practice preserve timing, answered choices and act
     assert.equal(run.issued.length, published.length);
     assert.equal(run.instances.length, kind === 'mix' ? published.length : 0);
     assert.equal(remaining(run, 101000), official.officialTimeLimitSeconds);
-    run = updateAnswer(run, run.issued[0].correctAnswer.choiceId, 102000);
+    const answeredIndex = kind === 'annual'
+      ? run.issued.findIndex(question => question.id === originalId(56))
+      : run.instances.find(instance => instance.templateRef.id === `template-source-${collection}-56`)?.entryIndex ?? -1;
+    assert(answeredIndex >= 0);
+    run.session.currentIndex = answeredIndex;
+    const correctChoice = run.issued[answeredIndex].correctAnswer.choiceId;
+    assert(correctChoice);
+    run = updateAnswer(run, correctChoice, 102000);
     const saved = JSON.parse(JSON.stringify(run)) as Run;
     await validateRun(saved);
-    assert.equal(saved.session.entries[0].selectedChoiceId, run.issued[0].correctAnswer.choiceId);
+    assert.equal(saved.session.currentIndex, answeredIndex);
+    assert.equal(saved.session.entries[answeredIndex].selectedChoiceId, correctChoice);
     const completed = finishRun(saved, 'completed', 103000);
     await validateRun(completed);
     assert.equal(completed.result?.total, published.length);
@@ -185,14 +202,18 @@ test('S3-029 attributes each original and adaptation to the correct booklet and 
   for (const row of published) {
     const original = bundle.questions.find(question => question.id === originalId(row.number));
     assert(original);
-    assert.equal(original.origin.isModified, row.number === 61);
+    assert.equal(original.origin.isModified, row.number === 56 || row.number === 61);
     const { base, template } = bookmarkTemplate(bundle, refOf(original));
     assert(base.origin.isModified);
     assert.equal(original.prompt.attribution.sourceRefs[0].sourceId, `source-ipa-${collection}-qs`);
     assert.equal(original.correctAnswer.attribution.sourceRefs[0].sourceId, `source-ipa-${collection}-ans`);
-    assert(original.prompt.attribution.rightsRefs.includes(rightId));
-    assert(base.prompt.attribution.rightsRefs.includes(rightId));
-    assert(template.attribution.rightsRefs.includes(rightId));
+    const questionRightId = row.number === 56 ? `rights-ipa-${collection}-56-adapted` : rightId;
+    assert(original.prompt.attribution.rightsRefs.includes(questionRightId));
+    assert(base.prompt.attribution.rightsRefs.includes(questionRightId));
+    assert(template.attribution.rightsRefs.includes(questionRightId));
+    if (row.number === 56) {
+      assert.equal(bundle.rights.find(right => right.id === questionRightId)?.licenseId, 'LicenseRef-IPA-Past-Exam');
+    }
     assert.deepEqual(original.explanation.attribution.rightsRefs, ['rights-original']);
     assert.deepEqual(base.explanation.attribution.rightsRefs, ['rights-original']);
   }
@@ -219,4 +240,49 @@ test('S3-029 preserves the original choice matrix headings and groups', () => {
   assert.equal((firewall.match(/>発信</g) ?? []).length, 4);
   assert.equal((firewall.match(/>応答</g) ?? []).length, 4);
   assert.equal((firewall.match(/type="radio"/g) ?? []).length, 4);
+});
+
+test('S3-029問56は公式正答エを維持し、年度別と生成経路に3列6行の表を表示する', () => {
+  const bundle = fixture();
+  const original = bundle.questions.find(question => question.id === originalId(56));
+  assert(original);
+  assert.equal(original.origin.kind, 'official_adaptation');
+  assert.equal(original.origin.modificationBasis, 'official_source');
+  assert.deepEqual(original.origin.derivedFrom, []);
+  assert.equal(original.origin.changes[0].affectsAnswer, false);
+  assert.deepEqual(original.assetRefs, []);
+  assert(!bundle.assets.some(asset => asset.id === `asset-ipa-${collection}-56`));
+
+  const [paper] = original.origin.sourceRefs;
+  const [answer] = original.correctAnswer.attribution.sourceRefs;
+  assert.deepEqual([paper.sourceId, paper.locator.page, paper.locator.questionNumber],
+    [`source-ipa-${collection}-qs`, 24, '56']);
+  assert.equal(original.correctAnswer.attribution.origin, 'official');
+  assert.deepEqual([answer.sourceId, answer.locator.page, answer.locator.questionNumber],
+    [`source-ipa-${collection}-ans`, 1, '56']);
+  assert.equal(bundle.sources.find(source => source.id === paper.sourceId)?.sha256, official.questionPaperSHA256);
+  assert.equal(bundle.sources.find(source => source.id === answer.sourceId)?.sha256, official.answerPaperSHA256);
+
+  const { base, template } = bookmarkTemplate(bundle, refOf(original));
+  assert.deepEqual(base.origin.derivedFrom, [refOf(original)]);
+  const generated = bindQuestion(base, template, [3], 's3-029-q56-native-table', '2026-11-21T00:00:00Z');
+  assert.notDeepEqual(generated.prompt.blocks, base.prompt.blocks);
+  for (const question of [original, base, generated]) {
+    assert.equal(question.choiceShuffleAllowed, false);
+    assert.equal(question.correctAnswer.choiceId, question.choices[3].id);
+    const [page, ...otherPages] = materialPages(question);
+    assert(page && !page.commonReference && otherPages.length === 0);
+    const [stem, table] = page.content.blocks;
+    assert(stem.type === 'paragraph' && table.type === 'table');
+    assert.deepEqual(table.columns, ['種別', '名称', '概要']);
+    assert.deepEqual(table.rows.map(row => row.length), Array(6).fill(3));
+    assert.equal(table.rows[1][1], 'a');
+    const html = renderToStaticMarkup(createElement(Content, { content: page.content, bundle, assetUrls: {}, showAttribution: false }));
+    assert.equal((html.match(/scope="col"/g) ?? []).length, 3);
+    const rows = html.match(/<tbody>(.*)<\/tbody>/)?.[1].match(/<tr>.*?<\/tr>/g);
+    assert(rows && rows.length === 6);
+    assert.deepEqual(rows.map(row => (row.match(/<td\b/g) ?? []).length), Array(6).fill(3));
+    assert.match(rows[1], />a<\/span>/);
+    assert(!html.includes('問題管理'));
+  }
 });

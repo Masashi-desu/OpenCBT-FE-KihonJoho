@@ -567,9 +567,9 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 ### 第3段階 S3-029 2009年度秋期・旧午前
 
-2009年10月18日実施。公式は全80問必須で制限時間150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。問題はp.3〜32で、p.2は白紙。年度別オリジナルとランダムミックスに79問を収録する。 [IPAの公式問題・解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/2009h21.html) [試験実施日](https://www.ipa.go.jp/shiken/goukaku/happyobi.html) [IPAの過去問題利用条件](https://www.ipa.go.jp/shiken/faq.html)
+2009年10月18日実施。公式は全80問必須で制限時間150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。問題はp.3〜32で、p.2は白紙。年度別オリジナルとランダムミックスに80問を収録する。 [IPAの公式問題・解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/2009h21.html) [試験実施日](https://www.ipa.go.jp/shiken/goukaku/happyobi.html) [IPAの過去問題利用条件](https://www.ipa.go.jp/shiken/faq.html)
 
-問56のITIL v2のService Supportの定義表は、再配布・改変の条件を確認できるまで保留する。問66は経済産業省のシステム管理基準における開発計画と照合し、出典と公共データ利用規約を表示する。問71は出題時の政府調達協定を参照する。 [システム管理基準追補版](https://www.meti.go.jp/policy/netsecurity/docs/secgov/2007_ZaimuHoukokuNiKakaruITTouseiGuidance.pdf) [経済産業省の利用規約](https://www.meti.go.jp/main/rules.html) [WTO政府調達協定1994年版第VI条](https://www.wto.org/english/docs_e/legal_e/gpr-94_01_e.htm)
+問56はITIL v2のService Supportの機能と五つのプロセスを独立した3列6行の表で整理する。第2行の空欄、四肢の順序、公式正答エを保持し、書籍の定義文と表の原紙面は収録しない。問66は経済産業省のシステム管理基準における開発計画と照合し、出典と公共データ利用規約を表示する。問71は出題時の政府調達協定を参照する。 [システム管理基準追補版](https://www.meti.go.jp/policy/netsecurity/docs/secgov/2007_ZaimuHoukokuNiKakaruITTouseiGuidance.pdf) [経済産業省の利用規約](https://www.meti.go.jp/main/rules.html) [WTO政府調達協定1994年版第VI条](https://www.wto.org/english/docs_e/legal_e/gpr-94_01_e.htm)
 
 問61を追加した。EAの四体系と役割を出題時の資料から確認し、原の空欄と非表示箇所を示す独立の参考図を編集した。元の図の転載は保留する。IPAの原本文・択・公式正答を保持する。 [EA策定ガイドライン](https://dl.ndl.go.jp/view/prepareDownload?contentNo=2&itemId=info%3Andljp%2Fpid%2F1285927) [経済産業省説明資料 PDF p.9](https://www.rieti.go.jp/users/it/column/files/EA1.pdf#page=9) [素材の査読記録](../scripts/source-evidence/legacy-2009-autumn-am-61-source-review.json)
 

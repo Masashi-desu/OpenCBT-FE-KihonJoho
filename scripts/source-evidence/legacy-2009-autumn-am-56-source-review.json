@@ -1,0 +1,77 @@
+{
+  "collectionId": "2009h21a-fe-am",
+  "checkedOn": "2026-11-21",
+  "question": {
+    "number": 56,
+    "page": 24,
+    "answerPage": 1,
+    "answer": "エ",
+    "area": "management",
+    "questionPaper": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_fe_am_qs.pdf",
+    "questionPaperSHA256": "6d38f436d911e7c0bdd10c885194606c07c6a6d635835d97e8f6fef1964f3ed4",
+    "answerPaper": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_fe_am_ans.pdf",
+    "answerPaperSHA256": "58ac625e23bc6b5eeae1f3b870a22beccb2633ea56b10c7ec9587f3c421924d5"
+  },
+  "editionReview": "原冊子がITIL v2を指定。Office of Government Commerce著、Stationery Office刊『Service Support』（2000年、ISBN 0113300158）の書誌と、ITU-T M.3050 Supplement 1（05/2004）の分類を照合した。",
+  "materialReview": {
+    "classification": "official_adaptation",
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "boundary": "原紙に載る定義表、市販書の本文・定型訳、ITU勧告の文章・図表、問題冊子の画像・原文転記は配布しない。各プロセス・機能の呼称と分類を事実として参照し、概要を独立に記述する。",
+    "additionalMaterials": "共通表記として配信する資料はない。冊子の2ページは白紙で、出典・表示ページを追加しない。",
+    "thirdParty": "ITUの資料は事実確認に使用した。資料の入手可能性を本文・図表の再配布許諾に用いない。"
+  },
+  "tableReview": {
+    "columns": [
+      "種別",
+      "名称",
+      "概要"
+    ],
+    "bodyRows": 6,
+    "scope": "上からインシデント管理、空欄a、構成管理、変更管理、リリース管理、サービスデスク。先頭5行はプロセス、最後は機能。結合されていた種別欄を各行に示す。",
+    "blank": {
+      "row": 2,
+      "column": 2,
+      "label": "a"
+    },
+    "change": "原表の画像を使わず、各行を見出しのあるネイティブ表で示す。"
+  },
+  "roleReview": [
+    {
+      "label": "ア",
+      "term": "ITサービス継続性管理",
+      "group": "service-delivery",
+      "reason": "大きなサービス中断に備え，事業継続に必要なITサービスの回復を計画する。"
+    },
+    {
+      "label": "イ",
+      "term": "可用性管理",
+      "group": "service-delivery",
+      "reason": "合意に達する稼働水準を監視し改善する。"
+    },
+    {
+      "label": "ウ",
+      "term": "サービスレベル管理",
+      "group": "service-delivery",
+      "reason": "提供水準を定めて合意し，継続して維持する。"
+    },
+    {
+      "label": "エ",
+      "term": "問題管理",
+      "group": "service-support",
+      "reason": "障害・問題の原因を調べ，影響を抑え，同じ障害が繰り返されるのを防ぐ。"
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://www.itu.int/rec/T-REC-M.3050-200405-S%21Sup1/en",
+      "locator": "7.1.1–7.1.6、7.2.1、7.2.4、7.2.5",
+      "finding": "v2当時のサービスサポートの5プロセス・1機能と、誤答三つのサービスデリバリ所属を確認する。"
+    },
+    {
+      "url": "https://ndlsearch.ndl.go.jp/en/books/R100000136-I1971430859720182591",
+      "locator": "書誌、ISBN 0113300158",
+      "finding": "サービスサポートの出題時版を識別する。"
+    }
+  ],
+  "generationReview": "基準は[0]。空欄行の概要を4条件で可変にし、業務への影響を抑えながら原因を調べ、再発を防ぐという役割を全条件で保つ。原四肢のうちサービスサポートのプロセスは問題管理のみで、原肢の順序と役割を保つ間は正答エを固定する。"
+}

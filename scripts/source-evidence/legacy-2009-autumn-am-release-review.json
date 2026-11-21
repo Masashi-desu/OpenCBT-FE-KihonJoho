@@ -3,7 +3,7 @@
   "taskId": "S3-029",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -61,6 +61,7 @@
     53,
     54,
     55,
+    56,
     57,
     58,
     59,
@@ -86,37 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 56,
-      "reason": "ITIL v2のService Supportの5プロセスと1機能の説明表について、第三者資料に由来する具体的表現の公開Gitへの同梱・ブラウザ表示・改変の条件を確認できず、保留。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "6d38f436d911e7c0bdd10c885194606c07c6a6d635835d97e8f6fef1964f3ed4",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-029-2009-autumn-am/PREFLIGHT-REVIEW.json",
-      "sha256": "99d03a9c5623bdf0ffbdd0e753de6e41fb0a17781c76c7ee8735d27c0e5ad64a",
-      "byteLength": 6583
+      "path": "scripts/source-evidence/legacy-2009-autumn-am-56-source-review.json",
+      "sha256": "f5d211ef407c33f28cb74562e89a0a5c1df32155f479cbf49be24376316e6bd0",
+      "byteLength": 3807
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-029-2009-autumn-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "fc34abc151f6edf6cc8efaca20fe05ee0696223ebda2e49af51e2b041d6b1f33",
-      "byteLength": 1133
+      "path": "output/source-review/holds-92-next/next-2009-autumn/independent.log",
+      "sha256": "39056e53c26fa64e1d8e21c067b9f4b6714df74265a413f4b74e24571d292cfe",
+      "byteLength": 406
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-029/local.json",
-      "sha256": "3e3acfd4c0e7ebfa4283a6f2f667c4c4a8b3ff0cd64fc91cd33b530b6f9edb40",
-      "byteLength": 2418
+      "path": "output/source-review/holds-92-next/next-2009-autumn/local-app.json",
+      "sha256": "bed4bc8e9573dedd5f805cd269fd924d5de11993850d440b101c42ec0620a2d7",
+      "byteLength": 445
     }
   },
   "questions": [
@@ -946,6 +940,21 @@
       ]
     },
     {
+      "number": 56,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2009-autumn-am/legacy-2009-autumn-am-56.test.ts",
+        "tests/content/2009-autumn-am/legacy-2009-autumn-am-integration.test.ts",
+        "tests/booklets/2009-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 57,
       "checks": {
         "transcription": "pass",
@@ -1315,6 +1324,17 @@
         "sha256": "7d070527f3744e6d81240ee1ec8f42283df9c57075a291372ef13c256da569b4",
         "catalogSHA256": "d4b50f7d42202eb3fcb7e181822c4d8e24263b9ff34d8ce9a14d3cd80c0bfff9"
       }
+    },
+    {
+      "previouslyHeld": [
+        56
+      ],
+      "includedNumbers": [
+        56
+      ],
+      "officialQuestionPaperSHA256": "6d38f436d911e7c0bdd10c885194606c07c6a6d635835d97e8f6fef1964f3ed4",
+      "candidateCatalogSHA256": "5e5cac7a06b547c7a04420b9c641578aa46af24256000d79e7a0fe5faf61d595",
+      "verificationDate": "2026-11-21"
     }
   ]
 }

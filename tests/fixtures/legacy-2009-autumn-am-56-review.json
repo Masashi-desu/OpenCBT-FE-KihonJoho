@@ -1,0 +1,70 @@
+{
+  "collectionId": "2009h21a-fe-am",
+  "paperUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_fe_am_qs.pdf",
+  "answerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f3yi-att/2009h21a_fe_am_ans.pdf",
+  "questionPaperSHA256": "6d38f436d911e7c0bdd10c885194606c07c6a6d635835d97e8f6fef1964f3ed4",
+  "answerPaperSHA256": "58ac625e23bc6b5eeae1f3b870a22beccb2633ea56b10c7ec9587f3c421924d5",
+  "checkedOn": "2026-11-21",
+  "number": 56,
+  "physicalPage": 24,
+  "printedPage": 24,
+  "answerPage": 1,
+  "officialArea": "management",
+  "officialKey": "エ",
+  "evidence": [
+    {
+      "url": "https://ndlsearch.ndl.go.jp/en/books/R100000136-I1971430859720182591",
+      "locator": "Service Support、Stationery Office刊、2000年。書誌のみ。"
+    },
+    {
+      "url": "https://www.itu.int/rec/T-REC-M.3050-200405-S%21Sup1/en",
+      "locator": "2004年5月版 §7.1.1–7.1.6 のサービスサポートと §7.2.1、§7.2.4、§7.2.5 のサービスデリバリ。"
+    }
+  ],
+  "columns": ["種別", "名称", "概要"],
+  "rows": [
+    {
+      "category": "プロセス",
+      "label": "インシデント管理",
+      "meaning": ["通常のサービス", "早く取り戻し", "業務の中断や遅れを小さく"]
+    },
+    {
+      "category": "プロセス",
+      "label": "a",
+      "meaning": []
+    },
+    {
+      "category": "プロセス",
+      "label": "構成管理",
+      "meaning": ["構成アイテム（CI）", "構成管理データベース（CMDB）", "最新", "他のプロセス"]
+    },
+    {
+      "category": "プロセス",
+      "label": "変更管理",
+      "meaning": ["変更要求（RFC）", "影響", "優先度", "実施を認めるか"]
+    },
+    {
+      "category": "プロセス",
+      "label": "リリース管理",
+      "meaning": ["承認済み", "場所", "適切な時期", "配備"]
+    },
+    {
+      "category": "機能",
+      "label": "サービスデスク",
+      "meaning": ["利用する顧客", "提供組織", "共通の受付"]
+    }
+  ],
+  "blank": { "name": "a", "row": 1, "column": 1 },
+  "choiceRoles": [
+    { "key": "ア", "name": "ITサービス継続性管理", "group": "service-delivery", "purpose": "大きなサービス中断に備え，事業継続に必要なITサービスの回復を計画する。" },
+    { "key": "イ", "name": "可用性管理", "group": "service-delivery", "purpose": "合意に達する稼働水準を監視し改善する。" },
+    { "key": "ウ", "name": "サービスレベル管理", "group": "service-delivery", "purpose": "提供水準を定めて合意し，継続して維持する。" },
+    { "key": "エ", "name": "問題管理", "group": "service-support", "purpose": "障害・問題の原因を調べ，影響を抑え，同じ障害が繰り返されるのを防ぐ。" }
+  ],
+  "cases": [
+    { "affected": ["障害", "問題"], "diagnosis": ["根本原因", "調べる"], "mitigation": ["業務への影響を抑え"], "prevention": ["同じ原因", "繰り返さない"] },
+    { "affected": ["月末", "集計サービス"], "diagnosis": ["共有ディスクの空き", "原因"], "mitigation": ["集計時刻をずらし", "業務への影響"], "prevention": ["削除漏れを直して", "再発を防ぐ"] },
+    { "affected": ["勤怠の登録", "毎朝"], "diagnosis": ["同時実行", "接続を使い切る原因"], "mitigation": ["部署ごと", "登録時間をずらし"], "prevention": ["未使用の接続を返さない処理を直し", "同じ停止を防ぐ"] },
+    { "affected": ["受注の通知", "遅れる"], "diagnosis": ["送信待ちの列", "原因を調べる"], "mitigation": ["重要な通知", "別経路"], "prevention": ["処理済みの通知が再投入", "再発を防ぐ"] }
+  ]
+}
