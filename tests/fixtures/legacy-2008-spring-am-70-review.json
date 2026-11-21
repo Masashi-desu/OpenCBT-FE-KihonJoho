@@ -1,0 +1,168 @@
+{
+  "source": "2008h20h-fe-am-70",
+  "number": 70,
+  "historicalYear": 2008,
+  "checkedOn": "2026-11-21",
+  "officialKey": "ア",
+  "physicalPage": 29,
+  "printedPage": 29,
+  "questionPaperSHA256": "f8e01366ea331214bbb13deeaa942ffc07a4e0100f29639eb85c40dac7bcc6eb",
+  "answerPaperSHA256": "290380f966b2509cd7ffb5a94f2c292d4cb39169387edc2ec5f894366b423579",
+  "roles": [
+    {
+      "position": "ア",
+      "organization": "日本工業標準調査会",
+      "descriptionEvidence": [
+        "工業標準化法",
+        "経済産業省",
+        "審議会",
+        "国家規格",
+        "審議する"
+      ],
+      "explanationEvidence": [
+        "第3条",
+        "第11条",
+        "主務大臣",
+        "議決"
+      ],
+      "falseMatchReasons": {
+        "電気規格調査会": "電気学会に属する規格組織で、経済産業省の審議会ではない。",
+        "IEEE": "国際的な専門団体で、工業標準化法の審議会ではない。",
+        "電子情報技術産業協会": "業界団体で、工業標準化法の審議会ではない。"
+      },
+      "references": [
+        {
+          "url": "https://laws.e-gov.go.jp/law/324AC0000000185?occasion_date=20061223",
+          "locator": "工業標準化法第3条、第11条",
+          "fact": "日本工業標準調査会を経済産業省に置き、主務大臣による標準制定に先立ち日本工業標準調査会の議決を求める。"
+        },
+        {
+          "url": "https://www.shugiin.go.jp/internet/itdb_houseie.nsf/html/housei/h145099.htm",
+          "locator": "経済産業省設置法第9条",
+          "fact": "経済産業省の審議会等に日本工業標準調査会が掲げられている。"
+        },
+        {
+          "url": "https://www.meti.go.jp/policy/economy/hyojun-kijun/jisho/jis.html",
+          "locator": "2019年の法改正の説明",
+          "fact": "2008年時点には改正前の法名・調査会名を使う。"
+        },
+        {
+          "url": "https://www.meti.go.jp/policy/economy/hyojun-kijun/jisho/pdf/shinkyu.pdf#page=3",
+          "locator": "旧工業標準化法第3条、第11条",
+          "fact": "改正前後の条文を比較し、改称前の調査会の位置付けと制定手続を確認できる。"
+        }
+      ]
+    },
+    {
+      "position": "イ",
+      "organization": "電気規格調査会",
+      "descriptionEvidence": [
+        "電気学会",
+        "電気機器",
+        "材料",
+        "試験方法",
+        "学会規格"
+      ],
+      "explanationEvidence": [
+        "電気学会",
+        "JEC規格"
+      ],
+      "falseMatchReasons": {
+        "日本工業標準調査会": "法律に基づく国の審議会で、電気学会の規格組織ではない。",
+        "IEEE": "日本の電気学会に属する規格組織ではない。",
+        "電子情報技術産業協会": "電子情報技術の業界団体で、電気学会の組織ではない。"
+      },
+      "references": [
+        {
+          "url": "https://www.iee.jp/jec/about/history/",
+          "locator": "電気規格調査会の沿革",
+          "fact": "電気学会による2008年以前からの電気標準化の取組と電気規格調査会の位置付け。"
+        },
+        {
+          "url": "https://www.iee.jp/jec/jec_regulation/",
+          "locator": "JEC規格一覧",
+          "fact": "機器や材料の性能、試験方法などのJEC規格に2008年以前の規格が含まれる。"
+        }
+      ]
+    },
+    {
+      "position": "ウ",
+      "organization": "IEEE",
+      "descriptionEvidence": [
+        "国際的",
+        "研究成果",
+        "刊行",
+        "LAN",
+        "技術標準",
+        "非営利団体",
+        "専門家が集まる"
+      ],
+      "explanationEvidence": [
+        "IEEE 802",
+        "LAN",
+        "刊行"
+      ],
+      "falseMatchReasons": {
+        "日本工業標準調査会": "日本で国家規格を審議する組織で、国際的な電気・電子の専門家団体ではない。",
+        "電気規格調査会": "電気学会内の規格組織で、IEEEに相当する刊行・LAN標準の団体ではない。",
+        "電子情報技術産業協会": "国内の企業を主体とする団体で、IEEEに相当する専門家団体ではない。"
+      },
+      "references": [
+        {
+          "url": "https://grouper.ieee.org/groups/802/minutes/jul2000/min07102000web.pdf",
+          "locator": "IEEE Project 802 LAN/MAN Standards Committee 2000年7月議事録",
+          "fact": "2008年より前からIEEEでLAN/MAN標準を扱っていた。"
+        },
+        {
+          "url": "https://technav.ieee.org/topic/ieee-standards-publications/",
+          "locator": "IEEE Standards Publications",
+          "fact": "IEEEの標準活動と関連する技術出版物。"
+        },
+        {
+          "url": "https://subscriptions.ieee.org/india/about-ieee/",
+          "locator": "About IEEE",
+          "fact": "専門家による国際的な非営利団体としての法的・組織的な性質。"
+        }
+      ]
+    },
+    {
+      "position": "エ",
+      "organization": "電子情報技術産業協会",
+      "descriptionEvidence": [
+        "国内のメーカー",
+        "産業団体",
+        "電子部品",
+        "評価方法",
+        "業界規格",
+        "普及"
+      ],
+      "explanationEvidence": [
+        "JEITA",
+        "電子部品",
+        "評価方法"
+      ],
+      "falseMatchReasons": {
+        "日本工業標準調査会": "国家規格の審議を行う組織で、企業が参加する業界団体ではない。",
+        "電気規格調査会": "学会内の組織で、企業を主体とする業界団体ではない。",
+        "IEEE": "国際的な専門家団体で、国内メーカー等が参加する電子情報技術の産業団体ではない。"
+      },
+      "references": [
+        {
+          "url": "https://www.jeita.or.jp/japanese/standard/readme.html",
+          "locator": "JEITA規格の案内",
+          "fact": "産業上共通に利用するJEITA規格の内容と区分。"
+        },
+        {
+          "url": "https://home.jeita.or.jp/tsc/rule.html",
+          "locator": "2007年3月の規格制定手順",
+          "fact": "2008年の試験より前にJEITAの規格制定の枠組みがあった。"
+        },
+        {
+          "url": "https://www.jeita.or.jp/cgi-bin/standard/list.cgi?cateid=4&subcateid=23",
+          "locator": "RC-2002（2006年3月）等の電子部品に関する目録",
+          "fact": "電子部品を扱う2008年以前の規格が実在する。"
+        }
+      ]
+    }
+  ]
+}

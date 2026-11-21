@@ -583,9 +583,9 @@ WARPに保存されたIPAの公式冊子と解答例を使用する。原問題�
 
 ### 第3段階 S3-035 2008年度春期・旧午前
 
-WARPに保存されたIPA公式の問題冊子と解答例を照合した。公式では80問必須・150分。p.2とp.35は白紙で、問題はp.3〜34にある。収録する77問では原問番号と選択肢順を保持する。 [公式問題冊子](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_qs.pdf) [公式解答例](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_ans.pdf) [IPAの過去問題利用条件](https://www.ipa.go.jp/shiken/faq.html)
+WARPに保存されたIPA公式の問題冊子と解答例を照合した。公式では80問必須・150分。p.2とp.35は白紙で、問題はp.3〜34にある。収録する78問では原問番号と選択肢順を保持する。 [公式問題冊子](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_qs.pdf) [公式解答例](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_ans.pdf) [IPAの過去問題利用条件](https://www.ipa.go.jp/shiken/faq.html)
 
-問69はJIS Q 27001:2006の手順に対応する用語、問70は電気規格調査会の目的と事業及びJEITAの定款第3条に近い選択肢があり、利用条件が確認できるまで保留する。両問の掲載頁p.29は配布画像に含めない。問67は版指定のないS/MIMEの機能を問う。出題前のRFC 3851で圧縮だけの形式も定義されており、正答の一意性を確認できるまで保留する。p.28は問66・68だけを切り出す。 [RFC 3851 §3.5](https://datatracker.ietf.org/doc/html/rfc3851#section-3.5)問79の解説は出題当時の著作権法第15条第2項と派遣契約の公的解説を参照する。 [JISの規格利用案内](https://www.jisc.go.jp/qa/a2-1.html) [電気規格調査会の目的と担当分野](https://www.iee.jp/jec/about/) [JEITAの定款](https://www.jeita.or.jp/japanese/assets/pdf/overview/statute.pdf) [出題時期の著作権法](https://www.wipo.int/wipolex/en/text/187324) [税務大学校の研究論文](https://www.nta.go.jp/about/organization/ntc/kenkyu/ronsou/27/206/ronsou.pdf)
+問69はJIS Q 27001:2006の手順に対応する用語の利用条件を確認中。問70は当時の四組織の役割を独立に説明した固定改変版を追加し、原問番号と公式正答「ア」を維持した。原冊子p.29と団体資料の定型表現は配布素材に含めない。問67は版指定のないS/MIMEの機能を問う。出題前のRFC 3851で圧縮だけの形式も定義されており、正答の一意性を確認できるまで保留する。p.28は問66・68だけを切り出す。 [RFC 3851 §3.5](https://datatracker.ietf.org/doc/html/rfc3851#section-3.5)問79の解説は出題当時の著作権法第15条第2項と派遣契約の公的解説を参照する。 [JISの規格利用案内](https://www.jisc.go.jp/qa/a2-1.html) [電気規格調査会の目的と担当分野](https://www.iee.jp/jec/about/) [JEITAの定款](https://www.jeita.or.jp/japanese/assets/pdf/overview/statute.pdf) [出題時期の著作権法](https://www.wipo.int/wipolex/en/text/187324) [税務大学校の研究論文](https://www.nta.go.jp/about/organization/ntc/kenkyu/ronsou/27/206/ronsou.pdf)
 
 
 ### 第3段階 S3-036 2008年度春期・旧午後

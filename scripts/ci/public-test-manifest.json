@@ -15203,6 +15203,7 @@
           "question-ipa-2008h20h-fe-am-66",
           "question-ipa-2008h20h-fe-am-68",
           "question-ipa-2008h20h-fe-am-7",
+          "question-ipa-2008h20h-fe-am-70",
           "question-ipa-2008h20h-fe-am-71",
           "question-ipa-2008h20h-fe-am-72",
           "question-ipa-2008h20h-fe-am-73",
@@ -15282,6 +15283,7 @@
           "template-source-2008h20h-fe-am-66",
           "template-source-2008h20h-fe-am-68",
           "template-source-2008h20h-fe-am-7",
+          "template-source-2008h20h-fe-am-70",
           "template-source-2008h20h-fe-am-71",
           "template-source-2008h20h-fe-am-72",
           "template-source-2008h20h-fe-am-73",
@@ -15301,7 +15303,7 @@
         ]
       },
       "diagnostics": [
-        "2008-spring-am: 77 domains, 308 valid inputs, 1540 initial draws, 308 draws with complete prior history; current-format domains retain all five paths."
+        "2008-spring-am: 78 domains, 312 valid inputs, 1560 initial draws, 312 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2008-spring-am/bookmarks.test.ts": {
@@ -15327,7 +15329,7 @@
       ]
     },
     "tests/booklets/2008-spring-am/content-contract.test.ts": {
-      "count": 77,
+      "count": 78,
       "scopes": [
         "2008-spring-am"
       ],
@@ -15408,7 +15410,8 @@
         "2008h20h-fe-am-77: baseline, source answer and 64 seeded parameter sets",
         "2008h20h-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2008h20h-fe-am-79: baseline, source answer and 64 seeded parameter sets",
-        "2008h20h-fe-am-80: baseline, source answer and 64 seeded parameter sets"
+        "2008h20h-fe-am-80: baseline, source answer and 64 seeded parameter sets",
+        "2008h20h-fe-am-70: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -19435,6 +19438,12 @@
     "tests/content/2015-autumn-am/legacy-2015-autumn-am-40.test.ts": {
       "scopes": [
         "2015-autumn-am"
+      ],
+      "count": 3
+    },
+    "tests/content/2008-spring-am/legacy-2008-spring-am-70.test.ts": {
+      "scopes": [
+        "2008-spring-am"
       ],
       "count": 3
     }

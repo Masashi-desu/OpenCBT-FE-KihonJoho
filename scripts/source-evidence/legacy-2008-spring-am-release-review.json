@@ -73,6 +73,7 @@
     65,
     66,
     68,
+    70,
     71,
     72,
     73,
@@ -96,37 +97,31 @@
       "reason": "JIS Q 27001:2006の箇条4.2.1にあるISMS確立の手順・用語を取り出して順序を問う。規格文言の同梱・表示・改変条件を確認できるまで保留。",
       "status": "material_conditions_unconfirmed",
       "bodyPublished": false
-    },
-    {
-      "number": 70,
-      "reason": "電気規格調査会の目的と事業の説明に近い選択肢イと、JEITAの定款第3条の目的に近い選択肢エを含む。外部団体の表現の同梱・表示・改変条件を確認できるまで保留。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
     }
   ],
   "questionPaperSHA256": "f8e01366ea331214bbb13deeaa942ffc07a4e0100f29639eb85c40dac7bcc6eb",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-035-2008-spring-am/PREFLIGHT-REVIEW.json",
-      "sha256": "e439f6e419117f812a9161e0000e062c0bc57254ed8863868cfa6c76acd140af",
-      "byteLength": 7219
+      "path": "tests/fixtures/legacy-2008-spring-am-70-review.json",
+      "sha256": "c08cba120b523fba379c1f92fff1836e3cb3af92e65e028df1d36432909cd870",
+      "byteLength": 6709
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-035-2008-spring-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "a43b882978e95d482ec7d002b8b6f5fa7fe59f41b4bf43a7aecc8cd75e9cfbd5",
-      "byteLength": 2985
+      "path": "output/source-review/holds-92-next/p2-2008-am/targeted.log",
+      "sha256": "1cdf238057f32e3b1cc05f078c8a541022cddfe7b88d53db99d458c268f174ea",
+      "byteLength": 1288
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-035/local.json",
-      "sha256": "16f40e2d8f5f319db11ae1141e83fa9c2730797363065a0e60ba66691d1038b3",
-      "byteLength": 2313
+      "path": "output/source-review/holds-92-next/p2-2008-am/local-app.json",
+      "sha256": "3600e0ef7bd015b47a633cf7b7479001e34d369c02ba98d7d12123194445b48d",
+      "byteLength": 420
     }
   },
   "questions": [
@@ -1131,6 +1126,21 @@
       },
       "testFiles": [
         "tests/content/2008-spring-am/legacy-2008-spring-am-54-80.test.ts",
+        "tests/content/2008-spring-am/legacy-2008-spring-am-integration.test.ts",
+        "tests/booklets/2008-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 70,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2008-spring-am/legacy-2008-spring-am-70.test.ts",
         "tests/content/2008-spring-am/legacy-2008-spring-am-integration.test.ts",
         "tests/booklets/2008-spring-am/content-contract.test.ts"
       ]

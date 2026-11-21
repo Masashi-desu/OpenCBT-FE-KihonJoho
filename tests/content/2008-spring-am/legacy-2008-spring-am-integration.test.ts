@@ -23,8 +23,10 @@ import { materialPages } from '../../../src/ui/MaterialViewer';
 
 const collection = official.collectionId;
 const setId = `set-annual-${collection}`;
-const held = review.held.map((row: { number: number }) => row.number);
-const published = official.records.filter(row => !held.includes(row.number));
+const held = official.records.filter(row => Object.hasOwn(sourceExclusions, `${collection}-${row.number}`)).map(row => row.number);
+const published = official.records.filter(row => !held.includes(row.number)).map(row => ({
+  ...row, area: row.number === 70 ? 'strategy' : row.officialArea,
+}));
 const originalId = (n: number) => `question-ipa-${collection}-${n}`;
 const config = (kind: 'annual' | 'mix'): Selection => ({ subject: 'A', kind, mode: 'practice', size: 'public',
   bindingMode: kind === 'annual' ? 'original_data' : 'generated_values',
@@ -47,7 +49,7 @@ test('S3-035 preserves all official obligations and admits only the reviewed sou
   for (const row of published) {
     const original = questions.get(originalId(row.number));
     assert(original);
-    assert.equal(original.learning.area, row.officialArea);
+    assert.equal(original.learning.area, row.area);
     assert.equal(original.correctAnswer.choiceId, original.choices['アイウエ'.indexOf(row.officialKey)].id);
     assert.equal(original.origin.sourceRefs.find(ref => ref.locator.questionNumber)?.locator.page, row.physicalPage);
     const { base, template } = bookmarkTemplate(bundle, refOf(original));
@@ -87,7 +89,7 @@ test('S3-035 uses its year and period, the admitted count and the official 150-m
   assert.equal(configured?.practiceScope, 'public_subset');
   const profile = mixProfile(bundle, config('mix'));
   assert.deepEqual(profile.quota, Object.fromEntries(['technology', 'management', 'strategy'].map(area =>
-    [area, published.filter(row => row.officialArea === area).length])));
+    [area, published.filter(row => row.area === area).length])));
   for (const kind of ['annual', 'mix'] as const) {
     const selected = selectQuestions(bundle, config(kind), items => items);
     assert.equal(selected.questions.length, published.length);
@@ -135,7 +137,8 @@ test('S3-035 original and mix practice preserve timing, answered choices and act
 test('S3-035 skips the verified blank pages and keeps held originals out of every bundle', () => {
   const bundle = fixture();
   assert.deepEqual(review.commonPages, []);
-  assert.deepEqual(held, [67, 69, 70]);
+  assert.deepEqual(review.held.map(row => row.number), [67, 69, 70]);
+  assert.deepEqual(held, [67, 69]);
   assert(!bundle.assets.some(asset => asset.id.startsWith(`asset-ipa-${collection}-common-`)));
   for (const row of published) {
     const original = bundle.questions.find(question => question.id === originalId(row.number));
@@ -144,7 +147,7 @@ test('S3-035 skips the verified blank pages and keeps held originals out of ever
     assert(!materialPages(original).some(page => page.commonReference));
     assert(!materialPages(base).some(page => page.commonReference));
     assert(![...original.origin.sourceRefs, ...template.attribution.sourceRefs]
-      .some(ref => ref.locator.page === 2 || ref.locator.page === 29 || ref.locator.page === 35));
+      .some(ref => ref.locator.page === 2 || ref.locator.page === 35));
   }
 });
 
@@ -179,14 +182,22 @@ test('S3-035 attributes each original and adaptation to the correct booklet and 
   assert(Object.values(rights.uses).every(value => value === 'allowed'));
   for (const row of published) {
     const original = bundle.questions.find(question => question.id === originalId(row.number));
-    assert(original && !original.origin.isModified);
+    assert(original);
+    assert.equal(original.origin.isModified, row.number === 70);
+    assert.equal(original.origin.kind, row.number === 70 ? 'official_adaptation' : 'official_reprint');
     const { base, template } = bookmarkTemplate(bundle, refOf(original));
     assert(base.origin.isModified);
     assert.equal(original.prompt.attribution.sourceRefs[0].sourceId, `source-ipa-${collection}-qs`);
     assert.equal(original.correctAnswer.attribution.sourceRefs[0].sourceId, `source-ipa-${collection}-ans`);
-    assert(original.prompt.attribution.rightsRefs.includes(rightId));
-    assert(base.prompt.attribution.rightsRefs.includes(rightId));
-    assert(template.attribution.rightsRefs.includes(rightId));
+    const scopedRight = row.number === 70 ? rightId + '-70' : rightId;
+    assert(original.prompt.attribution.rightsRefs.includes(scopedRight));
+    assert(base.prompt.attribution.rightsRefs.includes(scopedRight));
+    assert(template.attribution.rightsRefs.includes(scopedRight));
+    if (row.number === 70) {
+      assert.deepEqual(original.assetRefs, []);
+      assert.deepEqual(base.origin.derivedFrom, [refOf(original)]);
+      assert.equal(original.origin.changes[0].affectsAnswer, false);
+    }
     assert.deepEqual(original.explanation.attribution.rightsRefs, ['rights-original']);
     assert.deepEqual(base.explanation.attribution.rightsRefs, ['rights-original']);
   }
