@@ -1,0 +1,77 @@
+{
+  "collection": "2018h30a-fe-am",
+  "checkedOn": "2026-11-21",
+  "numberOfPublished": 80,
+  "donor": 40,
+  "common": true,
+  "questionPaper": {
+    "id": "source-ipa-2018h30a-fe-am-qs",
+    "sha256": "15c0f1776ba5c22802089c4a74e2ba5484ff2c7f0015212929b0218cc7bbc62e"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2018h30a-fe-am-ans",
+    "sha256": "b47e7a18180365a68355c7b4757ff91786d26c80ec39d233bc9616389e25655d"
+  },
+  "questions": [
+    {
+      "number": 39,
+      "page": 19,
+      "key": "イ",
+      "area": "technology",
+      "change": "a〜dの性質の対応と原表の列見出し・二列四択を保ち、独立した説明による組の選択にした。",
+      "materialBoundary": "JISの定型定義、ISOの定義文、原問画像、原表の画像は収録せず、四つの性質の判定に必要な概念を独立して表現した。",
+      "references": [
+        {
+          "key": "meti",
+          "publisher": "経済産業省",
+          "title": "産業サイバーセキュリティ研究会の用語整理",
+          "section": "用語の定義一覧",
+          "url": "https://www.meti.go.jp/shingikai/mono_info_service/sangyo_cyber/wg_seido/wg_bunyaodan/daisanso/pdf/001_04_00.pdf",
+          "fact": "当時のJISに対応する四つの性質の適用範囲を照合する。"
+        },
+        {
+          "key": "iso",
+          "publisher": "ISO",
+          "title": "ISO/IEC 27000:2014",
+          "section": "2.8、2.9、2.12、2.62",
+          "url": "https://www.iso.org/standard/63411.html",
+          "fact": "原問に対応する真正性、可用性、機密性、信頼性の版を特定する。"
+        }
+      ]
+    },
+    {
+      "number": 65,
+      "page": 31,
+      "key": "ア",
+      "area": "strategy",
+      "change": "原問の六工程と選択肢が表す四つの活動の役割を保つ。",
+      "materialBoundary": "公式冊子・調達ガイド・規格の文言と冊子画像を収録せず、活動の分類を独立して記述した。",
+      "references": [
+        {
+          "key": "ipa-guide",
+          "publisher": "独立行政法人情報処理推進機構",
+          "title": "調達管理ガイド",
+          "section": "2.2.2、2.2.3",
+          "url": "https://www.ipa.go.jp/archive/files/000029060.pdf",
+          "fact": "利害関係者を識別し、その必要事項や制約を整理する。"
+        },
+        {
+          "key": "ipa-appendix",
+          "publisher": "独立行政法人情報処理推進機構",
+          "title": "要件定義ガイド付録1",
+          "section": "共通フレームが規定する要件定義関連のプロセス",
+          "url": "https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf",
+          "fact": "要件定義の活動と関連する設計活動との関係を確認する。"
+        },
+        {
+          "key": "iso",
+          "publisher": "ISO",
+          "title": "ISO/IEC 12207:2008",
+          "section": "6.4.1〜6.4.3、7.1.3、7.1.7",
+          "url": "https://www.iso.org/standard/43447.html",
+          "fact": "システム全体の設計、ソフトウェア方式設計、適格性確認の役割を確認する当時版。"
+        }
+      ]
+    }
+  ]
+}

@@ -6950,7 +6950,7 @@
       ]
     },
     "tests/booklets/2018-autumn-am/content-contract.test.ts": {
-      "count": 78,
+      "count": 80,
       "scopes": [
         "2018-autumn-am"
       ],
@@ -7032,7 +7032,9 @@
         "2018h30a-fe-am-79: baseline, source answer and 64 seeded parameter sets",
         "2018h30a-fe-am-8: baseline, source answer and 64 seeded parameter sets",
         "2018h30a-fe-am-80: baseline, source answer and 64 seeded parameter sets",
-        "2018h30a-fe-am-9: baseline, source answer and 64 seeded parameter sets"
+        "2018h30a-fe-am-9: baseline, source answer and 64 seeded parameter sets",
+        "2018h30a-fe-am-39: baseline, source answer and 64 seeded parameter sets",
+        "2018h30a-fe-am-65: baseline, source answer and 64 seeded parameter sets"
       ],
       "sourceIds": [
         "2018h30a-fe-am-1",
@@ -7169,6 +7171,7 @@
           "question-ipa-2018h30a-fe-am-36",
           "question-ipa-2018h30a-fe-am-37",
           "question-ipa-2018h30a-fe-am-38",
+          "question-ipa-2018h30a-fe-am-39",
           "question-ipa-2018h30a-fe-am-4",
           "question-ipa-2018h30a-fe-am-40",
           "question-ipa-2018h30a-fe-am-41",
@@ -7197,6 +7200,7 @@
           "question-ipa-2018h30a-fe-am-62",
           "question-ipa-2018h30a-fe-am-63",
           "question-ipa-2018h30a-fe-am-64",
+          "question-ipa-2018h30a-fe-am-65",
           "question-ipa-2018h30a-fe-am-66",
           "question-ipa-2018h30a-fe-am-67",
           "question-ipa-2018h30a-fe-am-68",
@@ -7249,6 +7253,7 @@
           "template-source-2018h30a-fe-am-36",
           "template-source-2018h30a-fe-am-37",
           "template-source-2018h30a-fe-am-38",
+          "template-source-2018h30a-fe-am-39",
           "template-source-2018h30a-fe-am-4",
           "template-source-2018h30a-fe-am-40",
           "template-source-2018h30a-fe-am-41",
@@ -7277,6 +7282,7 @@
           "template-source-2018h30a-fe-am-62",
           "template-source-2018h30a-fe-am-63",
           "template-source-2018h30a-fe-am-64",
+          "template-source-2018h30a-fe-am-65",
           "template-source-2018h30a-fe-am-66",
           "template-source-2018h30a-fe-am-67",
           "template-source-2018h30a-fe-am-69",
@@ -7301,7 +7307,7 @@
         "notApplicable": []
       },
       "diagnostics": [
-        "2018-autumn-am: 77 domains, 679 valid inputs, 3395 initial draws, 679 draws with complete prior history; current-format domains retain all five paths.",
+        "2018-autumn-am: 79 domains, 687 valid inputs, 3435 initial draws, 687 draws with complete prior history; current-format domains retain all five paths.",
         "2018-autumn-am: 1 larger domains, 64 seeded inputs, 320 initial draws on applicable issuance paths, 64 draws with prior history."
       ]
     },
@@ -19515,6 +19521,12 @@
         "2019-spring-am"
       ],
       "count": 3
+    },
+    "tests/content/2018-autumn-am/legacy-2018-autumn-am-39-65.test.ts": {
+      "scopes": [
+        "2018-autumn-am"
+      ],
+      "count": 5
     }
   }
 }

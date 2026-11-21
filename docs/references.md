@@ -345,6 +345,10 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 問39の真正性、問47のソフトウェア方式設計、問62のSOAについて、四択の判定条件を維持して各肢を独立編集した。公式正答は順に「ア」「イ」「エ」。年度別・ミックスの収録は80問になり、当時の制限時間150分と共通表記p.2を保持する。規格・書籍由来の定型文と原画像の再録は保留する。 [公式問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf) [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_ans.pdf)
 
+### 2018年度秋期・旧午前への追加
+
+問39は真正性・信頼性など四つの性質を独立記述し、原問の二列の選択表と公式正答「イ」を保持する。問65は六つのプロセスを対象とし、原問の四肢の役割と正答「ア」を保持する。年度別とミックスに80問を収録し、時間付き練習は150分とする。 [公式問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_fe_am_qs.pdf) [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_fe_am_ans.pdf)
+
 ### 2019年度春期・旧午前への追加
 
 問41は情報セキュリティのリスクレベル、問51はスコープに関わる二つの活動、問67はコアコンピタンスを問う。原条件と四つの選択肢の役割を維持して独立編集し、公式正答はいずれも「イ」。年度別とミックスに80問を収録し、時間付き練習は150分とする。 [公式問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf) [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_ans.pdf)

@@ -1,4 +1,5 @@
 import type { LegacyMorningSupplement } from './legacy-morning-supplement-contract';
+import { legacy2018AutumnAmAdaptations } from './legacy-2018-autumn-am-adaptations';
 import { legacy2018SpringAmAdaptations } from './legacy-2018-spring-am-adaptations';
 import { legacy2019AutumnAmAdaptations } from './legacy-2019-autumn-am-adaptations';
 import { legacy2019SpringAmAdaptations } from './legacy-2019-spring-am-adaptations';
@@ -7,4 +8,5 @@ export const legacyMorningSupplements: readonly LegacyMorningSupplement[] = [
   { scope: '2019-autumn-am', definitions: legacy2019AutumnAmAdaptations },
   { scope: '2018-spring-am', definitions: legacy2018SpringAmAdaptations },
   { scope: '2019-spring-am', definitions: legacy2019SpringAmAdaptations },
+  { scope: '2018-autumn-am', definitions: legacy2018AutumnAmAdaptations },
 ];

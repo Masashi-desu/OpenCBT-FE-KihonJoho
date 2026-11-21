@@ -1,0 +1,50 @@
+{
+  "collectionId": "2018h30a-fe-am",
+  "questionPaperSHA256": "15c0f1776ba5c22802089c4a74e2ba5484ff2c7f0015212929b0218cc7bbc62e",
+  "evidence": {
+    "source": {
+      "path": "scripts/source-evidence/legacy-2018-autumn-am-39-65-source-review.json",
+      "sha256": "85534c4604a62d0ec01019acaff8624a68f2298c73de62f36f17e35a756026bd"
+    },
+    "independent": {
+      "path": "output/source-review/holds-92-next/next-2018-autumn/independent.log",
+      "sha256": "514970a24e6e00f856e95ecac20492e108dea352dea3649d06e08d73293e94ca"
+    },
+    "app": {
+      "path": "output/source-review/holds-92-next/next-2018-autumn/local-app.json",
+      "sha256": "49635b978b3f727c181564d9d463282062915102dce0bd3290c9e9b78c6d8a99"
+    }
+  },
+  "questions": [
+    {
+      "number": 39,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2018-autumn-am/legacy-2018-autumn-am-39-65.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2018-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 65,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2018-autumn-am/legacy-2018-autumn-am-39-65.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2018-autumn-am/content-contract.test.ts"
+      ]
+    }
+  ]
+}

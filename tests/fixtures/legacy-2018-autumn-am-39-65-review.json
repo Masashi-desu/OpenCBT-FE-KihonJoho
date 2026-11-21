@@ -1,0 +1,85 @@
+{
+  "collection": "2018h30a-fe-am",
+  "checkedOn": "2026-11-21",
+  "questionPaperSHA256": "15c0f1776ba5c22802089c4a74e2ba5484ff2c7f0015212929b0218cc7bbc62e",
+  "answerPaperSHA256": "b47e7a18180365a68355c7b4757ff91786d26c80ec39d233bc9616389e25655d",
+  "questionPaperURL": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_fe_am_qs.pdf",
+  "answerPaperURL": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000f01f-att/2018h30a_fe_am_ans.pdf",
+  "answerPage": 1,
+  "matchedProperties": {
+    "number": 39,
+    "physicalPage": 19,
+    "printedPage": 19,
+    "officialAnswer": "イ",
+    "officialArea": "technology",
+    "sourceHeadings": ["真正性", "信頼性"],
+    "rows": [["a", "c"], ["b", "a"], ["b", "d"], ["d", "a"]],
+    "properties": [
+      {"letter": "a", "term": "信頼性", "section": "2.62", "evidence": ["期待どおりの結果", "安定", "行動や処理", "意図した流れ"], "contrast": "動作と結果の適合を示す。身元の自己申告やアクセスの可否を表さない。"},
+      {"letter": "b", "term": "真正性", "section": "2.8", "evidence": ["示した身元", "実際の身元", "一致"], "contrast": "実体が示した身元と一致する。開示の制限とは別の性質。"},
+      {"letter": "c", "term": "可用性", "section": "2.9", "evidence": ["権限がある", "必要とする時点", "アクセス", "利用できる"], "contrast": "権限のある主体から利用できることをいう。権限のない主体からの開示防止と区別する。"},
+      {"letter": "d", "term": "機密性", "section": "2.12", "evidence": ["権限のある相手に限られ", "内容が伝わらず", "利用もできない"], "contrast": "権限のない相手への開示も利用も防ぐ。権限を持つ側の必要時の利用を妨げないこととは別。"}
+    ],
+    "references": [
+      {"url": "https://www.meti.go.jp/shingikai/mono_info_service/sangyo_cyber/wg_seido/wg_bunyaodan/daisanso/pdf/001_04_00.pdf", "locator": "用語の定義一覧（引用元 JIS Q 27000:2014）"},
+      {"url": "https://www.iso.org/standard/63411.html", "locator": "対応国際規格の2014版の書誌"}
+    ]
+  },
+  "requirementsProcess": {
+    "number": 65,
+    "physicalPage": 31,
+    "printedPage": 31,
+    "officialAnswer": "ア",
+    "officialArea": "strategy",
+    "sourceProcessOrder": ["企画", "要件定義", "システム開発", "ソフトウェア実装", "ハードウェア実装", "保守"],
+    "activities": [
+      {
+        "label": "ア",
+        "process": "要件定義",
+        "evidence": ["関わる人や組織", "必要とすること", "望むこと", "制約"],
+        "decisions": {
+          "企画": "システム化方針や実施計画ではなく、関係者ごとの要求と制約を扱う。",
+          "システム開発": "機器とソフトウェアの役割分担を設計する前に、関係者が必要とすることを整理する。",
+          "ソフトウェア実装": "ソフトウェアの構成決定や適格性確認へ進む前の要求・制約の把握である。"
+        }
+      },
+      {
+        "label": "イ",
+        "process": "企画",
+        "evidence": ["事業上の目標", "システム化", "方針", "計画"],
+        "decisions": {
+          "要件定義": "事業の目標に沿った方針と計画を定める。関係者ごとの要求を洗い出す作業ではない。",
+          "システム開発": "実現方針の立案であり、システムの構成要素へ機能を配分する設計ではない。",
+          "ソフトウェア実装": "ソフトウェアの構成や適格性確認より上位の事業・計画を扱う。"
+        }
+      },
+      {
+        "label": "ウ",
+        "process": "システム開発",
+        "evidence": ["システム全体", "機能と能力", "機器やソフトウェア", "分担", "設計"],
+        "decisions": {
+          "要件定義": "要求や制約の洗い出しに留まらず、各構成要素を用いた実現方式を定める。",
+          "企画": "システム化を決めるところから進み、具体的な方式を設計する。",
+          "ソフトウェア実装": "ソフトウェアだけでなく機器も含め、システム全体の役割配分を決める。"
+        }
+      },
+      {
+        "label": "エ",
+        "process": "ソフトウェア実装",
+        "evidence": ["要件を満たす", "ソフトウェア製品やサービス", "ソフトウェアの構成を設計", "要求に適合", "試験"],
+        "decisions": {
+          "要件定義": "関係者の要求を入力として、ソフトウェアの構成と要求への適合を確かめる。",
+          "企画": "システム化方針でなく、具体的なソフトウェアの設計と確認が対象。",
+          "システム開発": "システム全体の機器とソフトウェアへの割当てではなく、割り当てられたソフトウェアを対象とする。"
+        }
+      }
+    ],
+    "references": [
+      {"url": "https://www.ipa.go.jp/archive/files/000029060.pdf", "locator": "2.2.2 利害関係者の識別・2.2.3 要件の識別"},
+      {"url": "https://www.ipa.go.jp/archive/publish/qv6pgp0000000wrt-att/000079352.pdf", "locator": "付録1 共通フレームが規定する要件定義関連のプロセス"},
+      {"url": "https://www.ipa.go.jp/publish/secbooks20130304.html", "locator": "共通フレーム2013の書誌、ダウンロード資料の適用条件"},
+      {"url": "https://www.iso.org/standard/43447.html", "locator": "ISO/IEC 12207:2008書誌。6.4.1〜6.4.3、7.1.3と7.1.7のプロセス境界を参照"},
+      {"url": "https://swehb.nasa.gov/download/attachments/16450347/12207-2008.pdf?api=v2", "locator": "7.1.3 ソフトウェア方式設計と7.1.7 ソフトウェア適格性確認の位置付け"}
+    ]
+  }
+}
