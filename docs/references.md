@@ -471,9 +471,9 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 ### 第3段階 S3-015 2013年度春期・旧午前
 
-2013年4月21日に実施された旧午前は四肢択一の全80問・150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。掲載条件を確認した79問の原問番号・全選択肢・公式正答と、対応する改変系列を収録する。冊子p.2にある九つの論理素子の図記号と反転の注記を原問題と生成問題の双方で参照できる。[IPAの公式公開資料](https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html)・[当時の試験要綱 Ver 1.5](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/youkou_ver1_5.pdf)・[公表問題の利用条件](https://www.ipa.go.jp/shiken/faq.html)。
+2013年4月21日に実施された旧午前は四肢択一の全80問・150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。問55を含む80問の原問番号・選択肢の原順・公式正答と、対応する改変系列を収録する。冊子p.2にある九つの論理素子の図記号と反転の注記を原問題と生成問題の双方で参照できる。[IPAの公式公開資料](https://www.ipa.go.jp/shiken/mondai-kaiotu/2013h25.html)・[当時の試験要綱 Ver 1.5](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000002e6g-att/youkou_ver1_5.pdf)・[公表問題の利用条件](https://www.ipa.go.jp/shiken/faq.html)。
 
-問55はサービスデスクの第三者表現の利用条件を確認中で、原問番号を台帳に保持して掲載を保留する。問58は当時の監査基準の目的に照らしてIPAの要約を確認した。問64の企画プロセスは共通フレームのIPA独自追加。問80は出題時の民法を適用する。対象と出典を `scripts/source-evidence/legacy-2013-spring-am-source-review.json` に記録する。[平成16年版システム監査基準](https://www.saaj.or.jp/kijun/system_kansa.pdf)・[平成16年版システム管理基準](https://www.saaj.or.jp/kijun/system_kanri.pdf)・[IPAの共通フレームの説明](https://www.ipa.go.jp/archive/files/000027415.pdf)・[法務省の旧民法資料](https://www.moj.go.jp/content/000047330.pdf)。
+問55はサービスデスクの三つの構成を独立した事例で示し、原問26ページ、公式正答イ、四肢の役割を保持する。原紙面と第三者資料の定義文は収録しない。問58は当時の監査基準の目的に照らしてIPAの要約を確認した。問64の企画プロセスは共通フレームのIPA独自追加。問80は出題時の民法を適用する。対象と出典を `scripts/source-evidence/legacy-2013-spring-am-source-review.json` に記録する。[平成16年版システム監査基準](https://www.saaj.or.jp/kijun/system_kansa.pdf)・[平成16年版システム管理基準](https://www.saaj.or.jp/kijun/system_kanri.pdf)・[IPAの共通フレームの説明](https://www.ipa.go.jp/archive/files/000027415.pdf)・[法務省の旧民法資料](https://www.moj.go.jp/content/000047330.pdf)。
 
 問62は経済産業省の平成16年版システム管理基準と利用条件を確認して追加した。照合記録は `scripts/source-evidence/legacy-2013-spring-am-62-source-review.json` に記録した。
 

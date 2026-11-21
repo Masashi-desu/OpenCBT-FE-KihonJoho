@@ -3,7 +3,7 @@
   "taskId": "S3-015",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -60,6 +60,7 @@
     52,
     53,
     54,
+    55,
     56,
     57,
     58,
@@ -86,37 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 55,
-      "reason": "ITIL Service Operationのサービスデスク組織の具体的説明に対応し、当該訳文の再配布・改変条件を未確認",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "39c169249a825961c710a248b5bc8e30c474679fed5f93516e610a308a13d9bc",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-015-2013-spring-am/PREFLIGHT-REVIEW.json",
-      "sha256": "9b8f0db971cc76a9863d3de2b2818f229aea9b37f0efd8a24cee47ae6f336469",
-      "byteLength": 8723
+      "path": "scripts/source-evidence/legacy-2013-spring-am-55-source-review.json",
+      "sha256": "4856d4f5e5d22ea510abb46ac00bbc5083fcdfb1fbbbfe5e303d8185a1fa3b79",
+      "byteLength": 5735
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-015-2013-spring-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "f30227aa5eb9384f1b263ad817027087715aeaabc3cbdaac80b4c3532217b968",
-      "byteLength": 1899
+      "path": "output/source-review/holds-92-next/next-2013-spring/independent.log",
+      "sha256": "c0e8261b99a26759ce4961370c32041544cdc9948544f07553123e17ebf57a80",
+      "byteLength": 320
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-015/local.json",
-      "sha256": "7ab009597196efa7a42ad3f4e4ae4fdcd0355dc2b105baa5a572900e356d015b",
-      "byteLength": 2417
+      "path": "output/source-review/holds-92-next/next-2013-spring/local-app.json",
+      "sha256": "54be9f9a433a659c165a52863d1cd3399eb98234c9d9376f9e9a7476b7bfa2d0",
+      "byteLength": 420
     }
   },
   "questions": [
@@ -931,6 +925,21 @@
       ]
     },
     {
+      "number": 55,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2013-spring-am/legacy-2013-spring-am-55.test.ts",
+        "tests/content/2013-spring-am/legacy-2013-spring-am-integration.test.ts",
+        "tests/booklets/2013-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 56,
       "checks": {
         "transcription": "pass",
@@ -1315,5 +1324,18 @@
       "sha256": "ac02a00a237bbe019c6f63a48b336f5aa69c1a9f7e6a8ba3f91bdb53d42d55a7",
       "byteLength": 6362
     }
-  }
+  },
+  "supplements": [
+    {
+      "previouslyHeld": [
+        55
+      ],
+      "includedNumbers": [
+        55
+      ],
+      "officialQuestionPaperSHA256": "39c169249a825961c710a248b5bc8e30c474679fed5f93516e610a308a13d9bc",
+      "candidateCatalogSHA256": "ed84bc6872a3bcc08df1358206533e053177bde2cc0800eb5a4c86d576895349",
+      "verificationDate": "2026-11-21"
+    }
+  ]
 }
