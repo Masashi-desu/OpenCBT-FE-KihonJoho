@@ -345,6 +345,10 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 問55はサービスマネジメントの四つの用語、問66は共通フレームの六つのプロセスを問い、正答「ア」「イ」と原問の四肢の役割を保つ。 年度別とミックスに80問を収録し、時間付き練習は150分とする。 [公式問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_qs.pdf) [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fzx1-att/2017h29h_fe_am_ans.pdf)
 
+### 2017年度秋期・旧午前への追加
+
+問55はサービスレベル管理の活動を問う事例として独立編集し、提供者と顧客が合意する条件、四肢の役割、正答「イ」を保つ。 年度別とミックスに80問を収録し、時間付き練習は150分とする。 [公式問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_fe_am_qs.pdf) [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fqpm-att/2017h29a_fe_am_ans.pdf)
+
 ### 2018年度春期・旧午前への追加
 
 問39の真正性、問47のソフトウェア方式設計、問62のSOAについて、四択の判定条件を維持して各肢を独立編集した。公式正答は順に「ア」「イ」「エ」。年度別・ミックスの収録は80問になり、当時の制限時間150分と共通表記p.2を保持する。規格・書籍由来の定型文と原画像の再録は保留する。 [公式問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf) [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_ans.pdf)

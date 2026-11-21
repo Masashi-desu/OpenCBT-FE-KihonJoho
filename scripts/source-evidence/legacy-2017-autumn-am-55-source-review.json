@@ -1,0 +1,43 @@
+{
+  "collection": "2017h29a-fe-am",
+  "checkedOn": "2026-11-21",
+  "numberOfPublished": 80,
+  "donor": 54,
+  "common": true,
+  "questionPaper": {
+    "id": "source-ipa-2017h29a-fe-am-qs",
+    "sha256": "03c224fe68475103a0437cd11716db473a4e0a1bad2181b0262e6f0115d4cacd"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2017h29a-fe-am-ans",
+    "sha256": "5fee8706a8716bfece9b2d7479d7fc6c4644b22f47c759a78ce85a09a080f45c"
+  },
+  "questions": [
+    {
+      "number": 55,
+      "page": 23,
+      "area": "management",
+      "key": "イ",
+      "change": "提供者として行う活動のうち指定されたプロセスの要求に属するものを選ぶ方向、選択肢数・順番と役割を保つ。配送会社向けの荷物追跡と社内利用部門向け在庫照会の二場面で、同じ四つの分類を独立事例にした。二場面と四つのプロセスの8組を全列挙し、顧客と提供者の記載、両方の合意、独立した真偽表、正答一意性、四肢の解説を検査する。基準はサービスレベル管理を問い、イを正答とする。",
+      "materialBoundary": "原画像と規格・書籍の定型文を収録せず、同じ判定を行う題材・本文・選択肢を独立編集した。",
+      "references": [
+        {
+          "key": "jipdec",
+          "publisher": "日本情報経済社会推進協会",
+          "title": "ITサービスマネジメントシステム新旧版箇条比較",
+          "section": "JIP-ITSMS111-2.0",
+          "url": "https://isms.jp/itsms/doc/JIP-ITSMS111-20.pdf",
+          "fact": "JIS Q 20000-1:2012に対応するサービスの定義と個別のプロセスの役割を確認する。"
+        },
+        {
+          "key": "jsa",
+          "publisher": "日本規格協会",
+          "title": "JIS Q 20000-1:2012 試読",
+          "section": "対応する国際規格",
+          "url": "https://webdesk.jsa.or.jp/preview/pre_jis_q_20000_001_000_2012_j_ed10_ch.pdf",
+          "fact": "ISO/IEC 20000-1:2011に対応する当時の規格版である。"
+        }
+      ]
+    }
+  ]
+}

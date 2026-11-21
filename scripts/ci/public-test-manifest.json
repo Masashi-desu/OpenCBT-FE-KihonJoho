@@ -6067,7 +6067,7 @@
       ]
     },
     "tests/booklets/2017-autumn-am/content-contract.test.ts": {
-      "count": 79,
+      "count": 80,
       "scopes": [
         "2017-autumn-am"
       ],
@@ -6150,7 +6150,8 @@
         "2017h29a-fe-am-79: baseline, source answer and 64 seeded parameter sets",
         "2017h29a-fe-am-8: baseline, source answer and 64 seeded parameter sets",
         "2017h29a-fe-am-80: baseline, source answer and 64 seeded parameter sets",
-        "2017h29a-fe-am-9: baseline, source answer and 64 seeded parameter sets"
+        "2017h29a-fe-am-9: baseline, source answer and 64 seeded parameter sets",
+        "2017h29a-fe-am-55: baseline, source answer and 64 seeded parameter sets"
       ],
       "sourceIds": [
         "2017h29a-fe-am-1",
@@ -6306,6 +6307,7 @@
           "question-ipa-2017h29a-fe-am-52",
           "question-ipa-2017h29a-fe-am-53",
           "question-ipa-2017h29a-fe-am-54",
+          "question-ipa-2017h29a-fe-am-55",
           "question-ipa-2017h29a-fe-am-56",
           "question-ipa-2017h29a-fe-am-57",
           "question-ipa-2017h29a-fe-am-58",
@@ -6386,6 +6388,7 @@
           "template-source-2017h29a-fe-am-52",
           "template-source-2017h29a-fe-am-53",
           "template-source-2017h29a-fe-am-54",
+          "template-source-2017h29a-fe-am-55",
           "template-source-2017h29a-fe-am-56",
           "template-source-2017h29a-fe-am-57",
           "template-source-2017h29a-fe-am-58",
@@ -6422,7 +6425,7 @@
         "notApplicable": []
       },
       "diagnostics": [
-        "2017-autumn-am: 78 domains, 369 valid inputs, 1845 initial draws, 369 draws with complete prior history; current-format domains retain all five paths.",
+        "2017-autumn-am: 79 domains, 377 valid inputs, 1885 initial draws, 377 draws with complete prior history; current-format domains retain all five paths.",
         "2017-autumn-am: 1 larger domains, 64 seeded inputs, 320 initial draws on applicable issuance paths, 64 draws with prior history."
       ]
     },
@@ -19539,6 +19542,12 @@
         "2017-spring-am"
       ],
       "count": 3
+    },
+    "tests/content/2017-autumn-am/legacy-2017-autumn-am-55.test.ts": {
+      "scopes": [
+        "2017-autumn-am"
+      ],
+      "count": 2
     }
   }
 }

@@ -25,7 +25,6 @@ export const sourceExclusions: Record<string, {reason:string;sourceId:string;che
     sourceId: "source-ipa-2025-b-qs",
     checkedOn: "2026-10-07",
   },
-  "2017h29a-fe-am-55": {reason:"サービスレベル管理の要求事項に関する第三者部分の利用条件を未確認",sourceId:"source-ipa-2017h29a-fe-am-qs",checkedOn:"2026-10-31"},
 };
 const additionalInventory = inventoryExtensionRecords(extensionDeclarations, sourceScope);
 sourceScope.push(...additionalInventory.sources);
