@@ -102,7 +102,7 @@
       ]
     },
     "tests/booklets/2010-autumn-am/content-contract.test.ts": {
-      "count": 79,
+      "count": 80,
       "scopes": [
         "2010-autumn-am"
       ],
@@ -185,7 +185,8 @@
         "2010h22a-fe-am-77: baseline, source answer and 64 seeded parameter sets",
         "2010h22a-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2010h22a-fe-am-79: baseline, source answer and 64 seeded parameter sets",
-        "2010h22a-fe-am-80: baseline, source answer and 64 seeded parameter sets"
+        "2010h22a-fe-am-80: baseline, source answer and 64 seeded parameter sets",
+        "2010h22a-fe-am-27: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -311,6 +312,7 @@
           "question-ipa-2010h22a-fe-am-24",
           "question-ipa-2010h22a-fe-am-25",
           "question-ipa-2010h22a-fe-am-26",
+          "question-ipa-2010h22a-fe-am-27",
           "question-ipa-2010h22a-fe-am-28",
           "question-ipa-2010h22a-fe-am-29",
           "question-ipa-2010h22a-fe-am-3",
@@ -392,6 +394,7 @@
           "template-source-2010h22a-fe-am-24",
           "template-source-2010h22a-fe-am-25",
           "template-source-2010h22a-fe-am-26",
+          "template-source-2010h22a-fe-am-27",
           "template-source-2010h22a-fe-am-28",
           "template-source-2010h22a-fe-am-29",
           "template-source-2010h22a-fe-am-3",
@@ -459,7 +462,7 @@
         ]
       },
       "diagnostics": [
-        "2010-autumn-am: 79 domains, 303 valid inputs, 1515 initial draws, 303 draws with complete prior history; current-format domains retain all five paths."
+        "2010-autumn-am: 80 domains, 307 valid inputs, 1535 initial draws, 307 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2010-autumn-pm/bookmarks.test.ts": {
@@ -11294,8 +11297,14 @@
         "2010-autumn-am"
       ]
     },
+    "tests/content/2010-autumn-am/legacy-2010-autumn-am-27.test.ts": {
+      "scopes": [
+        "2010-autumn-am"
+      ],
+      "count": 3
+    },
     "tests/content/2010-autumn-am/legacy-2010-autumn-am-integration.test.ts": {
-      "count": 6,
+      "count": 7,
       "scopes": [
         "2010-autumn-am"
       ]

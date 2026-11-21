@@ -3,7 +3,7 @@
   "taskId": "S3-025",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -32,6 +32,7 @@
     24,
     25,
     26,
+    27,
     28,
     29,
     30,
@@ -86,37 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 27,
-      "reason": "JIS Z 8521の規格本文から使用性の定義を引用しており、規格本文の公開Git同梱・ブラウザ再配布を認める個別条件を確認できていない。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "c5deb749e43835b2d751dc16e6da56eb7eab165b00112f6d51be0aaded4a4cab",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-025-2010-autumn-am/PREFLIGHT-REVIEW.json",
-      "sha256": "344d4f8c4f3b9f009e6d440b940a9168190d05c2612bf1dec6c721f2812c68b6",
-      "byteLength": 8863
+      "path": "scripts/source-evidence/legacy-2010-autumn-am-27-source-review.json",
+      "sha256": "3dee1383dd392e81840b61ed3ee9b30f9b55e19c05c17bf24181787839e6400b",
+      "byteLength": 5209
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-025-2010-autumn-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "9e139acf1de686359261c39480ea9e875df8422dab7dfa0a2dd57b43fa195cd9",
-      "byteLength": 2346
+      "path": "output/source-review/holds-92-next/next-2010-autumn/independent.log",
+      "sha256": "d5561eefdeb10f4698d4b84cfc0644772c0a26922557fd95d747cb0b9dd804a3",
+      "byteLength": 421
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-025/local.json",
-      "sha256": "9c8387a08121a4ce69854c133a0df9a5edea2886e450bcee2354b19d276f2d74",
-      "byteLength": 2469
+      "path": "output/source-review/holds-92-next/next-2010-autumn/local-app.json",
+      "sha256": "2162910e5b6a56692296a1472cee28602236f8ca707434f076c033cd2dbafdae",
+      "byteLength": 420
     }
   },
   "questions": [
@@ -507,6 +501,21 @@
       "testFiles": [
         "tests/legacy-2010-autumn-am-01-26.test.ts",
         "tests/legacy-2010-autumn-am-integration.test.ts",
+        "tests/booklets/2010-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 27,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2010-autumn-am/legacy-2010-autumn-am-27.test.ts",
+        "tests/content/2010-autumn-am/legacy-2010-autumn-am-integration.test.ts",
         "tests/booklets/2010-autumn-am/content-contract.test.ts"
       ]
     },
@@ -1304,6 +1313,19 @@
         "tests/legacy-2010-autumn-am-integration.test.ts",
         "tests/booklets/2010-autumn-am/content-contract.test.ts"
       ]
+    }
+  ],
+  "supplements": [
+    {
+      "previouslyHeld": [
+        27
+      ],
+      "includedNumbers": [
+        27
+      ],
+      "officialQuestionPaperSHA256": "c5deb749e43835b2d751dc16e6da56eb7eab165b00112f6d51be0aaded4a4cab",
+      "candidateCatalogSHA256": "349117ffb0d9042cd2f54dd72d264aeac4ec4adcd156d34335bbed3c05acd9f0",
+      "verificationDate": "2026-11-21"
     }
   ]
 }

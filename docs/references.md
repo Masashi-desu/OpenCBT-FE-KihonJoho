@@ -539,9 +539,9 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 ### 第3段階 S3-025 2010年度秋期・旧午前
 
-2010年10月17日実施。公式は全80問必須で制限時間150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。共通の論理回路表記はp.2、問題はp.3〜34。掲載条件を確認できた79問を年度別オリジナルとランダムミックスに収録する。 [IPAの公式問題・解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/2010h22.html) [試験実施日](https://www.ipa.go.jp/shiken/goukaku/happyobi.html) [IPAの過去問題利用条件](https://www.ipa.go.jp/shiken/faq.html)
+2010年10月17日実施。公式は全80問必須で制限時間150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。共通の論理回路表記はp.2、問題はp.3〜34。掲載条件を確認できた80問を年度別オリジナルとランダムミックスに収録する。 [IPAの公式問題・解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/2010h22.html) [試験実施日](https://www.ipa.go.jp/shiken/goukaku/happyobi.html) [IPAの過去問題利用条件](https://www.ipa.go.jp/shiken/faq.html)
 
-問27はJIS Z 8521の定義を引用している。規格文の公開Gitへの同梱とブラウザ再配布の条件が確認できるまで、原問番号を台帳に残す。問62は平成16年版システム管理基準の短い段階名を照合した。問79・80は出題当時の契約・著作権・派遣の関係を確認し、設問の前提に沿って説明する。 [JISCの著作権FAQ](https://www.jisc.go.jp/qa/a2-1.html) [平成16年版システム管理基準](https://www.saaj.or.jp/kijun/system_kanri.pdf) [出題当時の派遣に関する厚生労働省資料](https://www.mhlw.go.jp/new-info/kobetu/roudou/gyousei/anzen/dl/091130-1e.pdf)
+問27は出題時のJIS Z 8521:1999に基づく使用性の評価を独立した事例で示し、満足度の評価方法を選ぶ問いと公式正答アを保持する。規格の定義文と原紙面は収録しない。問62は平成16年版システム管理基準の短い段階名を照合した。問79・80は出題当時の契約・著作権・派遣の関係を確認し、設問の前提に沿って説明する。 [JISCの著作権FAQ](https://www.jisc.go.jp/qa/a2-1.html) [平成16年版システム管理基準](https://www.saaj.or.jp/kijun/system_kanri.pdf) [出題当時の派遣に関する厚生労働省資料](https://www.mhlw.go.jp/new-info/kobetu/roudou/gyousei/anzen/dl/091130-1e.pdf)
 
 ### 第3段階 S3-026 2010年度秋期・旧午後
 
