@@ -1,0 +1,78 @@
+{
+  "collection": "2014h26h-fe-am",
+  "scope": "2014-spring-am",
+  "checkedOn": "2026-11-21",
+  "verifiedPreviousPublished": 79,
+  "verifiedPreviousHeld": [
+    56
+  ],
+  "numberOfPublished": 80,
+  "admissionStatus": "candidate_pending_public_release",
+  "officialQuestionCount": 80,
+  "officialTimeLimitSeconds": 9000,
+  "donor": 54,
+  "donorId": "question-ipa-2014h26h-fe-am-54",
+  "donorBaseId": "question-template-source-2014h26h-fe-am-54",
+  "donorRightId": "rights-ipa-2014h26h-fe-am",
+  "commonPages": [
+    2,
+    3
+  ],
+  "commonRightsIds": [
+    "rights-ipa-2014h26h-fe-am"
+  ],
+  "commonAssetIds": [],
+  "questionPaper": {
+    "id": "source-ipa-2014h26h-fe-am-qs",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_fe_am_qs.pdf",
+    "sha256": "fa3a494cc2c38efb57ed678eb5524729d3428dc80dec6993dcdb561533c58abd"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2014h26h-fe-am-ans",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000001dzu-att/2014h26h_fe_am_ans.pdf",
+    "sha256": "01bb16d0bd153f527fe27123873e167a35ab65ef5f637778f8dc24fc2902c795"
+  },
+  "answerPage": 1,
+  "questions": [
+    {
+      "number": 56,
+      "page": 26,
+      "key": "ア",
+      "area": "management",
+      "referenceInput": [
+        0
+      ],
+      "finiteInputs": 4,
+      "fixedAnswer": false,
+      "rightId": "rights-ipa-2014h26h-fe-am-56",
+      "change": "出題時の版では原因の判明又は回避策の発見の少なくとも一方を条件とする。",
+      "materialBoundary": "原因判明と回避策の少なくとも一方を維持する。規格・JIPDECの定義文や問56画像を含めない。問61に固有の共通フレームのCC BY-SA権利・出典は流用しない。",
+      "references": [
+        {
+          "publisher": "JIPDEC",
+          "title": "ITSMSユーザーズガイド（2012年版 §3.15を併記）",
+          "url": "https://www.jipdec.or.jp/archives/publications/JIP-ITSMS111-30.pdf",
+          "section": "旧版 §3.15；根本原因または回避策",
+          "key": "primary-1",
+          "fact": "出題時の版では原因の判明又は回避策の発見の少なくとも一方を条件とする。"
+        },
+        {
+          "publisher": "JSA",
+          "title": "JIS Q 20000-1:2012",
+          "url": "https://webdesk.jsa.or.jp/preview/pre_jis_q_20000_001_000_2012_j_ed10_ch.pdf",
+          "section": "旧版とISO/IEC 20000-1:2011の対応",
+          "key": "primary-2",
+          "fact": "出題時の版では原因の判明又は回避策の発見の少なくとも一方を条件とする。"
+        },
+        {
+          "publisher": "ISO",
+          "title": "ISO/IEC 20000-1:2011",
+          "url": "https://www.iso.org/standard/51986.html",
+          "section": "対応国際規格",
+          "key": "primary-3",
+          "fact": "出題時の版では原因の判明又は回避策の発見の少なくとも一方を条件とする。"
+        }
+      ]
+    }
+  ]
+}

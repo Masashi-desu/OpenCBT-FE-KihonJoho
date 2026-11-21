@@ -443,9 +443,9 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 ### 第3段階 S3-011 2014年度春期・旧午前
 
-2014年度春期の旧制度・午前は80問・150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。利用条件を確認した79問は、原問番号・四択・公式正答を維持して年度別と年度指定ミックスに収録する。共通表記p.2–3は当時の規格名と版、論理素子の記号と注記を保持する。[IPA 平成26年度 春期 基本情報技術者試験](https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html)
+2014年度春期の旧制度・午前は80問・150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。問56の独立記述を含む80問は、原問番号・四択・公式正答を維持して年度別と年度指定ミックスに収録する。共通表記p.2–3は当時の規格名と版、論理素子の記号と注記を保持する。[IPA 平成26年度 春期 基本情報技術者試験](https://www.ipa.go.jp/shiken/mondai-kaiotu/2014h26.html)
 
-問56は規格の記述との境界と利用条件を確認中のため、原画像・本文・生成器を保留する。問65は開発計画の参照項目を経済産業省の公表資料と照合し、出典と利用条件を当該問に表示する。素材の範囲と照合値は `scripts/source-evidence/legacy-2014-spring-am-source-review.json` に記録する。[IPA 試験の過去問題の使用方法](https://www.ipa.go.jp/shiken/faq.html) · [経済産業省 システム管理基準 追補版](https://www.meti.go.jp/policy/netsecurity/docs/secgov/2007_ZaimuHoukokuNiKakaruITTouseiGuidance.pdf) · [公共データ利用規約（第1.0版）](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)
+問56は出題時のJIS Q 20000-1:2012に基づく分類を独立した障害対応の事例で示し、原因の判明または回避策の発見という条件と正答アを保持する。規格の定義文や問56の原画像は収録しない。問65は開発計画の参照項目を経済産業省の公表資料と照合し、出典と利用条件を当該問に表示する。素材の範囲と照合値は `scripts/source-evidence/legacy-2014-spring-am-source-review.json` に記録する。[IPA 試験の過去問題の使用方法](https://www.ipa.go.jp/shiken/faq.html) · [経済産業省 システム管理基準 追補版](https://www.meti.go.jp/policy/netsecurity/docs/secgov/2007_ZaimuHoukokuNiKakaruITTouseiGuidance.pdf) · [公共データ利用規約（第1.0版）](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)
 
 問61を追加した。アの業務の全体像とイの業務要件は、公開ガイダンスp.9第2.1.1.2.6項とp.12第2.2.3.1項の対応表現にCC BY-SA 2.1 日本を適用する。ウ・エは運用手順とシステム方式の作業内容として照合した。アプリでは試験の出典と該当選択肢の素材条件を表示する。照合記録は `scripts/source-evidence/legacy-2014-spring-am-61-source-review.json` を参照。[ガイダンスと使用条件](https://www.ipa.go.jp/publish/secbooks20130304.html)
 

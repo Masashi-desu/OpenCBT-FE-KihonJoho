@@ -3,7 +3,7 @@
   "taskId": "S3-011",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -61,6 +61,7 @@
     53,
     54,
     55,
+    56,
     57,
     58,
     59,
@@ -86,14 +87,7 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 56,
-      "reason": "ITサービスマネジメントの既知の誤りについて、JIS Q 20000-1:2012の定義と選択肢表現との境界および利用条件を確認中。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "fa3a494cc2c38efb57ed678eb5524729d3428dc80dec6993dcdb561533c58abd",
   "rootSourceReview": {
     "status": "pass",
@@ -946,6 +940,21 @@
       ]
     },
     {
+      "number": 56,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2014-spring-am/legacy-2014-spring-am-56.test.ts",
+        "tests/content/2014-spring-am/legacy-2014-spring-am-integration.test.ts",
+        "tests/booklets/2014-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 57,
       "checks": {
         "transcription": "pass",
@@ -1316,5 +1325,30 @@
         "catalogSHA256": "91764b5a069cfefbb2b30d631d6e5780c3e2d5d04b86c5793e6b509b2ddaf2a1"
       }
     }
-  ]
+  ],
+  "latestSupplementCandidate": {
+    "numbers": [
+      56
+    ],
+    "status": "verified_candidate",
+    "checkedOn": "2026-11-21",
+    "catalogSHA256": "6663da7047e406a9dd28a502e7ff89216d48d1ecb55f1a898dc45ad3e56545ad",
+    "evidence": {
+      "sourceReview": {
+        "path": "scripts/source-evidence/legacy-2014-spring-am-56-source-review.json",
+        "sha256": "d8090a212e0fde46cee4cacf3ab750d21fa4b94bd6979d9aa353bbe6d49cdfbf",
+        "byteLength": 3002
+      },
+      "independent": {
+        "path": "output/source-review/holds-92-next/next-2014-spring/independent.log",
+        "sha256": "90639e89c8106e860d5a36949749d5ca753ca3d85a0a9fab6be46e893dded62c",
+        "byteLength": 394
+      },
+      "normalApp": {
+        "path": "output/source-review/holds-92-next/next-2014-spring/local-app.json",
+        "sha256": "d64c20ee11128cb75bba01fe6084dc6ee4867f1a2cb3f5334a21c999a5a53add",
+        "byteLength": 420
+      }
+    }
+  }
 }

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.0.0",
   "id": "catalog-fe-public",
-  "revision": 149,
+  "revision": 150,
   "scope": "distribution",
   "withdrawals": [
     {
@@ -475,6 +475,11 @@
         "path": "sources/pack-269e95b6e6c4f47c8316cccec8cf2df791d502bfaf309f2d6c000c7a9747678f.json",
         "sha256": "269e95b6e6c4f47c8316cccec8cf2df791d502bfaf309f2d6c000c7a9747678f",
         "recordCount": 4
+      },
+      {
+        "path": "sources/pack-a29401b2e0bdc0fa6a5ea7553dd74b3abca736b8a7890ec0c192ef8e83086d59.json",
+        "sha256": "a29401b2e0bdc0fa6a5ea7553dd74b3abca736b8a7890ec0c192ef8e83086d59",
+        "recordCount": 3
       }
     ],
     "rights": [
@@ -876,6 +881,11 @@
       {
         "path": "rights/pack-9216f42f9dbf37a6759889b61a0e3d5b638618ab6e794a9de0a15b5befc62818.json",
         "sha256": "9216f42f9dbf37a6759889b61a0e3d5b638618ab6e794a9de0a15b5befc62818",
+        "recordCount": 1
+      },
+      {
+        "path": "rights/pack-e928962274596d6cb327c5f0e52586dbb5e5ec6195f7de74c405b9ff46571982.json",
+        "sha256": "e928962274596d6cb327c5f0e52586dbb5e5ec6195f7de74c405b9ff46571982",
         "recordCount": 1
       }
     ],
@@ -2276,12 +2286,17 @@
         "path": "questions/pack-b11dfa0543c2dc0969ac4df88a9d72635f353e0659a1fdc063e447be753d3642.json",
         "sha256": "b11dfa0543c2dc0969ac4df88a9d72635f353e0659a1fdc063e447be753d3642",
         "recordCount": 2
+      },
+      {
+        "path": "questions/pack-ab394956243912b2be552ad5373fb8f8052fe3cb5f5be6aba45a769dfcf4d34f.json",
+        "sha256": "ab394956243912b2be552ad5373fb8f8052fe3cb5f5be6aba45a769dfcf4d34f",
+        "recordCount": 2
       }
     ],
     "sets": [
       {
-        "path": "sets/pack-4e5cae1319b95423caf0a73194442839f3556c463b5d2d4007c986eb450768c1.json",
-        "sha256": "4e5cae1319b95423caf0a73194442839f3556c463b5d2d4007c986eb450768c1",
+        "path": "sets/pack-acbc1cb9573204c79275c72904fb237a2502b2753a2ede7e62dbb54219dcb59e.json",
+        "sha256": "acbc1cb9573204c79275c72904fb237a2502b2753a2ede7e62dbb54219dcb59e",
         "recordCount": 37
       },
       {
@@ -2315,8 +2330,8 @@
         "recordCount": 2
       },
       {
-        "path": "sets/pack-0ed1d6099acc4283598c48d232c759edcd0d794b15b2e4b2ac53c2a780a80069.json",
-        "sha256": "0ed1d6099acc4283598c48d232c759edcd0d794b15b2e4b2ac53c2a780a80069",
+        "path": "sets/pack-9586d33c0109e8da03cab8081a3d77a00d3fa76d6d7fb83e7cf7587c2440de32.json",
+        "sha256": "9586d33c0109e8da03cab8081a3d77a00d3fa76d6d7fb83e7cf7587c2440de32",
         "recordCount": 1
       },
       {
@@ -2567,8 +2582,8 @@
         "recordCount": 4
       },
       {
-        "path": "exams/pack-96d776c4eef81889b0e92f9cc0300034dff52f7ac117997e6bcd6c5b58f1ddd1.json",
-        "sha256": "96d776c4eef81889b0e92f9cc0300034dff52f7ac117997e6bcd6c5b58f1ddd1",
+        "path": "exams/pack-4f58224a74038bc169732e7e24226e97b5b779e7c1095c124364420a34bd55f7.json",
+        "sha256": "4f58224a74038bc169732e7e24226e97b5b779e7c1095c124364420a34bd55f7",
         "recordCount": 2
       },
       {
@@ -3356,6 +3371,11 @@
       {
         "path": "templates/pack-78f34401248c2dc283e05f17211f688c6bb6798c18bf206d0f8ecc9cfa4cbdf1.json",
         "sha256": "78f34401248c2dc283e05f17211f688c6bb6798c18bf206d0f8ecc9cfa4cbdf1",
+        "recordCount": 1
+      },
+      {
+        "path": "templates/pack-6334b2b86c581ead15656e97b1c6f3525d4b5d2c873ffe7000f03eadb0fca38c.json",
+        "sha256": "6334b2b86c581ead15656e97b1c6f3525d4b5d2c873ffe7000f03eadb0fca38c",
         "recordCount": 1
       }
     ]
