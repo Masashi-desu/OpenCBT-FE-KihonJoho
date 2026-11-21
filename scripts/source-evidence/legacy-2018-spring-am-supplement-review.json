@@ -1,0 +1,65 @@
+{
+  "collectionId": "2018h30h-fe-am",
+  "questionPaperSHA256": "75ed3191ffee7083b776c29cdcb12b0a9f27196edaa32fed8642ff157d34af23",
+  "evidence": {
+    "source": {
+      "path": "scripts/source-evidence/legacy-2018-spring-am-39-47-62-source-review.json",
+      "sha256": "7a61148d0054370498064540e6467920cd53cc7b6285ae515c4ec7a421eee3d5"
+    },
+    "independent": {
+      "path": "output/source-review/holds-92-next/next-am/independent.log",
+      "sha256": "7a4b142309f0b3df88c2f09ce1121b0dc34b7494b468e60f35dff0491d28a987"
+    },
+    "app": {
+      "path": "output/source-review/holds-92-next/next-am/local-app.json",
+      "sha256": "e335c9d56281743474b2939ba81365a6611419c7cbdb00e75b9018ccdf1fc39e"
+    }
+  },
+  "questions": [
+    {
+      "number": 39,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2018-spring-am/legacy-2018-spring-am-39.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2018-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 47,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2018-spring-am/legacy-2018-spring-am-47.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2018-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 62,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2018-spring-am/legacy-2018-spring-am-62.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2018-spring-am/content-contract.test.ts"
+      ]
+    }
+  ]
+}

@@ -7392,7 +7392,7 @@
       ]
     },
     "tests/booklets/2018-spring-am/content-contract.test.ts": {
-      "count": 77,
+      "count": 80,
       "scopes": [
         "2018-spring-am"
       ],
@@ -7473,7 +7473,10 @@
         "2018h30h-fe-am-79: baseline, source answer and 64 seeded parameter sets",
         "2018h30h-fe-am-8: baseline, source answer and 64 seeded parameter sets",
         "2018h30h-fe-am-80: baseline, source answer and 64 seeded parameter sets",
-        "2018h30h-fe-am-9: baseline, source answer and 64 seeded parameter sets"
+        "2018h30h-fe-am-9: baseline, source answer and 64 seeded parameter sets",
+        "2018h30h-fe-am-39: baseline, source answer and 64 seeded parameter sets",
+        "2018h30h-fe-am-47: baseline, source answer and 64 seeded parameter sets",
+        "2018h30h-fe-am-62: baseline, source answer and 64 seeded parameter sets"
       ],
       "sourceIds": [
         "2018h30h-fe-am-1",
@@ -7608,6 +7611,7 @@
           "question-ipa-2018h30h-fe-am-36",
           "question-ipa-2018h30h-fe-am-37",
           "question-ipa-2018h30h-fe-am-38",
+          "question-ipa-2018h30h-fe-am-39",
           "question-ipa-2018h30h-fe-am-4",
           "question-ipa-2018h30h-fe-am-40",
           "question-ipa-2018h30h-fe-am-41",
@@ -7616,6 +7620,7 @@
           "question-ipa-2018h30h-fe-am-44",
           "question-ipa-2018h30h-fe-am-45",
           "question-ipa-2018h30h-fe-am-46",
+          "question-ipa-2018h30h-fe-am-47",
           "question-ipa-2018h30h-fe-am-48",
           "question-ipa-2018h30h-fe-am-49",
           "question-ipa-2018h30h-fe-am-5",
@@ -7632,6 +7637,7 @@
           "question-ipa-2018h30h-fe-am-6",
           "question-ipa-2018h30h-fe-am-60",
           "question-ipa-2018h30h-fe-am-61",
+          "question-ipa-2018h30h-fe-am-62",
           "question-ipa-2018h30h-fe-am-63",
           "question-ipa-2018h30h-fe-am-64",
           "question-ipa-2018h30h-fe-am-65",
@@ -7687,6 +7693,7 @@
           "template-source-2018h30h-fe-am-36",
           "template-source-2018h30h-fe-am-37",
           "template-source-2018h30h-fe-am-38",
+          "template-source-2018h30h-fe-am-39",
           "template-source-2018h30h-fe-am-4",
           "template-source-2018h30h-fe-am-40",
           "template-source-2018h30h-fe-am-41",
@@ -7695,6 +7702,7 @@
           "template-source-2018h30h-fe-am-44",
           "template-source-2018h30h-fe-am-45",
           "template-source-2018h30h-fe-am-46",
+          "template-source-2018h30h-fe-am-47",
           "template-source-2018h30h-fe-am-48",
           "template-source-2018h30h-fe-am-49",
           "template-source-2018h30h-fe-am-5",
@@ -7711,6 +7719,7 @@
           "template-source-2018h30h-fe-am-6",
           "template-source-2018h30h-fe-am-60",
           "template-source-2018h30h-fe-am-61",
+          "template-source-2018h30h-fe-am-62",
           "template-source-2018h30h-fe-am-63",
           "template-source-2018h30h-fe-am-64",
           "template-source-2018h30h-fe-am-65",
@@ -7739,7 +7748,7 @@
         ]
       },
       "diagnostics": [
-        "2018-spring-am: 77 domains, 519 valid inputs, 2595 initial draws, 519 draws with complete prior history; current-format domains retain all five paths."
+        "2018-spring-am: 80 domains, 531 valid inputs, 2655 initial draws, 531 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2018-spring-pm/bookmarks.test.ts": {
@@ -19465,6 +19474,24 @@
     "tests/content/2019-autumn-am/legacy-2019-autumn-am-55-57.test.ts": {
       "scopes": [
         "2019-autumn-am"
+      ],
+      "count": 3
+    },
+    "tests/content/2018-spring-am/legacy-2018-spring-am-39.test.ts": {
+      "scopes": [
+        "2018-spring-am"
+      ],
+      "count": 3
+    },
+    "tests/content/2018-spring-am/legacy-2018-spring-am-47.test.ts": {
+      "scopes": [
+        "2018-spring-am"
+      ],
+      "count": 3
+    },
+    "tests/content/2018-spring-am/legacy-2018-spring-am-62.test.ts": {
+      "scopes": [
+        "2018-spring-am"
       ],
       "count": 3
     }

@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3079件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2500問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3082件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2503問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -599,6 +599,7 @@
 | [旧午前問36 p.18](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=18) | generator-source-2018h30h-fe-am-36@3.7.0 | 閲覧を契機とする感染と他の攻撃。選択肢アの条件：0〜2（0）、選択肢イの条件：0〜1（0）、選択肢ウの条件：0〜1（0） | 図・文章／4択 |
 | [旧午前問37 p.18](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=18) | generator-source-2018h30h-fe-am-37@3.7.0 | ポートスキャンと侵入の段階。選択肢アの条件：0〜2（0）、選択肢イの条件：0〜1（0）、選択肢エの条件：0〜1（0） | 図・文章／4択 |
 | [旧午前問38 p.19](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=19) | generator-source-2018h30h-fe-am-38@3.7.0 | 暗号化に使った公開鍵と対応する秘密鍵。選択肢アの条件：0〜2（0）、選択肢ウの条件：0〜1（0）、選択肢エの条件：0〜1（0） | 図・文章／4択 |
+| [旧午前問39 p.19](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=19) | generator-source-2018h30h-fe-am-39@3.2.0 | 情報セキュリティの特性。caseIndex：0〜3（0） | 図・文章／4択 |
 | [旧午前問40 p.19](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=19) | generator-source-2018h30h-fe-am-40@3.7.0 | SPFの送信元ホスト検証。選択肢アの条件：0〜2（0）、選択肢ウの条件：0〜1（0）、選択肢エの条件：0〜1（0） | 図・文章／4択 |
 | [旧午前問41 p.20](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=20) | generator-source-2018h30h-fe-am-41@3.2.0 | 攻撃への対策。問う対象：0〜3（0） | 図・文章／4択 |
 | [旧午前問42 p.20](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=20) | generator-source-2018h30h-fe-am-42@3.7.0 | 企画・設計段階からのセキュリティ。選択肢アの条件：0〜2（0）、選択肢イの条件：0〜1（0）、選択肢ウの条件：0〜1（0） | 図・文章／4択 |
@@ -606,6 +607,7 @@
 | [旧午前問44 p.22](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=22) | generator-source-2018h30h-fe-am-44@3.2.0 | 静的フィルタの双方向TCPポート。標準サービスと比較対象の組：0〜3（0） | 図・文章・表／4択 |
 | [旧午前問45 p.22](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=22) | generator-source-2018h30h-fe-am-45@3.7.0 | 生体認証の二つの誤り。照合しきい値で考慮する条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問46 p.23](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=23) | generator-source-2018h30h-fe-am-46@3.2.0 | オブジェクト指向の属性と振る舞い。説明するオブジェクト指向の性質：0〜3（0） | 図・文章／4択 |
+| [旧午前問47 p.23](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=23) | generator-source-2018h30h-fe-am-47@3.2.0 | ソフトウェア方式設計。caseIndex：0〜3（0） | 図・文章／4択 |
 | [旧午前問48 p.23](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=23) | generator-source-2018h30h-fe-am-48@3.2.0 | テストデータを選ぶ基準。テスト方法：0〜1（0） | 図・文章／4択 |
 | [旧午前問49 p.24](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=24) | generator-source-2018h30h-fe-am-49@3.2.0 | 判定条件網羅から複数条件網羅への追加。比較しきい値から4を引いた値：0〜2（2）、Bの比較値：0〜2（0）、論理演算：0〜1（0） | 図・文章・箇条書き／4択 |
 | [旧午前問50 p.24](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=24) | generator-source-2018h30h-fe-am-50@3.2.0 | XPの実践方法。実践方法の説明：0〜3（0） | 図・文章／4択 |
@@ -620,6 +622,7 @@
 | [旧午前問59 p.28](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=28) | generator-source-2018h30h-fe-am-59@3.7.0 | システム監査人の独立性。実施条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問60 p.28](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=28) | generator-source-2018h30h-fe-am-60@3.2.0 | 情報セキュリティ監査。監査で確認する特性：0〜2（0） | 図・文章／4択 |
 | [旧午前問61 p.29](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=29) | generator-source-2018h30h-fe-am-61@3.7.0 | パターン認識と機械学習による応対支援。実施条件：0〜3（0） | 図・文章／4択 |
+| [旧午前問62 p.29](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=29) | generator-source-2018h30h-fe-am-62@3.7.0 | 情報化・業務変革の概念。説明を選ぶ対象：0〜3（3） | 図・文章／4択 |
 | [旧午前問63 p.30](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=30) | generator-source-2018h30h-fe-am-63@3.2.0 | ビッグデータ活用の四つの発展段階。対象段階から1を引いた値：0〜3（3） | 図・文章／4択 |
 | [旧午前問64 p.30](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=30) | generator-source-2018h30h-fe-am-64@3.2.0 | UMLで表す構造と振舞い。表したい内容：0〜3（0） | 図・文章／4択 |
 | [旧午前問65 p.31](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=31) | generator-source-2018h30h-fe-am-65@3.2.0 | 環境への取組。問う条件：0〜3（3） | 図・文章／4択 |

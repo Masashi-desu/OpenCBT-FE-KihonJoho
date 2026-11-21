@@ -1,0 +1,55 @@
+{
+  "collection": "2018h30h-fe-am",
+  "checkedOn": "2026-11-21",
+  "numberOfPublished": 80,
+  "donor": 38,
+  "common": true,
+  "questionPaper": {
+    "id": "source-ipa-2018h30h-fe-am-qs",
+    "sha256": "75ed3191ffee7083b776c29cdcb12b0a9f27196edaa32fed8642ff157d34af23"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2018h30h-fe-am-ans",
+    "sha256": "9124bdb21ac2b6f3bee526882f20be48cb2e77f6b4a6062b1dc12298241dcf40"
+  },
+  "questions": [
+    {
+      "number": 39,
+      "page": 19,
+      "key": "ア",
+      "area": "technology",
+      "change": "指定された2014年版と四つの用語を保持し、サービスが示す提供元と実際の提供元の一致を識別する事例を独立執筆した。",
+      "materialBoundary": "原冊子p.19とJISの定義・訳文は同梱せず、資料に照合した用語を具体的な四つの事例で検証する。",
+      "references": [
+        {"key":"jsa","publisher":"一般財団法人日本規格協会","title":"JIS Q 27000:2014 試読","section":"序文及び箇条2","url":"https://webdesk.jsa.or.jp/preview/pre_jis_q_27000_000_000_2014_j_ed10_ch.pdf","fact":"2014年版ではISO/IEC 27000:2014第3版を技術的内容を変えずに採用した。"},
+        {"key":"sist","publisher":"Slovenian Institute for Standardization","title":"ISO/IEC 27000:2014 プレビュー","section":"2.8・2.33注記","url":"https://preview.sist.si/sist-preview/63411/888e9d5783ca4a63ae66092fe57c2e7c/ISO-IEC-27000-2014.pdf","fact":"真正性を身元・性質についての主張と実体の一致として扱い、情報セキュリティに関連する特性として真正性等を挙げる。"}
+      ]
+    },
+    {
+      "number": 47,
+      "page": 23,
+      "key": "イ",
+      "area": "technology",
+      "change": "要件確定・上位構成の設計・命令程度の設計・図表による要求分析を、受注・出荷処理の新規事例で説明した。",
+      "materialBoundary": "原問の紙面、規格本文・訳文は使用せず、比較した開発工程の活動を別の題材で記述した。",
+      "references": [
+        {"key":"ipa","publisher":"独立行政法人情報処理推進機構","title":"共通フレーム2013 第3部ガイダンス","section":"p.16 ソフトウェア方式設計","url":"https://www.ipa.go.jp/files/000062659.pdf#page=16","fact":"要求事項を受けてソフトウェアの上位構成と構成要素を設計する工程を区別する。"},
+        {"key":"nasa","publisher":"NASA Software Engineering Handbook","title":"ISO/IEC 12207:2008 閲覧資料","section":"7.1.3.3.1.1","url":"https://swehb.nasa.gov/download/attachments/16450347/12207-2008.pdf?api=v2","fact":"要求事項からソフトウェアの構成要素と上位構造を設計する活動を確認できる。"}
+      ]
+    },
+    {
+      "number": 62,
+      "page": 29,
+      "key": "エ",
+      "area": "strategy",
+      "change": "営業支援、業務の外部委託、仕事の流れの根本的な再設計、業務機能をサービスとして連携する構成を、元の四肢順で独立執筆した。",
+      "materialBoundary": "原冊子p.29や書籍邦訳、規格の定義文を使用しない。四概念と公式正答の識別条件を独立に記述する。",
+      "references": [
+        {"key":"smrj","publisher":"独立行政法人中小企業基盤整備機構","title":"SFA 営業支援システム","section":"SFAを活用する目的","url":"https://digiwith.smrj.go.jp/it-map/solution/sfa.html","fact":"営業活動の情報や商談を管理して営業担当者を支援する。"},
+        {"key":"smea","publisher":"中小企業庁","title":"2017年版中小企業白書","section":"アウトソーシングの活用","url":"https://www.chusho.meti.go.jp/pamflet/hakusyo/H29/h29/shoukibodeta/html/b2_3_3_3.html","fact":"業務の一部を外へ委ね、中核業務に経営資源を振り向ける方法を扱う。"},
+        {"key":"ipa","publisher":"独立行政法人情報処理推進機構","title":"DXの解説とBPR","section":"BPR","url":"https://dx.ipa.go.jp/dx-future-column2","fact":"部門間の仕事の流れを根本から見直して業務成果を改善する。"},
+        {"key":"oasis","publisher":"OASIS","title":"Reference Model for Service Oriented Architecture 1.0","section":"2.1 Services","url":"https://docs.oasis-open.org/soa-rm/v1.0/soa-rm.html","fact":"提供される能力をサービス単位で利用できるようにし、サービスを組み合わせる考え方を扱う。"}
+      ]
+    }
+  ]
+}

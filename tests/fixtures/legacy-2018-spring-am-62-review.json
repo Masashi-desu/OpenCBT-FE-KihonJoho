@@ -1,0 +1,62 @@
+{
+  "source": "2018h30h-fe-am-62",
+  "number": 62,
+  "physicalPage": 29,
+  "printedPage": 29,
+  "answerPage": 1,
+  "officialKey": "エ",
+  "officialArea": "strategy",
+  "questionPaperSHA256": "75ed3191ffee7083b776c29cdcb12b0a9f27196edaa32fed8642ff157d34af23",
+  "answerPaperSHA256": "9124bdb21ac2b6f3bee526882f20be48cb2e77f6b4a6062b1dc12298241dcf40",
+  "checkedOn": "2026-11-21",
+  "roles": [
+    {
+      "label": "ア",
+      "term": "SFA",
+      "evidence": ["商談", "営業システム", "共有", "顧客", "販売"],
+      "explanationEvidence": ["営業担当者", "商談", "提案"],
+      "comparedRoles": {
+        "アウトソーシング": "業務の遂行を他社に依頼する内容がない。",
+        "BPR": "既存業務を支援する話で、業務の流れを抜本的に作り直していない。",
+        "SOA": "営業支援の用途を示しており、業務機能を連携する設計方式を述べていない。"
+      },
+      "source": "https://digiwith.smrj.go.jp/it-map/solution/sfa.html"
+    },
+    {
+      "label": "イ",
+      "term": "アウトソーシング",
+      "evidence": ["強み", "人員や予算", "社内業務", "社外の事業者に任せる"],
+      "explanationEvidence": ["業務の遂行", "外部に委ねる", "経営資源"],
+      "comparedRoles": {
+        "SFA": "業務を外へ任せる判断で、営業情報の共有や営業活動の支援を行わない。",
+        "BPR": "業務の実施主体を外部へ変更する説明で、業務手順を抜本的に再設計していない。",
+        "SOA": "外部に業務自体を任せる説明で、ソフトウェアの機能単位を接続していない。"
+      },
+      "source": "https://www.chusho.meti.go.jp/pamflet/hakusyo/H29/h29/shoukibodeta/html/b2_3_3_3.html"
+    },
+    {
+      "label": "ウ",
+      "term": "BPR",
+      "evidence": ["分担を前提にせず", "仕事の流れを組み直し", "処理時間", "経費", "成果物の質", "利用者への対応", "大幅に改善"],
+      "explanationEvidence": ["分担や手順", "根本から組み直"],
+      "comparedRoles": {
+        "SFA": "部門をまたいだ仕事の流れを一から再設計し、営業活動だけの支援を意味しない。",
+        "アウトソーシング": "業務を社外に移すことを条件としていない。",
+        "SOA": "変更の対象は業務の進め方であり、ソフトウェアをサービスの組合せとして構築していない。"
+      },
+      "source": "https://dx.ipa.go.jp/dx-future-column2"
+    },
+    {
+      "label": "エ",
+      "term": "SOA",
+      "evidence": ["業務機能", "呼出し方法", "独立の単位", "機能を連携", "システムを組み立てる"],
+      "explanationEvidence": ["呼出し側", "実装の詳細", "組み合わせ"],
+      "comparedRoles": {
+        "SFA": "業務機能の構成方法で、商談情報の可視化などの用途は限定していない。",
+        "アウトソーシング": "ソフトウェアの機能を呼び出すことは、業務の遂行主体を社外に変更することではない。",
+        "BPR": "システム設計の方式であり、仕事の分担や手順の抜本的な再定義を条件としない。"
+      },
+      "source": "https://docs.oasis-open.org/soa-rm/v1.0/soa-rm.html"
+    }
+  ]
+}
