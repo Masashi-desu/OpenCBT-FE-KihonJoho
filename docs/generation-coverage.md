@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3104件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2525問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3106件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2527問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -2275,6 +2275,7 @@
 | [旧午前問59 p.25](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=25) | generator-source-2010h22h-fe-am-59@3.7.0 | マスタファイル管理と可用性。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問60 p.26](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=26) | generator-source-2010h22h-fe-am-60@3.7.0 | 内部統制とデータのインテグリティ。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問61 p.27](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=27) | generator-source-2010h22h-fe-am-61@3.7.0 | BPOとサービスの調達形態。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
+| [旧午前問62 p.27](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=27) | generator-source-2010h22h-fe-am-62@3.7.0 | 業務の流れを根本から改革する考え方。説明する経営上の考え方：0〜3（3） | 図・文章／4択 |
 | [旧午前問63 p.28](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=28) | generator-source-2010h22h-fe-am-63@3.7.0 | 重み付け総合評価による改善案の選択。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問64 p.28](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=28) | generator-source-2010h22h-fe-am-64@3.7.0 | SaaSと業務・データの略語。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問65 p.28](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=28) | generator-source-2010h22h-fe-am-65@3.7.0 | 情報化にかかるランニングコスト。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
@@ -2292,6 +2293,7 @@
 | [旧午前問77 p.34](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=34) | generator-source-2010h22h-fe-am-77@3.7.0 | 損益分岐点の特性。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問78 p.34](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=34) | generator-source-2010h22h-fe-am-78@3.7.0 | 委託開発プログラムの職務著作。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
 | [旧午前問79 p.34](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=34) | generator-source-2010h22h-fe-am-79@3.7.0 | 労働者派遣契約の当事者。問いの対象・判断条件：0〜3（0） | 図・文章／4択 |
+| [旧午前問80 p.35](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=35) | generator-source-2010h22h-fe-am-80@3.7.0 | ISMSを確立するときの三つの作業の順序。ISMSを確立する場面：0〜3（0） | 図・文章／4択 |
 
 ### 2009年度 秋期・午後
 

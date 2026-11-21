@@ -550,7 +550,7 @@
       ]
     },
     "tests/booklets/2010-spring-am/content-contract.test.ts": {
-      "count": 78,
+      "count": 80,
       "scopes": [
         "2010-spring-am"
       ],
@@ -632,7 +632,9 @@
         "2010h22h-fe-am-76: baseline, source answer and 64 seeded parameter sets",
         "2010h22h-fe-am-77: baseline, source answer and 64 seeded parameter sets",
         "2010h22h-fe-am-78: baseline, source answer and 64 seeded parameter sets",
-        "2010h22h-fe-am-79: baseline, source answer and 64 seeded parameter sets"
+        "2010h22h-fe-am-79: baseline, source answer and 64 seeded parameter sets",
+        "2010h22h-fe-am-62: baseline, source answer and 64 seeded parameter sets",
+        "2010h22h-fe-am-80: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -796,6 +798,7 @@
           "question-ipa-2010h22h-fe-am-6",
           "question-ipa-2010h22h-fe-am-60",
           "question-ipa-2010h22h-fe-am-61",
+          "question-ipa-2010h22h-fe-am-62",
           "question-ipa-2010h22h-fe-am-63",
           "question-ipa-2010h22h-fe-am-64",
           "question-ipa-2010h22h-fe-am-65",
@@ -815,6 +818,7 @@
           "question-ipa-2010h22h-fe-am-78",
           "question-ipa-2010h22h-fe-am-79",
           "question-ipa-2010h22h-fe-am-8",
+          "question-ipa-2010h22h-fe-am-80",
           "question-ipa-2010h22h-fe-am-9"
         ],
         "smallIds": [
@@ -876,6 +880,7 @@
           "template-source-2010h22h-fe-am-6",
           "template-source-2010h22h-fe-am-60",
           "template-source-2010h22h-fe-am-61",
+          "template-source-2010h22h-fe-am-62",
           "template-source-2010h22h-fe-am-63",
           "template-source-2010h22h-fe-am-64",
           "template-source-2010h22h-fe-am-65",
@@ -895,6 +900,7 @@
           "template-source-2010h22h-fe-am-78",
           "template-source-2010h22h-fe-am-79",
           "template-source-2010h22h-fe-am-8",
+          "template-source-2010h22h-fe-am-80",
           "template-source-2010h22h-fe-am-9"
         ],
         "largeIds": [],
@@ -903,7 +909,7 @@
         ]
       },
       "diagnostics": [
-        "2010-spring-am: 78 domains, 310 valid inputs, 1550 initial draws, 310 draws with complete prior history; current-format domains retain all five paths."
+        "2010-spring-am: 80 domains, 318 valid inputs, 1590 initial draws, 318 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2010-spring-pm/bookmarks.test.ts": {
@@ -11347,6 +11353,12 @@
     },
     "tests/content/2010-spring-am/legacy-2010-spring-am-54-80.test.ts": {
       "count": 27,
+      "scopes": [
+        "2010-spring-am"
+      ]
+    },
+    "tests/content/2010-spring-am/legacy-2010-spring-am-62-80.test.ts": {
+      "count": 4,
       "scopes": [
         "2010-spring-am"
       ]

@@ -1,0 +1,152 @@
+{
+  "collection": "2010h22h-fe-am",
+  "scope": "2010-spring-am",
+  "taskId": "S3-027",
+  "checkedOn": "2026-11-21",
+  "donor": 1,
+  "donorId": "question-ipa-2010h22h-fe-am-1",
+  "donorBaseId": "question-template-source-2010h22h-fe-am-1",
+  "donorRightId": "rights-ipa-2010h22h-fe-am",
+  "common": true,
+  "commonPages": [
+    2
+  ],
+  "commonRightsIds": [
+    "rights-ipa-2010h22h-fe-am"
+  ],
+  "commonAssetIds": [],
+  "verifiedPreviousPublished": 78,
+  "verifiedPreviousHeld": [
+    62,
+    80
+  ],
+  "numberOfPublished": 80,
+  "officialQuestionCount": 80,
+  "officialTimeLimitSeconds": 9000,
+  "questionPaper": {
+    "id": "source-ipa-2010h22h-fe-am-qs",
+    "sha256": "83f75d4b57cbc9f6c898a402852800e7b49bb86f38586b06dd15ab9220482833",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2010h22h-fe-am-ans",
+    "sha256": "2f0f20b2e67f711f0b395b531db7780b81c95ff5d74db5d19c3249f25a05d571",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_ans.pdf"
+  },
+  "answerPage": 1,
+  "questions": [
+    {
+      "number": 62,
+      "page": 27,
+      "key": "エ",
+      "area": "strategy",
+      "referenceInput": [
+        3
+      ],
+      "finiteInputs": 4,
+      "fixedAnswer": false,
+      "rightId": "rights-ipa-2010h22h-fe-am-62-adapted",
+      "change": "原の四名称・順序と、業務プロセスを抜本的に再設計して費用・質・サービス・処理速度の大幅な改善を目指す説明を保持する。",
+      "materialBoundary": "書籍の特徴的な定型訳・原冊子p.27の画像を除き、四肢の概念とBPRの目的を独立に記述する。",
+      "references": [
+        {
+          "key": "ipa-bpr",
+          "publisher": "独立行政法人情報処理推進機構（IPA）",
+          "title": "BPRに着目した業務改革の説明",
+          "section": "BPRと抜本的な業務改革",
+          "url": "https://dx.ipa.go.jp/dx-future-column2",
+          "fact": "業務プロセスを根本から作り直すBPRの目的を確認する。"
+        },
+        {
+          "key": "mhlw-bpr",
+          "publisher": "厚生労働省",
+          "title": "行政手続の業務プロセス改革（BPR）",
+          "section": "2008年の行政BPRの検討",
+          "url": "https://www.mhlw.go.jp/sinsei/torikumi/dl/081225a.pdf",
+          "fact": "業務の流れを見直す当時の公的なBPR事例を確認する。"
+        },
+        {
+          "key": "meti-alliance",
+          "publisher": "経済産業省",
+          "title": "海外資本の活用ガイドブック",
+          "section": "企業間の経営資源の活用とアライアンス",
+          "url": "https://www.meti.go.jp/policy/investment/5references/pdf/guidebook_kaigaishihon.pdf",
+          "fact": "他社と事業のために協業する戦略の意味を確認する。"
+        },
+        {
+          "key": "jpo-core",
+          "publisher": "特許庁",
+          "title": "経営における知的財産戦略事例集",
+          "section": "コアコンピタンスと知財戦略",
+          "url": "https://www.jpo.go.jp/support/example/document/chizai_senryaku_2020/all.pdf",
+          "fact": "独自の技術・能力と事業の競争優位の関係を確認する。"
+        },
+        {
+          "key": "fsa-concern",
+          "publisher": "金融庁",
+          "title": "企業の継続性に関する開示について",
+          "section": "継続企業の前提",
+          "url": "https://www.fsa.go.jp/kouhou/kouhou_02/018_1402a.html",
+          "fact": "財務諸表で事業の継続を前提とする概念を確認する。"
+        }
+      ]
+    },
+    {
+      "number": 80,
+      "page": 35,
+      "key": "エ",
+      "area": "strategy",
+      "referenceInput": [
+        0
+      ],
+      "finiteInputs": 4,
+      "fixedAnswer": true,
+      "rightId": "rights-ipa-2010h22h-fe-am-80-adapted",
+      "change": "JIS Q 27001:2006でISMSを確立する三作業を、原の①適用宣言書、②管理目的・管理策、③リスク評価の番号のまま独立記述した。四肢の順序と公式正答③→②→①を保持する。",
+      "materialBoundary": "JIS・ISOの規定文、定型訳、原冊子の該当画像・図を収録しない。公開資料は版、作業と成果物の依存関係を確認する出典として参照する。",
+      "references": [
+        {
+          "key": "ipa-isms",
+          "publisher": "独立行政法人情報処理推進機構（IPA）",
+          "title": "情報セキュリティ対策ベンチマーク活用集 付録",
+          "section": "図付4.5 ISMSを確立する活動",
+          "url": "https://www.ipa.go.jp/archive/files/000011535.pdf",
+          "fact": "リスクの評価後に管理目的・管理策を選定し、その適用の結論を適用宣言書に反映する。"
+        },
+        {
+          "key": "jipdec-isms",
+          "publisher": "財団法人日本情報処理開発協会（JIPDEC）",
+          "title": "ISO/IEC 27001:2005及びISO/IEC 17799:2005について",
+          "section": "ISMSの確立 4.2.1",
+          "url": "https://isms.jp/seminar/shiryou200512_2.pdf",
+          "fact": "同時期の国際規格の順序依存を確認する。三つの作業の間にほかの検討・承認があり得る。"
+        },
+        {
+          "key": "jipdec-2006",
+          "publisher": "一般財団法人日本情報経済社会推進協会（JIPDEC）",
+          "title": "ISMSに関するFAQ",
+          "section": "JIS Q 27001:2006の版と適用宣言書",
+          "url": "https://www.jipdec.or.jp/project/smpo/FAQ3_ISMS.html",
+          "fact": "当時の規格版の対応と、適用宣言書に選んだ管理策を記すことを確認する。"
+        }
+      ],
+      "implementationDependency": "src/core/generators/legacy-2008-spring-am-69.ts"
+    }
+  ],
+  "practiceScope": "public_subset",
+  "admissionStatus": "candidate_pending_public_release",
+  "officialAreaEvidence": {
+    "area": "strategy",
+    "page": 27,
+    "firstQuestion": 61,
+    "lastQuestion": 80,
+    "sourceId": "source-ipa-2010h22h-fe-am-qs",
+    "pdfSha256": "83f75d4b57cbc9f6c898a402852800e7b49bb86f38586b06dd15ab9220482833"
+  },
+  "precedingReleaseRequired": {
+    "questionId": "question-ipa-2008h20h-fe-am-69",
+    "scope": "2008-spring-am",
+    "definitionSource": "2008h20h-fe-am-69",
+    "reason": "三作業の本文・解法だけを実装として共有する。2010年版の原問・基準・生成器・採点・履歴は2010年度の参照で作る。"
+  }
+}

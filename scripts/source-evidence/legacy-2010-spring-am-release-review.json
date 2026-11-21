@@ -3,7 +3,7 @@
   "taskId": "S3-027",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -67,6 +67,7 @@
     59,
     60,
     61,
+    62,
     63,
     64,
     65,
@@ -83,22 +84,10 @@
     76,
     77,
     78,
-    79
+    79,
+    80
   ],
-  "held": [
-    {
-      "number": 62,
-      "reason": "Hammer・Champyの書籍 Reengineering the Corporation（1993）の定義に近い日本語表現が設問の中心。根本的な再考と抜本的な再設計、四指標の列挙、改善の程度の並びが原典と対応する。著者側の出典と再配布・改変の許諾を確認できず、保留。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    },
-    {
-      "number": 80,
-      "reason": "JIS Q 27001:2006 4.2.1 e)・g)・j) の複数の手順に由来する表現が設問の中心。JISCの閲覧条件と著作権FAQを確認したが、この範囲の公開配布・改変の許諾は確認できず、保留。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "83f75d4b57cbc9f6c898a402852800e7b49bb86f38586b06dd15ab9220482833",
   "rootSourceReview": {
     "status": "pass",
@@ -1041,6 +1030,21 @@
       ]
     },
     {
+      "number": 62,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2010-spring-am/legacy-2010-spring-am-62-80.test.ts",
+        "tests/content/2010-spring-am/legacy-2010-spring-am-integration.test.ts",
+        "tests/booklets/2010-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 63,
       "checks": {
         "transcription": "pass",
@@ -1294,6 +1298,47 @@
         "tests/legacy-2010-spring-am-integration.test.ts",
         "tests/booklets/2010-spring-am/content-contract.test.ts"
       ]
+    },
+    {
+      "number": 80,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2010-spring-am/legacy-2010-spring-am-62-80.test.ts",
+        "tests/content/2010-spring-am/legacy-2010-spring-am-integration.test.ts",
+        "tests/booklets/2010-spring-am/content-contract.test.ts"
+      ]
     }
-  ]
+  ],
+  "latestSupplementCandidate": {
+    "numbers": [
+      62,
+      80
+    ],
+    "status": "verified_candidate",
+    "checkedOn": "2026-11-21",
+    "catalogSHA256": "cafe1db81efa9b0ff100b51802b71976a57c6efa23aa7b9e69d510d35ceb647d",
+    "evidence": {
+      "sourceReview": {
+        "path": "scripts/source-evidence/legacy-2010-spring-am-62-80-source-review.json",
+        "sha256": "98f87c8bd660b12469c6161ae4ab2e335ca582a51d464b1029717d6d00959dae",
+        "byteLength": 6678
+      },
+      "independent": {
+        "path": "output/source-review/holds-92-next/next-2010-spring/independent.log",
+        "sha256": "8b9771a3564e133273a0239e561c9b0f9e343ddcec0cbfd9245b6a38bcd782ab",
+        "byteLength": 607
+      },
+      "normalApp": {
+        "path": "output/source-review/holds-92-next/next-2010-spring/local-app.json",
+        "sha256": "3b489b7bc256be0c940205d7f66cf82936f473f0aecd9cbdf7d01ecae1386395",
+        "byteLength": 428
+      }
+    }
+  }
 }

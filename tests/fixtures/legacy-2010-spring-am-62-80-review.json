@@ -1,0 +1,72 @@
+{
+  "collection": "2010h22h-fe-am",
+  "checkedOn": "2026-11-21",
+  "questionPaperSHA256": "83f75d4b57cbc9f6c898a402852800e7b49bb86f38586b06dd15ab9220482833",
+  "answerPaperSHA256": "2f0f20b2e67f711f0b395b531db7780b81c95ff5d74db5d19c3249f25a05d571",
+  "questionPaperURL": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf",
+  "answerPaperURL": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_ans.pdf",
+  "answerPage": 1,
+  "officialArea": "strategy",
+  "concepts": {
+    "number": 62,
+    "physicalPage": 27,
+    "officialAnswer": "エ",
+    "choices": [
+      {
+        "term": "アライアンス",
+        "key": "ア",
+        "evidence": ["複数の企業", "独立したまま", "持ち寄り", "共同で進める"],
+        "others": {
+          "コアコンピタンス": "別々の企業の協力を示し，自社の競争力の基礎となる能力を特定する説明ではない。",
+          "ゴーイングコンサーン": "共同事業の形態であり，財務諸表作成の前提ではない。",
+          "リエンジニアリング": "企業間の協力であり，自社の業務手順を抜本的に作り直すことは条件にない。"
+        },
+        "sourceURL": "https://www.meti.go.jp/policy/investment/5references/pdf/guidebook_kaigaishihon.pdf"
+      },
+      {
+        "term": "コアコンピタンス",
+        "key": "イ",
+        "evidence": ["顧客に独自の価値", "競合企業には容易にまねできず", "競争力の基礎"],
+        "others": {
+          "アライアンス": "企業固有の能力であり，別々の企業が協力する取組ではない。",
+          "ゴーイングコンサーン": "顧客への価値提供と競争力の源泉であり，事業継続を見込む会計上の前提ではない。",
+          "リエンジニアリング": "自社が持つ能力を指し，業務の流れを作り替える取組を指さない。"
+        },
+        "sourceURL": "https://www.jpo.go.jp/support/example/document/chizai_senryaku_2020/all.pdf"
+      },
+      {
+        "term": "ゴーイングコンサーン",
+        "key": "ウ",
+        "evidence": ["今後も事業を続ける", "財務諸表", "前提"],
+        "others": {
+          "アライアンス": "会計上の前提であり，企業が共同して事業を行う形ではない。",
+          "コアコンピタンス": "事業が続くとの見込みは，競合が容易にまねできない能力の意味ではない。",
+          "リエンジニアリング": "財務諸表の前提条件であり，業務手順を抜本的に変える取組ではない。"
+        },
+        "sourceURL": "https://www.fsa.go.jp/kouhou/kouhou_02/018_1402a.html"
+      },
+      {
+        "term": "リエンジニアリング",
+        "key": "エ",
+        "evidence": ["部門分担や手順", "白紙", "仕事の流れを一から組み直す", "所要時間", "経費", "成果物の質", "顧客への対応", "大幅な改善"],
+        "others": {
+          "アライアンス": "既存業務の枠組みそのものを作り替える。独立した企業間の協力は必要条件に含まれない。",
+          "コアコンピタンス": "競争力を生む自社能力そのものを指さず，業務の進め方を変える改革を示す。",
+          "ゴーイングコンサーン": "業務を改革する取組で，財務諸表の前提条件ではない。"
+        },
+        "sourceURL": "https://dx.ipa.go.jp/dx-future-column2",
+        "historicalSourceURL": "https://www.mhlw.go.jp/sinsei/torikumi/dl/081225a.pdf"
+      }
+    ]
+  },
+  "sequence": {
+    "number": 80,
+    "physicalPage": 35,
+    "officialAnswer": "エ",
+    "canonicalSource": "2008h20h-fe-am-69",
+    "orders": [["①", "②", "③"], ["①", "③", "②"], ["②", "③", "①"], ["③", "②", "①"]],
+    "precedence": [["③", "②"], ["②", "①"]],
+    "sourceURL": "https://www.ipa.go.jp/archive/files/000011535.pdf",
+    "sourceLocator": "図付4.5、旧版ISMS確立の5、7、10"
+  }
+}

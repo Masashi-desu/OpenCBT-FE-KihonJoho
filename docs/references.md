@@ -552,11 +552,11 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 ### 第3段階 S3-027 2010年度春期・旧午前
 
-2010年4月18日実施。公式は全80問必須で制限時間150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。共通の論理回路と回路記号はp.2、問題はp.3〜35。年度別オリジナルとランダムミックスに78問を収録する。 [IPA 問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf) [解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_ans.pdf) [試験実施日](https://www.ipa.go.jp/shiken/goukaku/happyobi.html) [IPAの過去問題利用条件](https://www.ipa.go.jp/shiken/faq.html)
+2010年4月18日実施。公式は全80問必須で制限時間150分。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。共通の論理回路と回路記号はp.2、問題はp.3〜35。年度別オリジナルとランダムミックスに80問を収録する。 [IPA 問題冊子](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf) [解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_ans.pdf) [試験実施日](https://www.ipa.go.jp/shiken/goukaku/happyobi.html) [IPAの過去問題利用条件](https://www.ipa.go.jp/shiken/faq.html)
 
 問31は紙面と公式解答を収録する。解説では在庫側の商品番号がNULLの場合の反例を示し、基準問題・生成問題には照合先の列がNULLを含まない条件を明記する。
 
-問62はHammerとChampyによるBPRの定義に近い表現、問80はJIS Q 27001:2006の手順表現を含む。公開Gitへの同梱・ブラウザ配布の条件を確認できるまで、問番号と理由を台帳に残す。 [BPR原著書誌](https://www.ncbi.nlm.nih.gov/nlmcatalog/100941034) [定義を参照したWileyの公開抜粋](https://catalogimages.wiley.com/images/db/pdf/9781786304421.excerpt.pdf#page=11) [日本産業標準調査会の規格利用案内](https://www.jisc.go.jp/qa/a2-1.html)
+問62はBPRと他の経営用語を選ぶ説明を独立して記述する。問80はJIS Q 27001:2006の三つの作業を独立した表現で示し、2008年度春期の同じ構造を使いながら、2010年度の出典と履歴を保持する。両問の公式正答はエで、書籍・規格の定型文と原紙面は収録しない。 [BPR原著書誌](https://www.ncbi.nlm.nih.gov/nlmcatalog/100941034) [定義を参照したWileyの公開抜粋](https://catalogimages.wiley.com/images/db/pdf/9781786304421.excerpt.pdf#page=11) [日本産業標準調査会の規格利用案内](https://www.jisc.go.jp/qa/a2-1.html)
 
 ### 第3段階 S3-028 2010年度春期・旧午後
 
