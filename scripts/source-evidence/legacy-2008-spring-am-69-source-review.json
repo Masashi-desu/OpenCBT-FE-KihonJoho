@@ -1,0 +1,129 @@
+{
+  "collection": "2008h20h-fe-am",
+  "scope": "2008-spring-am",
+  "taskId": "S3-035",
+  "checkedOn": "2026-11-21",
+  "donor": 1,
+  "donorId": "question-ipa-2008h20h-fe-am-1",
+  "donorBaseId": "question-template-source-2008h20h-fe-am-1",
+  "donorRightId": "rights-ipa-2008h20h-fe-am",
+  "common": false,
+  "commonPages": [],
+  "commonRightsIds": [],
+  "commonAssetIds": [],
+  "verifiedPreviousPublished": 78,
+  "verifiedPreviousHeld": [
+    67,
+    69
+  ],
+  "numberOfPublished": 79,
+  "officialQuestionCount": 80,
+  "officialTimeLimitSeconds": 9000,
+  "questionPaper": {
+    "id": "source-ipa-2008h20h-fe-am-qs",
+    "sha256": "f8e01366ea331214bbb13deeaa942ffc07a4e0100f29639eb85c40dac7bcc6eb",
+    "url": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_qs.pdf"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2008h20h-fe-am-ans",
+    "sha256": "290380f966b2509cd7ffb5a94f2c292d4cb39169387edc2ec5f894366b423579",
+    "url": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_ans.pdf"
+  },
+  "answerPage": 1,
+  "questions": [
+    {
+      "number": 69,
+      "page": 29,
+      "key": "エ",
+      "area": "strategy",
+      "referenceInput": [
+        0
+      ],
+      "finiteInputs": 4,
+      "fixedAnswer": true,
+      "rightId": "rights-ipa-2008h20h-fe-am-69-adapted",
+      "change": "JIS Q 27001:2006でISMSを確立する三作業を、原の①適用宣言書、②管理目的・管理策、③リスク評価の番号のまま独立記述した。四肢の順序と公式正答③→②→①を保持する。",
+      "materialBoundary": "JIS・ISOの規定文、定型訳、原冊子の該当画像・図を収録しない。公開資料は版、作業と成果物の依存関係を確認する出典として参照する。",
+      "references": [
+        {
+          "key": "ipa-isms",
+          "publisher": "独立行政法人情報処理推進機構（IPA）",
+          "title": "情報セキュリティ対策ベンチマーク活用集 付録",
+          "section": "図付4.5 ISMSを確立する活動",
+          "url": "https://www.ipa.go.jp/archive/files/000011535.pdf",
+          "fact": "リスクの評価後に管理目的・管理策を選定し、その適用の結論を適用宣言書に反映する。"
+        },
+        {
+          "key": "jipdec-isms",
+          "publisher": "財団法人日本情報処理開発協会（JIPDEC）",
+          "title": "ISO/IEC 27001:2005及びISO/IEC 17799:2005について",
+          "section": "ISMSの確立 4.2.1",
+          "url": "https://isms.jp/seminar/shiryou200512_2.pdf",
+          "fact": "同時期の国際規格の順序依存を確認する。三つの作業の間にほかの検討・承認があり得る。"
+        },
+        {
+          "key": "jipdec-2006",
+          "publisher": "一般財団法人日本情報経済社会推進協会（JIPDEC）",
+          "title": "ISMSに関するFAQ",
+          "section": "JIS Q 27001:2006の版と適用宣言書",
+          "url": "https://www.jipdec.or.jp/project/smpo/FAQ3_ISMS.html",
+          "fact": "当時の規格版の対応と、適用宣言書に選んだ管理策を記すことを確認する。"
+        }
+      ],
+      "areaBasis": "2008年度の公式冊子・解答に問別分野の記載がない。JIS Q 27001:2006を指定し、設問条件、三作業、四肢、正答が一致する2010年度春期問80のストラテジ系区分を参照し、本アプリでストラテジ系に分類する。",
+      "areaEvidence": {
+        "applicationClassificationOnly": true,
+        "comparisonSource": "2010h22h-fe-am-80",
+        "questionPaper": {
+          "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=35",
+          "sha256": "83f75d4b57cbc9f6c898a402852800e7b49bb86f38586b06dd15ab9220482833",
+          "page": 35
+        },
+        "answerPaper": {
+          "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_ans.pdf#page=1",
+          "sha256": "2f0f20b2e67f711f0b395b531db7780b81c95ff5d74db5d19c3249f25a05d571",
+          "page": 1
+        }
+      },
+      "terminologyReview": [
+        {
+          "term": "リスクの特定",
+          "section": "4.2.1 d)",
+          "role": "評価に先立ち、資産、脅威、弱点、情報が損なわれた場合の影響を洗い出す。原因に当たる脅威などを挙げただけでは、対処要否の判定にならない。"
+        },
+        {
+          "term": "リスクの分析",
+          "section": "4.2.1 e)",
+          "role": "想定した損失の影響と発生の見込みを調べ、評価に必要な情報を得る。"
+        },
+        {
+          "term": "リスクの評価",
+          "section": "4.2.1 e)",
+          "role": "分析結果を事前の基準と照らし、受容するか、対応を要するかを判断する。原問では③。"
+        },
+        {
+          "term": "管理目的",
+          "section": "4.2.1 g)",
+          "role": "評価したリスクに対して達成すべき状態を定める。原問では②の一部。"
+        },
+        {
+          "term": "管理策",
+          "section": "4.2.1 g)",
+          "role": "管理目的を達成するための具体的な対策を選ぶ。原問では②の一部。"
+        },
+        {
+          "term": "適用宣言書",
+          "section": "4.2.1 j)",
+          "role": "選んだ管理目的・管理策と採用理由、既に実施中の管理策、該当する除外とその理由をまとめる。原問では①。"
+        }
+      ],
+      "relativeOrderReview": "③→②→①。元の四肢と番号を維持する。リスクの扱い方の検討や承認も当時版には含まれるが、原問が指定した三作業の相対順序だけを問う。"
+    }
+  ],
+  "verifiedPublishedPriorSupplement": 70,
+  "remainingHeld": [
+    67
+  ],
+  "practiceScope": "public_subset",
+  "admissionStatus": "candidate_pending_public_release"
+}

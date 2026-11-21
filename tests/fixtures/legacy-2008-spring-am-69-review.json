@@ -1,0 +1,101 @@
+{
+  "source": "2008h20h-fe-am-69",
+  "number": 69,
+  "checkedOn": "2026-11-21",
+  "physicalPage": 29,
+  "printedPage": 29,
+  "answerPage": 1,
+  "officialKey": "エ",
+  "questionPaperSHA256": "f8e01366ea331214bbb13deeaa942ffc07a4e0100f29639eb85c40dac7bcc6eb",
+  "answerPaperSHA256": "290380f966b2509cd7ffb5a94f2c292d4cb39169387edc2ec5f894366b423579",
+  "roles": [
+    {
+      "symbol": "①",
+      "section": "4.2.1 j)",
+      "artifact": "適用宣言書",
+      "requires": ["対策の選定"],
+      "evidence": ["適用宣言書", "理由", "まとめる"]
+    },
+    {
+      "symbol": "②",
+      "section": "4.2.1 g)",
+      "artifact": "対策の選定",
+      "requires": ["リスク評価"],
+      "evidence": ["目標", "対策", "選ぶ"]
+    },
+    {
+      "symbol": "③",
+      "section": "4.2.1 e)",
+      "artifact": "リスク評価",
+      "requires": [],
+      "evidence": ["被害", "起こりやすさ", "基準", "対処", "判定"]
+    }
+  ],
+  "choices": [
+    {
+      "label": "ア",
+      "order": ["①", "②", "③"],
+      "violatedRequirements": ["適用宣言書に必要な対策の選定", "対策の選定に必要なリスク評価"]
+    },
+    {
+      "label": "イ",
+      "order": ["①", "③", "②"],
+      "violatedRequirements": ["適用宣言書に必要な対策の選定"]
+    },
+    {
+      "label": "ウ",
+      "order": ["②", "③", "①"],
+      "violatedRequirements": ["対策の選定に必要なリスク評価"]
+    },
+    {
+      "label": "エ",
+      "order": ["③", "②", "①"],
+      "violatedRequirements": []
+    }
+  ],
+  "applications": [
+    {
+      "asset": "図書館の利用者台帳",
+      "riskEvidence": ["担当外の職員", "個人情報", "閲覧"],
+      "objectiveEvidence": ["業務上必要な担当者に絞る"],
+      "measureEvidence": ["閲覧権限", "職務ごと", "割り当てる"]
+    },
+    {
+      "asset": "倉庫の在庫台帳",
+      "riskEvidence": ["誤入力", "異なる数量"],
+      "objectiveEvidence": ["実際の数量と一致"],
+      "measureEvidence": ["別の職員", "確定前", "照合"]
+    },
+    {
+      "asset": "窓口の予約受付システム",
+      "riskEvidence": ["機器が故障", "予約を受け付けられなくなる"],
+      "objectiveEvidence": ["予約受付を再開"],
+      "measureEvidence": ["受付処理", "予備の機器", "切り替える"]
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.ipa.go.jp/archive/files/000011535.pdf",
+      "locator": "印刷p.114、図付4.5のISMS確立時の5、7、10",
+      "limit": "順序のみを確認し、図のその他の活動や文面は同梱しない。"
+    },
+    {
+      "url": "https://isms.jp/seminar/shiryou200512_2.pdf",
+      "locator": "第4.2.1 e)、g)、j)と適用宣言書の参照関係",
+      "limit": "2005 ISO版とJIS 2006版の旧版の説明。要求事項の引用文・表は同梱しない。"
+    },
+    {
+      "url": "https://www.jipdec.or.jp/project/smpo/FAQ3_ISMS.html",
+      "locator": "JIS Q 27001:2006のFAQ3、3101・3104",
+      "limit": "旧版の管理策の選定と適用宣言書の事実確認。"
+    }
+  ],
+  "related": {
+    "source": "2010h22h-fe-am-80",
+    "physicalPage": 35,
+    "officialKey": "エ",
+    "officialArea": "strategy",
+    "relation": "規格版、設問、三つの作業の番号、四肢の順序、正答が同じ。2008年版のアプリ内分類は別年度の公式分類を参考にする。",
+    "questionPaperURL": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000004n2z-att/2010h22h_fe_am_qs.pdf#page=35"
+  }
+}

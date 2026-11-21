@@ -73,6 +73,7 @@
     65,
     66,
     68,
+    69,
     70,
     71,
     72,
@@ -90,12 +91,6 @@
       "number": 67,
       "reason": "S/MIMEの版指定がない。公式解答はイだが、出題前のRFC 3851（S/MIME 3.1）箇条3.5に圧縮だけのメッセージ形式があり、アも成立する。正答一意性の根拠が確認できるまで保留。",
       "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 69,
-      "reason": "JIS Q 27001:2006の箇条4.2.1にあるISMS確立の手順・用語を取り出して順序を問う。規格文言の同梱・表示・改変条件を確認できるまで保留。",
-      "status": "material_conditions_unconfirmed",
       "bodyPublished": false
     }
   ],
@@ -1131,6 +1126,21 @@
       ]
     },
     {
+      "number": 69,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2008-spring-am/legacy-2008-spring-am-69.test.ts",
+        "tests/content/2008-spring-am/legacy-2008-spring-am-integration.test.ts",
+        "tests/booklets/2008-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 70,
       "checks": {
         "transcription": "pass",
@@ -1295,5 +1305,30 @@
         "tests/booklets/2008-spring-am/content-contract.test.ts"
       ]
     }
-  ]
+  ],
+  "latestSupplementCandidate": {
+    "numbers": [
+      69
+    ],
+    "status": "verified_candidate",
+    "checkedOn": "2026-11-21",
+    "catalogSHA256": "de72737ad0dcdc1b9d032f14d31152d8ea0eb7ba4309ec52801c16cc918cefb6",
+    "evidence": {
+      "sourceReview": {
+        "path": "scripts/source-evidence/legacy-2008-spring-am-69-source-review.json",
+        "sha256": "b681d7d0ea505dc785e977617d0104dbb4e9b1a70558d476d0db7271a608c4a6",
+        "byteLength": 6137
+      },
+      "independent": {
+        "path": "output/source-review/holds-92-next/next-2008-spring/independent.log",
+        "sha256": "58d1ab6fdbbe96eb98c312750052412785ac71016c109720ae55ec92fbbcc9ec",
+        "byteLength": 410
+      },
+      "normalApp": {
+        "path": "output/source-review/holds-92-next/next-2008-spring/local-app.json",
+        "sha256": "a1b012da0644436d9ff2000380e5a7bfba328dcac6304400207f26c0264bd378",
+        "byteLength": 420
+      }
+    }
+  }
 }
