@@ -3,7 +3,7 @@
   "taskId": "S3-009",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -71,6 +71,7 @@
     63,
     64,
     65,
+    66,
     67,
     68,
     69,
@@ -86,14 +87,7 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 66,
-      "reason": "共通フレーム2013の要件定義プロセスの記述と、外部規格・資料との表現の境界を確認中。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "6ac3641c17dba91814f5064a6adbb0d4d3116f28fbe55bf6dd160b7dd43bd4ae",
   "rootSourceReview": {
     "status": "pass",
@@ -1093,6 +1087,21 @@
       ]
     },
     {
+      "number": 66,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2014-autumn-am/legacy-2014-autumn-am-66.test.ts",
+        "tests/content/2014-autumn-am/legacy-2014-autumn-am-integration.test.ts",
+        "tests/booklets/2014-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 67,
       "checks": {
         "transcription": "pass",
@@ -1322,5 +1331,30 @@
   "additionalSupplement": {
     "number": 55,
     "review": "scripts/source-evidence/legacy-2014-autumn-am-55-source-review.json"
+  },
+  "latestSupplementCandidate": {
+    "numbers": [
+      66
+    ],
+    "status": "verified_candidate",
+    "checkedOn": "2026-11-21",
+    "catalogSHA256": "55fb0be792205cd3109409805f34c5469ad3f643e72e85de2d910c503b242c45",
+    "evidence": {
+      "sourceReview": {
+        "path": "scripts/source-evidence/legacy-2014-autumn-am-66-source-review.json",
+        "sha256": "9c8053d88793d321a10ed406aa9c1decb10328396b827cc6cebb8211016de28d",
+        "byteLength": 3590
+      },
+      "independent": {
+        "path": "output/source-review/holds-92-next/next-2014-autumn/independent.log",
+        "sha256": "28c02afd7dbbe8d8dad8355d196b4c3366a9a933947e000592a7a7c5e8ca2bfa",
+        "byteLength": 412
+      },
+      "normalApp": {
+        "path": "output/source-review/holds-92-next/next-2014-autumn/local-app.json",
+        "sha256": "43d45490f86b9d9013090d3901ae98bee0c8fd3786c91b237337671398047f66",
+        "byteLength": 420
+      }
+    }
   }
 }
