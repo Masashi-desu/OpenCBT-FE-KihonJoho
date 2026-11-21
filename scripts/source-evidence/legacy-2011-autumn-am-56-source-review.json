@@ -1,0 +1,120 @@
+{
+  "status": "candidate_adaptation_source_and_content_reviewed",
+  "checkedOn": "2026-11-21",
+  "question": {
+    "taskId": "S3-021",
+    "collectionId": "2011h23a-fe-am",
+    "number": 56,
+    "page": 24,
+    "area": "management",
+    "questionId": "question-ipa-2011h23a-fe-am-56",
+    "choiceShuffleAllowed": false,
+    "commonPage": 2,
+    "officialQuestion": {
+      "sourceId": "source-ipa-2011h23a-fe-am-qs",
+      "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_fe_am_qs.pdf",
+      "sha256": "e1efc842d6bd0d6e9457da56a4df0080da068da2c5bc2f770bdd3c18505a2cec"
+    },
+    "officialAnswer": {
+      "sourceId": "source-ipa-2011h23a-fe-am-ans",
+      "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000003ojp-att/2011h23a_fe_am_ans.pdf",
+      "page": 1,
+      "key": "イ",
+      "sha256": "1002803d6d26eca086711c0fb1dd9b04439016649d8d5de0d021a080750198ad"
+    }
+  },
+  "historicalEdition": {
+    "finding": "TSOの発表では2011年版は同年7月29日発行。秋期試験は発行後だが、試験文面で年版は特定されない。従前の台帳が挙げる2007年初版と2011年版の両方を確認した。",
+    "reviewedPrimarySources": [
+      {
+        "year": 2007,
+        "title": "Service Operation",
+        "publisher": "Office of Government Commerce / The Stationery Office",
+        "isbn": "9780113310463",
+        "publicationRecord": "https://books.google.com/books?id=UoyX2maaAzoC",
+        "sections": {
+          "local": "6.2.3.1",
+          "centralized": "6.2.3.2",
+          "virtual": "6.2.3.3"
+        }
+      },
+      {
+        "year": 2011,
+        "title": "ITIL Service Operation",
+        "publisher": "Cabinet Office / The Stationery Office",
+        "isbn": "9780113313075",
+        "publicationRecord": "https://books.google.com/books/about/ITIL_Service_Operation.html?id=w382YAAACAAJ",
+        "publicationAnnouncement": "https://www.prnewswire.co.uk/news-releases/tso-publishes-itil-2011-145114755.html",
+        "sections": {
+          "local": "6.3.3.1",
+          "centralized": "6.3.3.2",
+          "virtual": "6.3.3.3"
+        }
+      }
+    ],
+    "stableFinding": "三つの配置とその判定に使う事実関係は両版で共通する。冊子 p.2 の共通表記にもITILの版指定はない。"
+  },
+  "review": {
+    "choices": [
+      {
+        "label": "ア",
+        "role": "centralized",
+        "correctForOriginal": false,
+        "evidence": "担当者を少数の場所へ物理的に集める。要員を融通でき、多くの問合せの処理につながる。"
+      },
+      {
+        "label": "イ",
+        "role": "local",
+        "correctForOriginal": true,
+        "evidence": "担当者が利用者の近くにいる。地域の言語・慣習に沿った支援や重要利用者への専任担当を置きやすくする。言語差や専任は採用理由の例。"
+      },
+      {
+        "label": "ウ",
+        "role": "virtual",
+        "correctForOriginal": false,
+        "evidence": "離れた場所や別組織の担当者を通信で結び、一つの受付として利用者に提供する。"
+      },
+      {
+        "label": "エ",
+        "role": "central_management_only",
+        "correctForOriginal": false,
+        "evidence": "担当者を一元的に監督する運営の方式。各人の場所や利用者側の受付構造を決定しないので、近接・物理的集約・分散の共通受付のいずれの配置を指定する根拠にもできない。"
+      }
+    ],
+    "matchingOfficialQuestion": "2013年度春期問55 p.26",
+    "comparisons": [
+      {
+        "question": "2015年度秋期問55",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000gxj0-att/2015h27a_fe_am_qs.pdf#page=24",
+        "finding": "ローカル型を問う。公式イ。四肢の役割と順序が一致する。既存ドラフトは照合資料。"
+      },
+      {
+        "question": "2016年度秋期問55",
+        "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000g6fw-att/2016h28a_fe_am_qs.pdf#page=26",
+        "finding": "バーチャル型を問う。公式ア。順序は分散共通受付・職務兼任・物理集約・ローカル型。職務兼任は今回のエの運営上の中央統括とは別の誤答。"
+      }
+    ],
+    "scope": "原問も独立表現も、与えられた構造の特徴に当たる説明を四肢から一つ選ぶ。原問に本文外の個別前提・素材はない。冊子 p.2 の論理記号は共通教材として維持する。"
+  },
+  "rights": {
+    "basis": "本問は独立に作成した場面・説明を配布対象とする。原著書誌と節番号は事実の照合先を示す。",
+    "ipaUsageFaq": "https://www.ipa.go.jp/shiken/faq.html",
+    "thirdPartyLicensing": "https://www.peoplecert.org/Organizations/Services/third-party-product-licensing-service",
+    "thirdPartyReuse": "未許諾。既存の原問の全文再録は引き続き不可。",
+    "originKind": "official_adaptation",
+    "modificationBasis": "official_source",
+    "isModified": true,
+    "derivedFrom": []
+  },
+  "draft": {
+    "cases": [
+      "工場の生産管理支援",
+      "共同配送の業務システム支援"
+    ],
+    "referenceParameter": [
+      0
+    ],
+    "candidateCount": 6,
+    "reviewFixture": "tests/fixtures/legacy-2011-autumn-am-56-reviewed.json"
+  }
+}

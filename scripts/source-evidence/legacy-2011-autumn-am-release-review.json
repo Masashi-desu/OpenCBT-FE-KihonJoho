@@ -3,7 +3,7 @@
   "taskId": "S3-021",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -61,6 +61,7 @@
     53,
     54,
     55,
+    56,
     57,
     58,
     59,
@@ -86,37 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 56,
-      "reason": "ITIL v3 Service Operation 6.2.3.1〜3のサービスデスク分類について、集約と大量呼量、利用者近接と文化・VIP対応、分散を単一窓口として扱う説明が選択肢に近い。旧版の日本語表現の再配布・改変条件を確認できるまで保留。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "e1efc842d6bd0d6e9457da56a4df0080da068da2c5bc2f770bdd3c18505a2cec",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-021-2011-autumn-am/PREFLIGHT-REVIEW.json",
-      "sha256": "25583b9456832f459635101c4a452c05ca5726d6ec7973ebb12a984d05a2300e",
-      "byteLength": 9068
+      "path": "scripts/source-evidence/legacy-2011-autumn-am-56-source-review.json",
+      "sha256": "7cc3dd4f4a2152dfd556ccd84ce81f398f9f9e62da0521bc1b7d2bae975968be",
+      "byteLength": 5418
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-021-2011-autumn-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "fdf7cd476a46cb96a63f36b7701f1214a6fcf3213505f900aa415eb50e0f4914",
-      "byteLength": 2364
+      "path": "output/source-review/holds-92-next/next-2011-autumn/independent.log",
+      "sha256": "3427b1aaf9c056a84515fe30086b7cac704875ccf55b689d3700c70cb2330f02",
+      "byteLength": 320
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-021/local.json",
-      "sha256": "3c4d945d82ed642d576c7477612167d2b475fdc5784d803cdfadb09b1193904e",
-      "byteLength": 2546
+      "path": "output/source-review/holds-92-next/next-2011-autumn/local-app.json",
+      "sha256": "f69b685b5ccd80a8202247e1594b811fcb70437b8f4a1bf293b0723dcb95cee5",
+      "byteLength": 420
     }
   },
   "questions": [
@@ -946,6 +940,21 @@
       ]
     },
     {
+      "number": 56,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2011-autumn-am/legacy-2011-autumn-am-56.test.ts",
+        "tests/content/2011-autumn-am/legacy-2011-autumn-am-integration.test.ts",
+        "tests/booklets/2011-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 57,
       "checks": {
         "transcription": "pass",
@@ -1315,5 +1324,18 @@
       "sha256": "2062492ba9767582d101e89ae60c690875ae9fa51b8027aaa04830a7a0ed99d9",
       "byteLength": 5828
     }
-  }
+  },
+  "supplements": [
+    {
+      "previouslyHeld": [
+        56
+      ],
+      "includedNumbers": [
+        56
+      ],
+      "officialQuestionPaperSHA256": "e1efc842d6bd0d6e9457da56a4df0080da068da2c5bc2f770bdd3c18505a2cec",
+      "candidateCatalogSHA256": "0f714698fd4625ae480ae4019ecceef56ba2878c6b4f3c3365a6298fc2e9d7ab",
+      "verificationDate": "2026-11-21"
+    }
+  ]
 }

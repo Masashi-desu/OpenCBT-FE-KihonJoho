@@ -35,8 +35,8 @@ test('S3-021 preserves all official obligations and admits only the reviewed sou
   const annual = sourceCollections(bundle, 'A').find(item => item.id === setId);
   assert(annual);
   assert.equal(official.records.length, 80);
-  assert.deepEqual(held, [56]);
-  assert.equal(published.length, 79);
+  assert.deepEqual(held, []);
+  assert.equal(published.length, 80);
   assert.deepEqual(sourceScope.filter(id => id.startsWith(`${collection}-`)), official.records.map(row => `${collection}-${row.number}`));
   assert.deepEqual(annual.questionRefs.map(ref => ref.questionId), published.map(row => originalId(row.number)));
   const questions = new Map(bundle.questions.map(question => [question.id, question]));
@@ -71,8 +71,11 @@ test('S3-021 uses its year and period, the admitted count and the official 150-m
   const afternoonAvailable = sourceScope.some(id => id.startsWith('2011h23a-fe-pm-') && !Object.hasOwn(sourceExclusions, id));
   assert.deepEqual(menuSubjectOptions(group).map(option => [option.title, option.available]),
     [['旧制度・午前', true], ['旧制度・午後', afternoonAvailable]]);
-  const configured = bundle.exams.find(exam => exam.id === `exam-${collection}-practice`);
-  assert.equal(configured?.practiceScope, 'public_subset');
+  const exams = bundle.exams.filter(exam => exam.id === `exam-${collection}-study` || exam.id === `exam-${collection}-practice`);
+  assert.deepEqual(exams.map(exam => [exam.mode, exam.questionCount]), [['study', 80], ['practice', 80]]);
+  const practice = exams.find(exam => exam.mode === 'practice');
+  assert.equal(practice?.practiceScope, 'public_subset');
+  assert.equal(practice?.timeLimitSeconds, official.officialTimeLimitSeconds);
   const profile = mixProfile(bundle, config('mix'));
   assert.deepEqual(profile.quota, Object.fromEntries(['technology', 'management', 'strategy'].map(area =>
     [area, published.filter(row => row.officialArea === area).length])));
@@ -91,6 +94,8 @@ test('S3-021 keeps search, bookmark identity and original numbering across publi
   assert.deepEqual(originals.map(question => question.id).sort(), published.map(row => originalId(row.number)).sort());
   const matched = findSearchDocuments(questionSearchDocuments(bundle), { ...emptySearch, query: 'ファンクションポイント', year: 2011 });
   assert(matched.some(result => result.question.id === originalId(52)));
+  const serviceDesk = findSearchDocuments(questionSearchDocuments(bundle), { ...emptySearch, query: 'サービスデスク', year: 2011 });
+  assert(serviceDesk.some(result => result.question.id === originalId(56)));
   for (const row of published) {
     const original = originals.find(item => item.id === originalId(row.number));
     assert(original);
@@ -108,10 +113,18 @@ test('S3-021 original and mix practice preserve timing, answered choices and act
     assert.equal(run.issued.length, published.length);
     assert.equal(run.instances.length, kind === 'mix' ? published.length : 0);
     assert.equal(remaining(run, 101000), official.officialTimeLimitSeconds);
-    run = updateAnswer(run, run.issued[0].correctAnswer.choiceId, 102000);
+    const answeredIndex = kind === 'annual'
+      ? run.issued.findIndex(question => question.id === originalId(56))
+      : run.instances.find(instance => instance.templateRef.id === `template-source-${collection}-56`)?.entryIndex ?? -1;
+    assert(answeredIndex >= 0);
+    run.session.currentIndex = answeredIndex;
+    const correctChoice = run.issued[answeredIndex].correctAnswer.choiceId;
+    assert(correctChoice);
+    run = updateAnswer(run, correctChoice, 102000);
     const saved = JSON.parse(JSON.stringify(run)) as Run;
     await validateRun(saved);
-    assert.equal(saved.session.entries[0].selectedChoiceId, run.issued[0].correctAnswer.choiceId);
+    assert.equal(saved.session.currentIndex, answeredIndex);
+    assert.equal(saved.session.entries[answeredIndex].selectedChoiceId, correctChoice);
     const completed = finishRun(saved, 'completed', 103000);
     await validateRun(completed);
     assert.equal(completed.result?.total, published.length);
@@ -122,7 +135,7 @@ test('S3-021 original and mix practice preserve timing, answered choices and act
 
 test('S3-021 follows each prompt with exactly one source-owned logic notation page', () => {
   const bundle = fixture();
-  const original = bundle.questions.find(question => question.id === originalId(26));
+  const original = bundle.questions.find(question => question.id === originalId(56));
   assert(original);
   const { base, template } = bookmarkTemplate(bundle, refOf(original));
   for (const question of [original, base]) {
@@ -133,7 +146,9 @@ test('S3-021 follows each prompt with exactly one source-owned logic notation pa
     const appended = question.origin.sourceRefs.filter(ref => !ref.locator.questionNumber);
     assert.deepEqual(appended.map(ref => [ref.sourceId, ref.locator.page]), [[`source-ipa-${collection}-qs`, 2]]);
   }
-  assert.deepEqual(template.attribution.sourceRefs.filter(ref => !ref.locator.questionNumber).map(ref => ref.locator.page), [2]);
+  const bookletReferences = template.attribution.sourceRefs.filter(ref =>
+    ref.sourceId === `source-ipa-${collection}-qs` && !ref.locator.questionNumber);
+  assert.deepEqual(bookletReferences.map(ref => ref.locator.page), [2]);
   const diagram = materialPages(base).find(page => page.commonReference)?.content.blocks[0];
   assert(diagram?.type === 'diagram' && diagram.scene.kind === 'source_figure');
   const html = renderToStaticMarkup(createElement(SourceFigure, { scene: diagram.scene, caption: diagram.caption }));
@@ -153,12 +168,13 @@ test('S3-021 attributes each original and adaptation to the correct booklet and 
   assert(Object.values(rights.uses).every(value => value === 'allowed'));
   for (const row of published) {
     const original = bundle.questions.find(question => question.id === originalId(row.number));
-    assert(original && !original.origin.isModified);
+    assert(original);
+    assert.equal(original.origin.isModified, row.number === 56);
     const { base, template } = bookmarkTemplate(bundle, refOf(original));
     assert(base.origin.isModified);
     assert.equal(original.prompt.attribution.sourceRefs[0].sourceId, `source-ipa-${collection}-qs`);
     assert.equal(original.correctAnswer.attribution.sourceRefs[0].sourceId, `source-ipa-${collection}-ans`);
-    const examRightId = row.number === 67 ? `rights-ipa-${row.source}` : rightId;
+    const examRightId = row.number === 56 || row.number === 67 ? `rights-ipa-${row.source}` : rightId;
     assert.equal(bundle.rights.find(right => right.id === examRightId)?.licenseId, 'LicenseRef-IPA-Past-Exam');
     for (const attribution of [original.prompt.attribution, base.prompt.attribution, template.attribution]) {
       assert(attribution.rightsRefs.includes(examRightId));
@@ -170,4 +186,37 @@ test('S3-021 attributes each original and adaptation to the correct booklet and 
     assert.deepEqual(original.explanation.attribution.rightsRefs, ['rights-original']);
     assert.deepEqual(base.explanation.attribution.rightsRefs, ['rights-original']);
   }
+});
+
+test('S3-021問56は公式出典と鍵を保持し、同冊子の共通表記を付けた固定改変として配布する', () => {
+  const bundle = fixture();
+  const original = bundle.questions.find(question => question.id === originalId(56));
+  assert(original);
+  assert.equal(original.origin.kind, 'official_adaptation');
+  assert.equal(original.origin.modificationBasis, 'official_source');
+  assert.deepEqual(original.origin.derivedFrom, []);
+  assert.equal(original.origin.changes[0].affectsAnswer, false);
+  assert.equal(original.choiceShuffleAllowed, false);
+  assert.deepEqual(original.assetRefs, []);
+  assert(!bundle.assets.some(asset => asset.id === `asset-ipa-${collection}-56`));
+
+  const expected = official.records.find(record => record.number === 56);
+  assert(expected && expected.officialKey === 'イ');
+  const [paper] = original.origin.sourceRefs;
+  const [answer] = original.correctAnswer.attribution.sourceRefs;
+  assert.deepEqual([paper.sourceId, paper.locator.page, paper.locator.questionNumber],
+    [`source-ipa-${collection}-qs`, expected.physicalPage, '56']);
+  assert.equal(original.correctAnswer.attribution.origin, 'official');
+  assert.deepEqual([answer.sourceId, answer.locator.page, answer.locator.questionNumber],
+    [`source-ipa-${collection}-ans`, 1, '56']);
+  assert.equal(bundle.sources.find(source => source.id === paper.sourceId)?.sha256, official.questionPaperSHA256);
+  assert.equal(bundle.sources.find(source => source.id === answer.sourceId)?.sha256, official.answerPaperSHA256);
+  assert.equal(original.correctAnswer.choiceId, original.choices[1].id);
+
+  const { base, template } = bookmarkTemplate(bundle, refOf(original));
+  assert.deepEqual(base.origin.derivedFrom, [refOf(original)]);
+  assert.deepEqual(base.origin.sourceRefs, original.origin.sourceRefs);
+  assert.deepEqual(base.assetRefs, []);
+  assert.deepEqual(template.referenceParameters.values, [0]);
+  assert.equal(base.correctAnswer.choiceId, base.choices[1].id);
 });

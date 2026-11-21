@@ -513,9 +513,9 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 ### 第3段階 S3-021 2011年度秋期・旧午前
 
-公式は全80問必須で制限時間150分。掲載可能な79問を年度別オリジナルとランダムミックスに収録し、時間付き練習の問数は収録数に合わせる。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。共通の論理回路表記はp.2、問題はp.3〜33。 [IPAの公式問題・解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html) [公表問題の利用条件](https://www.ipa.go.jp/shiken/faq.html)
+公式は全80問必須で制限時間150分。問56を含む80問を年度別オリジナルとランダムミックスに収録し、時間付き練習の問数は収録数に合わせる。問1〜50はテクノロジ、問51〜60はマネジメント、問61〜80はストラテジ。共通の論理回路表記はp.2、問題はp.3〜33。 [IPAの公式問題・解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/2011h23.html) [公表問題の利用条件](https://www.ipa.go.jp/shiken/faq.html)
 
-問56はITIL v3のサービスデスク分類の利用条件を確認中で、原問番号を保留台帳に残す。問80の解説では、出題時の派遣先の指揮命令と派遣元の年次有給休暇の役割を参照する。 [PeopleCertのライセンス案内](https://www.peoplecert.org/Organizations/Services/third-party-product-licensing-service) [平成16年版システム管理基準](https://www.saaj.or.jp/kijun/system_kanri.pdf) [当時の派遣労働者の労働条件に関する厚生労働省通知](https://www.mhlw.go.jp/web/t_doc?dataId=00tb5424&dataType=1&pageNo=1)
+問56はITIL v3のサービスデスクの構成を独立した事例で示し、原問24ページ、四肢の役割、公式正答イを保持する。書籍の定義文と原紙面は収録しない。問80の解説では、出題時の派遣先の指揮命令と派遣元の年次有給休暇の役割を参照する。 [PeopleCertのライセンス案内](https://www.peoplecert.org/Organizations/Services/third-party-product-licensing-service) [平成16年版システム管理基準](https://www.saaj.or.jp/kijun/system_kanri.pdf) [当時の派遣労働者の労働条件に関する厚生労働省通知](https://www.mhlw.go.jp/web/t_doc?dataId=00tb5424&dataType=1&pageNo=1)
 
 問67は経済産業省の平成16年版システム管理基準と利用条件を確認して追加した。照合記録は `scripts/source-evidence/legacy-2011-autumn-am-67-source-review.json` に記録した。
 
