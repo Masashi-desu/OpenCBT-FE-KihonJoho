@@ -13,6 +13,7 @@ import { legacy2018ReviewedKnowledgeDefinitions } from "./legacy-2018-knowledge-
 import { legacy2019PlatformDefinitions } from "./legacy-2019-platform";
 import { legacy2017AutumnAmAdditionDefinitions } from "./legacy-2017-autumn-am-additions";
 import { legacy2019SpringAmCompletionDefinitions } from "./legacy-2019-spring-am-completion";
+import { legacyMorningSupplementDefinitions } from "./legacy-morning-supplement-contract";
 import { legacy2019AutumnRemainingAmDefinitions } from "./legacy-2019-autumn-remaining-am";
 import { legacy2018Autumn58Definition } from "./legacy-2018-autumn58";
 
@@ -60,7 +61,7 @@ export async function makeLegacyMorningRegistry(input: {
   // the separately reviewed completion cohorts without rewriting their roots.
   const definitions = [...year2017, ...year2018, ...year2019,
     ...legacy2017AutumnAmAdditionDefinitions, ...legacy2019SpringAmCompletionDefinitions,
-    ...legacy2019AutumnRemainingAmDefinitions, legacy2018Autumn58Definition, ...commonFramework65Definitions];
+    ...legacy2019AutumnRemainingAmDefinitions, ...legacyMorningSupplementDefinitions, legacy2018Autumn58Definition, ...commonFramework65Definitions];
   if (new Set(definitions.map(d => d.source)).size !== definitions.length ||
       definitions.some(d => !morningSource.test(d.source)))
     throw Error("MORNING_REGISTRY_SCOPE");

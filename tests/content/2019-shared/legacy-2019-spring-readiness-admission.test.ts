@@ -28,17 +28,22 @@ const amCollections=[
  ['2017h29h-fe-am',[55,66]],['2017h29a-fe-am',[55]],['2018h30h-fe-am',[39,47,62]],
  ['2018h30a-fe-am',[39,65]],['2019h31h-fe-am',[41,51,67]],['2019r01a-fe-am',[55,57]],
 ]as const;
-test('current inventory retains S205 and all480 AM source positions, while2025B6 and13 held sources remain excluded',()=>{
+test('current inventory retains S205 and all 480 AM source positions, including explicit supplements and remaining holds',()=>{
  assert.equal(new Set(sourceScope).size,publishedSourceScope.declaredCount);
  assert.deepEqual(sourceScope.filter(s=>/^2019(?:h31h|r01a)-fe-pm-/.test(s)),[
   ...Array.from({length:13},(_,i)=>`2019h31h-fe-pm-${i+1}`),...Array.from({length:13},(_,i)=>`2019r01a-fe-pm-${i+1}`)]);
  assert.deepEqual(sourceScope.filter(s=>amCollections.some(([id])=>s.startsWith(id+'-'))).sort(),
   amCollections.flatMap(([id])=>Array.from({length:80},(_,i)=>`${id}-${i+1}`)).sort());
  assert.deepEqual(sourceExclusions['2025-b-6'],{reason:'JIS Q 27001:2023に依存する第三者部分の再配布・改変条件を未確認',sourceId:'source-ipa-2025-b-qs',checkedOn:'2026-10-07'});
- const stage3Held=[...springStage3Review.held.map(row=>'2016h28h-fe-am-'+row.number),...autumnStage3Review.held.map(row=>'2016h28a-fe-am-'+row.number)];
+ const heldFrom=(prefix:string,rows:readonly {number:number}[])=>rows.map(row=>prefix+'-'+row.number);
+ const stage3Held=[...heldFrom('2016h28h-fe-am',springStage3Review.held),...heldFrom('2016h28a-fe-am',autumnStage3Review.held)];
  assert.deepEqual(sourceScope.filter(s=>s.startsWith('2016h28a-fe-am-')),Array.from({length:80},(_,i)=>'2016h28a-fe-am-'+(i+1)));
  assert.deepEqual(sourceScope.filter(s=>s.startsWith('2016h28h-fe-am-')),Array.from({length:80},(_,i)=>'2016h28h-fe-am-'+(i+1)));
- const held=amCollections.flatMap(([id,numbers])=>numbers.map(n=>`${id}-${n}`));
+ const historicalHolds=amCollections.flatMap(([id,numbers])=>numbers.map(n=>`${id}-${n}`));
+ assert.equal(historicalHolds.length,13);
+ const reviewed=new Set(pre2023Reviews.filter(row=>row.testFiles.length>0 && kinds.every(kind=>row.checks[kind]==='pass'))
+   .map(row=>row.collectionId+'-'+row.questionNumber));
+ const held=historicalHolds.filter(source=>!reviewed.has(source));
  assert.deepEqual(publishedSourceScope.retainedExclusionIds.slice().sort(),['2025-b-6',...held,...stage3Held].sort());
  for(const id of held){assert(sourceExclusions[id].reason.length>0);assert.match(sourceExclusions[id].checkedOn,/^\d{4}-\d{2}-\d{2}$/);}
  const actual=fixture();assertPublishedSourceScope(actual);assert.deepEqual(validateSourceInventory(actual),{declared:publishedSourceScope.declaredCount,included:publishedSourceScope.originalCount,excluded:publishedSourceScope.excludedCount});

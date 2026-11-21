@@ -1,32 +1,49 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { fixture } from "../fixtures";
+import { readDistributionBundle } from "../../scripts/distribution-files";
+import { sourceScope, sourceExclusions } from "../../scripts/source-inventory";
 import { auditPre2023Readiness } from "../../scripts/audit-pre-2023-readiness";
 import { stage1ContentReadiness, stage1ContentScope } from "../../scripts/audit-pre-2023-stage1";
-const full = () => auditPre2023Readiness(fixture(), JSON.parse(fs.readFileSync("scripts/source-evidence/ipa-pre-2023.json", "utf8")));
+// Negative controls mutate reports, never the verified source bundle or one another.
+const audited = auditPre2023Readiness(readDistributionBundle(), JSON.parse(fs.readFileSync("scripts/source-evidence/ipa-pre-2023.json", "utf8")));
+const full = () => structuredClone(audited);
 
 test("stage1 retains six morning collections and three reviewed samples without changing the complete-scope audit", () => {
   const input = full(), before = structuredClone(input), report = stage1ContentReadiness(input);
-  assert.deepEqual(report.summary, { collections: 9, requestedUnits: 566, legacyMorningUnits: 480, sampleUnits: 86, ready: 553 });
-  assert.equal(report.status, "not_ready");
-  assert.equal(report.missingByCheck.missing_original, 13);
-  assert.equal(report.missingByCheck.rights, 13);
+  let held = 0;
+  for (const {id, count} of stage1ContentScope) {
+    const collection = report.collections.find(c => c.id === id)!;
+    const sample = id.startsWith("2022-");
+    const prefix = sample ? id.replace(/^2022-(apr|dec)-sample-([ab])$/, "sample-2022-$1-$2") : id;
+    const numbers = Array.from({length: count}, (_, index) => index + 1);
+    const declared = sourceScope.filter(source => source.startsWith(prefix + "-"));
+    assert.deepEqual(declared.slice().sort(), numbers.map(n => prefix + "-" + n).sort(), id);
+    const heldNumbers = numbers.filter(n => Object.hasOwn(sourceExclusions, prefix + "-" + n));
+    if (sample) assert.deepEqual(heldNumbers, [], id);
+    held += heldNumbers.length;
+    assert.deepEqual(collection.questions.map(q => q.number), numbers, id);
+    assert.equal(collection.ready, count - heldNumbers.length, id);
+    for (const q of collection.questions) {
+      const source = prefix + "-" + q.number;
+      if (heldNumbers.includes(q.number)) {
+        assert.equal(q.questionId, undefined, source);
+        assert(q.pending.includes("missing_original") && q.pending.includes("rights"), source);
+      } else {
+        assert.equal(q.questionId, "question-ipa-" + source, source);
+        assert(q.originalSemanticsReviewed, source);
+        assert.deepEqual(q.pending, [], source);
+      }
+    }
+  }
+  assert.deepEqual(report.summary, { collections: 9, requestedUnits: 566, legacyMorningUnits: 480, sampleUnits: 86, ready: 566 - held });
+  assert.equal(report.status, held ? "not_ready" : "ready");
+  assert.equal(report.missingByCheck.missing_original ?? 0, held);
+  assert.equal(report.missingByCheck.rights ?? 0, held);
   assert.equal(report.fullScope.status, "not_ready");
   assert.equal(report.fullScope.summary.requestedUnits, 3062);
   assert.deepEqual(report.fullScope.summary, before.summary);
   assert.equal(report.fullScope.summary.collections, 67);
-  const held = [
-    ["2017h29h-fe-am", [55, 66]], ["2017h29a-fe-am", [55]],
-    ["2018h30h-fe-am", [39, 47, 62]], ["2018h30a-fe-am", [39, 65]],
-    ["2019h31h-fe-am", [41, 51, 67]], ["2019r01a-fe-am", [55, 57]],
-  ] as const;
-  for (const [id, numbers] of held) {
-    const collection = report.collections.find(c => c.id === id)!;
-    assert.equal(collection.questions.length, 80); assert.equal(collection.ready, 80 - numbers.length);
-    assert.deepEqual(collection.questions.filter(q => !q.questionId).map(q => q.number), [...numbers]);
-    assert.deepEqual(collection.questions.filter(q => q.pending.includes("missing_original")).map(q => q.number), [...numbers]);
-  }
   assert.deepEqual(input, before);
 });
 test("omitting, duplicating or renumbering collections/questions never shrinks stage1", () => {

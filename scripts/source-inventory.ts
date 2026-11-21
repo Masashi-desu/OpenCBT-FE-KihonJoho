@@ -36,8 +36,6 @@ export const sourceExclusions: Record<string, {reason:string;sourceId:string;che
   "2019h31h-fe-am-41": {reason:"規格の定義文に関する用途別利用条件を未確認",sourceId:"source-ipa-2019h31h-fe-am-qs",checkedOn:"2026-10-31"},
   "2019h31h-fe-am-51": {reason:"第三者のプロセス等の説明の利用条件を未確認",sourceId:"source-ipa-2019h31h-fe-am-qs",checkedOn:"2026-10-31"},
   "2019h31h-fe-am-67": {reason:"第三者のマネジメント等の説明の利用条件を未確認",sourceId:"source-ipa-2019h31h-fe-am-qs",checkedOn:"2026-10-31"},
-  "2019r01a-fe-am-55": {reason:"規格の要求事項等の用途別利用条件を未確認",sourceId:"source-ipa-2019r01a-fe-am-stage1-qs",checkedOn:"2026-10-31"},
-  "2019r01a-fe-am-57": {reason:"プロセス等の第三者表現の用途別利用条件を未確認",sourceId:"source-ipa-2019r01a-fe-am-stage1-qs",checkedOn:"2026-10-31"},
 };
 const additionalInventory = inventoryExtensionRecords(extensionDeclarations, sourceScope);
 sourceScope.push(...additionalInventory.sources);

@@ -228,9 +228,9 @@ test("installed registry adds exactly78 autumn2016 families with all454 independ
   assert.equal(autumn2016LastReview.questions.reduce((n,r)=>n+r.variableDesign.finiteConditions,0),209);
   assert.equal(autumn2016Counts.size,78);assert.deepEqual([...autumn2016Counts.keys()],expected);
   assert.equal([...autumn2016Counts.values()].reduce((a,b)=>a+b,0),454);assert.equal(autumn2016FixedSignatures.size,9);
-  const admitted=additionalDefinitions.filter(d=>isAutumn2016Source(d.source));assert.equal(admitted.length,78);
+  const admitted=additionalDefinitions.filter(d=>isAutumn2016Source(d.source) && autumn2016Counts.has(d.source));assert.equal(admitted.length,78);
   assert.deepEqual(admitted.map(d=>d.source).sort(),[...expected].sort());
-  assert.deepEqual(stage3AllMorningDefinitions.filter(d=>isAutumn2016Source(d.source)).map(d=>d.source),expected);
+  assert.deepEqual(stage3AllMorningDefinitions.filter(d=>isAutumn2016Source(d.source) && autumn2016Counts.has(d.source)).map(d=>d.source),expected);
   for(const d of admitted){const n=Number(d.source.split('-').at(-1)),count=autumn2016Counts.get(d.source)!;
     assert.equal(d.fields.length,1);assert.equal(d.fields[0].minimum,0);assert.equal(d.fields[0].maximum,count-1);assert.deepEqual(d.reference,[0]);
     assert.equal(d.answerVariation==='fixed',autumn2016FixedSignatures.has(n));

@@ -173,6 +173,7 @@ export function appendedSetScopes(before, after, ownership) {
 }
 export const EXTENSION_DECLARATIONS = {
     'src/core/generators/afternoon-booklet-extensions.ts': { type: 'AfternoonBookletExtension', contract: './afternoon-booklet-extension-contract', variable: 'bookletExtensions', property: 'definitions', module: /^(legacy-(20\d{2})-(spring|autumn|special)-afternoon)$/ },
+    'src/core/generators/legacy-morning-supplements.ts': { type: 'LegacyMorningSupplement', contract: './legacy-morning-supplement-contract', variable: 'legacyMorningSupplements', property: 'definitions', module: /^(legacy-(201[6-9])-(spring|autumn)-(am)-adaptations)$/ },
     'src/core/generators/stage3-morning-booklet-extensions.ts': { type: 'MorningBookletExtension', contract: './stage3-morning-booklet-extension-contract', variable: 'morningBookletExtensions', property: 'booklet', module: /^(legacy-(20\d{2})-(spring|autumn|special)-(am))$/ },
     'src/core/booklet-figure-extensions.ts': { type: 'BookletFigureExtension', contract: './booklet-figure-extension-contract', variable: 'bookletFigureExtensions', property: 'figures', module: /^(generators\/legacy-(20\d{2})-(spring|autumn|special)-(am|pm)-figures)$/ },
     'src/ui/booklet-figure-renderers.ts': { type: 'BookletFigureRendererExtension', contract: './booklet-figure-renderer-contract', variable: 'bookletFigureRenderers', property: 'renderers', module: /^(Legacy(20\d{2})(Spring|Autumn|Special)(Am|Pm)Figures)$/ },
@@ -221,7 +222,7 @@ export function appendOnlyExtensionScopes(beforeText, afterText, file) {
 }
 // The single-row choice matrix is a reviewed renderer with a source-only gate.
 export const ANSWER_CHOICE_MATRIX_HOST = 'src/ui/AnswerChoices.tsx';
-export function answerChoiceMatrixAppendScopes(beforeText, afterText) {
+export function answerChoiceMatrixAppendScopes(beforeText, afterText, beforeOwnership, afterOwnership) {
     const dispatch = "  if (q.origin.kind!=='official_reprint' && q.origin.sourceRefs.some(r=>\n";
     const anchor = "r.locator.timeSlot==='午前' && r.locator.questionNumber==='18')";
     const mount = '))\n    return <Legacy2018AmChoiceMatrix';
@@ -231,7 +232,7 @@ export function answerChoiceMatrixAppendScopes(beforeText, afterText) {
             return null;
         const start = text.indexOf(anchor) + anchor.length, end = text.indexOf(mount);
         if (text.indexOf(dispatch) >= start || start > end) return null;
-        const rows = text.slice(start, end), matches = [...rows.matchAll(gate)], scopes = [];
+        const rows = text.slice(start, end), matches = [...rows.matchAll(gate)], gates = [];
         if (matches.map(match => match[0]).join('') !== rows) return null;
         for (const [, year, era, term, period, numbers] of matches) {
             if (Number(year) < 2004 || Number(year) - 1988 !== Number(era) ||
@@ -239,15 +240,38 @@ export function answerChoiceMatrixAppendScopes(beforeText, afterText) {
             const questionNumbers = [...numbers.matchAll(/'([0-9]+)'/g)].map(match => Number(match[1]));
             if (questionNumbers.some((number, index) => index && number <= questionNumbers[index - 1])) return null;
             const scope = year + '-' + (term === 'h' ? 'spring' : 'autumn') + '-am';
-            if (scopes.includes(scope)) return null;
-            scopes.push(scope);
+            if (gates.some(gate => gate.scope === scope)) return null;
+            gates.push({ scope, year: Number(year), period, questionNumbers, sourceId: `source-ipa-${year}h${era}${term}-fe-am-qs` });
         }
-        return { unchanged: text.slice(0, start) + text.slice(end), clauses: matches.map(match => match[0]), scopes };
+        return { unchanged: text.slice(0, start) + text.slice(end), clauses: matches.map(match => match[0]), gates };
     };
     const before = parse(beforeText), after = parse(afterText);
     if (!before || !after || before.unchanged !== after.unchanged || after.clauses.length <= before.clauses.length ||
         !before.clauses.every((clause, index) => after.clauses[index] === clause)) return null;
-    return after.scopes.slice(before.scopes.length);
+    const gates = after.gates.slice(before.gates.length);
+    if (beforeOwnership && afterOwnership) {
+        const questionRecords = ownership => [...ownership.entries.values()]
+            .filter(({ kind }) => kind === 'questions').map(({ record }) => record);
+        const previous = questionRecords(beforeOwnership), next = questionRecords(afterOwnership);
+        for (const { scope, sourceId, year, period, questionNumbers } of gates) {
+            if (!afterOwnership.scopes.includes(scope)) return null;
+            if (!beforeOwnership.scopes.includes(scope)) continue;
+            // A supplementary gate cannot change any question shipped in the
+            // comparison release, including generated bases that share its source.
+            for (const number of questionNumbers) {
+                const usesSource = question => question.origin.sourceRefs.some(ref => ref.sourceId === sourceId &&
+                    ref.locator.year === year && ref.locator.period === period && ref.locator.timeSlot === '午前' &&
+                    ref.locator.questionNumber === String(number));
+                if (previous.some(usesSource)) return null;
+                const admitted = next.filter(usesSource);
+                const editions = admitted.filter(isOfficialBookletQuestion);
+                if (editions.length !== 1 || editions[0].origin.kind !== 'official_adaptation' ||
+                    admitted.length < 2 || admitted.some(question => beforeOwnership.entries.has(question.id) ||
+                        scopeForQuestion(question) !== scope)) return null;
+            }
+        }
+    }
+    return gates.map(gate => gate.scope);
 }
 
 export const AFTERNOON_SELECTION_COUNTS_FILE = 'tests/helpers/generation-paths/issuance.ts';
@@ -459,6 +483,7 @@ export function retainedSourceHoldRemovalScopes(beforeText, afterText, before, a
 // These unchanged hosts select by the source's registered booklet identity.
 // Other consumers still fan out.
 const historicalBookletHosts = {
+    'src/core/generators/legacy-2015-autumn-am-54-80.ts': 'src/core/generators/stage3-morning-install.ts',
     'src/core/generators/legacy-2015-autumn-am-27-53.ts': 'src/core/generators/stage3-morning-install.ts',
     'src/core/generators/legacy-2016-autumn-am-41-80.ts': 'src/core/generators/stage3-morning-install.ts',
     'src/core/generators/legacy-2016-spring-am-57-80.ts': 'src/core/generators/stage3-morning-install.ts',
@@ -525,9 +550,9 @@ export function classifyScopedChanges({ changed, beforeOwnership, afterOwnership
         if (/^(?:README\.md|AGENTS\.md|NOTICE\.md)$|^docs\/.*\.md$|^\.agents\/skills\/.*\.md$/.test(file))
             continue;
         const addedScopes = extensionScopes[file];
-        const newBookletGate = [AFTERNOON_SELECTION_COUNTS_FILE, ANSWER_CHOICE_MATRIX_HOST].includes(file) &&
-            addedScopes?.every(scope => !beforeOwnership.scopes.includes(scope));
-        if ((Object.hasOwn(EXTENSION_DECLARATIONS, file) || ['scripts/source-inventory-extensions.json', 'scripts/source-inventory.ts'].includes(file) || newBookletGate) &&
+        const reviewedGate = file === ANSWER_CHOICE_MATRIX_HOST ||
+            file === AFTERNOON_SELECTION_COUNTS_FILE && addedScopes?.every(scope => !beforeOwnership.scopes.includes(scope));
+        if ((Object.hasOwn(EXTENSION_DECLARATIONS, file) || ['scripts/source-inventory-extensions.json', 'scripts/source-inventory.ts'].includes(file) || reviewedGate) &&
             addedScopes?.length && addedScopes.every(scope => afterOwnership.scopes.includes(scope))) {
             add(selected, addedScopes);
             continue;

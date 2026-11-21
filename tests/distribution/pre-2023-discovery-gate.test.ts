@@ -1,3 +1,4 @@
+import { stage1MorningSources } from "../helpers/published-source-scope";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -38,7 +39,7 @@ test('even all enumerated questions ready cannot bypass pending discovery; futur
  const futureToy={ready:true};assert.equal(finalStatus(false,true,futureToy),'not_ready');assert.equal(finalStatus(true,false,futureToy),'not_ready');assert.equal(finalStatus(true,true,futureToy),'ready');
  const evidence=JSON.parse(fs.readFileSync('scripts/source-evidence/ipa-pre-2023.json','utf8'));
  const actual=auditPre2023Readiness(fixture(),evidence);
- const admitted = 164 + 467 + reviewedAutumn2016.includedNumbers.length + reviewedSpring2016.includedNumbers.length + extensions.collections.reduce((n,c)=>n+inventoryCollectionIdentity(c.collectionId).count-c.excluded.length,0);
+ const admitted = 164 + stage1MorningSources.length + reviewedAutumn2016.includedNumbers.length + reviewedSpring2016.includedNumbers.length + extensions.collections.reduce((n,c)=>n+inventoryCollectionIdentity(c.collectionId).count-c.excluded.length,0);
  assert.deepEqual(actual.summary,{collections:67,requestedUnits:3062,missingOriginals:3062-admitted,originalSemanticsReviewed:admitted,ready:admitted});
  assert.equal(actual.capacity.find(row=>row.kind==='questions')!.requiredAtLeast,6330);
  assert.equal(actual.collections.filter(c=>c.id.endsWith('-fe-am')&&[2017,2018,2019].some(y=>c.id.startsWith(String(y)))).reduce((n,c)=>n+c.count,0),480);

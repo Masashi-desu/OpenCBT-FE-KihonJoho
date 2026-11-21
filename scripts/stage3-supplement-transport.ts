@@ -66,8 +66,7 @@ export async function installMorningSupplement(dataDir: string, bundle: Bundle, 
       questionRefs: [...annual.questionRefs, ...originals.map(ref)].sort((a, b) => originalNumber(a.questionId) - originalNumber(b.questionId)) }],
     [mix.id, { ...mix, revision: mix.revision + 1, questionRefs: [...mix.questionRefs, ...bindings.map(binding => binding.questionRef)],
       generationBindings: [...mix.generationBindings, ...bindings] }],
-    ...exams.map(exam => [exam.id, { ...exam, revision: exam.revision + 1, questionCount: count,
-      ...(exam.mode === 'practice' ? { practiceScope: count === 80 ? 'full_exam' : 'public_subset' } : {}) }] as const),
+    ...exams.map(exam => [exam.id, { ...exam, revision: exam.revision + 1, questionCount: count }] as const),
   ]);
   const catalog = structuredClone(bundle.catalog), writes = new Map<string, Uint8Array>();
   catalog.revision++;

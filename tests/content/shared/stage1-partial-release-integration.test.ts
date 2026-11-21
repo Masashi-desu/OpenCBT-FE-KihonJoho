@@ -1,3 +1,6 @@
+import { isOfficialBookletQuestion } from "../../../src/core/official-booklet";
+import { sourceExclusions } from "../../../scripts/source-inventory";
+import { stage1MorningSources } from "../../helpers/published-source-scope";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fixture } from "../../fixtures";
@@ -12,19 +15,30 @@ import { prepareRun, validateRun, startRun, updateAnswer, finishRun, remaining }
 import { bookmarkSource, bookmarkTemplate, makeBookmark, bookmarkGroupSelection } from "../../../src/core/bookmarks";
 import { bookmarkAccuracy, type BookmarkHistory } from "../../../src/core/bookmark-accuracy";
 import { emptySearch, questionSearchDocuments, findSearchDocuments, searchableQuestions } from "../../../src/core/search";
+import { materialPages } from "../../../src/ui/MaterialViewer";
 import { validateBundle } from "../../../src/core/validation";
 
 // Release-cohort expectations fixed against the accepted, source-reviewed
 // booklets. These do not reduce the official80-question scope or clear
 // the retained material holds. A later supplemental release updates its cohort.
-const cohorts = [
-  { id: "2017h29h-fe-am", year: 2017, period: "春期", count: 78, held: [55, 66], quota: { technology: 50, management: 9, strategy: 19 } },
-  { id: "2017h29a-fe-am", year: 2017, period: "秋期", count: 79, held: [55], quota: { technology: 50, management: 9, strategy: 20 } },
-  { id: "2018h30h-fe-am", year: 2018, period: "春期", count: 77, held: [39, 47, 62], quota: { technology: 48, management: 10, strategy: 19 } },
-  { id: "2018h30a-fe-am", year: 2018, period: "秋期", count: 78, held: [39, 65], quota: { technology: 49, management: 10, strategy: 19 } },
-  { id: "2019h31h-fe-am", year: 2019, period: "春期", count: 77, held: [41, 51, 67], quota: { technology: 49, management: 9, strategy: 19 } },
-  { id: "2019r01a-fe-am", year: 2019, period: "秋期", count: 78, held: [55, 57], quota: { technology: 50, management: 8, strategy: 20 } },
+const bookletDates = [
+  { id: "2017h29h-fe-am", year: 2017, period: "春期" },
+  { id: "2017h29a-fe-am", year: 2017, period: "秋期" },
+  { id: "2018h30h-fe-am", year: 2018, period: "春期" },
+  { id: "2018h30a-fe-am", year: 2018, period: "秋期" },
+  { id: "2019h31h-fe-am", year: 2019, period: "春期" },
+  { id: "2019r01a-fe-am", year: 2019, period: "秋期" },
 ] as const;
+const cohorts = bookletDates.map(booklet => {
+  const numbers = Array.from({ length: 80 }, (_, index) => index + 1);
+  const held = numbers.filter(number => Object.hasOwn(sourceExclusions, booklet.id + "-" + number));
+  const eligible = numbers.filter(number => !held.includes(number));
+  return { ...booklet, count: eligible.length, held, quota: {
+    technology: eligible.filter(number => number <= 50).length,
+    management: eligible.filter(number => number > 50 && number <= 60).length,
+    strategy: eligible.filter(number => number > 60).length,
+  } };
+});
 type Cohort = typeof cohorts[number];
 const bundle = fixture(), coverage = generationCoverage(bundle);
 // The ordinary loader validates the bundle and installs its admitted lazy
@@ -61,11 +75,18 @@ test("six partial old-AM booklets retain every eligible source number and exactl
     assert.deepEqual(originals.map(sourceNumber), numbers, `${cohort.id} paper order and gaps`);
     assert.equal(bundle.questions.filter(q => isCohortOriginal(q, cohort)).length, cohort.count);
     for (const [index, original] of originals.entries()) {
-      assert.equal(original.distribution, "included"); assert.equal(original.origin.kind, "official_reprint");
+      assert.equal(original.distribution, "included"); assert(isOfficialBookletQuestion(original));
       const row = coverage.rows.find(r => r.original.id === original.id)!;
       assert.equal(row.templates.length, 1, original.id); assert.equal(row.linked.length, 1, original.id);
       const { base, template } = bookmarkTemplate(bundle, refOf(original), coverage);
       assert.equal(base.distribution, "included"); assert.equal(template.distribution, "included");
+      if (original.origin.kind === "official_adaptation") {
+        const expectedCommon = [ "2017h29a-fe-am", "2018h30h-fe-am", "2018h30a-fe-am", "2019r01a-fe-am" ].includes(cohort.id) ? 1 : 0;
+        for (const edition of [original, base]) {
+          assert.equal(materialPages(edition).filter(page => page.commonReference).length, expectedCommon, edition.id);
+          assert.deepEqual(edition.assetRefs, []);
+        }
+      }
       assert.equal(bookmarkSource(bundle, refOf(base), coverage).id, original.id);
       assert.match(sourceQuestionLabel(original), new RegExp(`問${sourceNumber(original)}$`));
       assert.equal(originalBookletQuestionNumber(original), String(sourceNumber(original)));
@@ -81,7 +102,7 @@ test("six partial old-AM booklets retain every eligible source number and exactl
     }
     total += originals.length;
   }
-  assert.equal(total, 467); assert.equal(holds, 13);
+  assert.equal(total, stage1MorningSources.length); assert.equal(holds, 480 - stage1MorningSources.length);
 });
 
 test("partial old-AM booklets share six year/period menu choices with PM while keeping distinct saved collection IDs", () => {
@@ -133,7 +154,7 @@ test("partial old-AM mix sizes use the independently reviewed eligible area coun
   }
 });
 
-test("search and bookmark pools expose all467 eligible originals without duplicate bases or any held source", () => {
+test("search and bookmark pools expose every eligible original without duplicate bases or any held source", () => {
   const searchable = searchableQuestions(bundle), documents = questionSearchDocuments(bundle);
   for (const cohort of cohorts) {
     const refs = sourceSet(cohort).questionRefs, own = new Set(refs.map(ref => ref.questionId));
@@ -144,7 +165,7 @@ test("search and bookmark pools expose all467 eligible originals without duplica
     assert(docs.every(doc => found.some(result => result.id === doc.id)));
     assert(!documents.some(d => d.question.id.startsWith(`question-template-source-${cohort.id}-`)));
     for (const number of cohort.held) assert(!documents.some(d => d.question.id === originalId(cohort, number)));
-    const afterGap = refs.find(ref => sourceNumber(questionByRef.get(refKey(ref))!) > cohort.held[0])!;
+    const afterGap = refs.find(ref => sourceNumber(questionByRef.get(refKey(ref))!) > (cohort.held[0] ?? 1))!;
     const original = questionByRef.get(refKey(afterGap))!, { base } = bookmarkTemplate(bundle, afterGap, coverage);
     const bookmark = makeBookmark(bundle, afterGap, 100000), generatedBookmark = makeBookmark(bundle, refOf(base), 100000);
     assert.equal(bookmark.id, original.id); assert.deepEqual(generatedBookmark, bookmark);
@@ -189,7 +210,7 @@ for (const cohort of cohorts) test(`${cohort.id}: actual original and generated 
     await validateRun(finished);
     records.push(slimHistory(finished));
     const changed = structuredClone(finished);
-    changed.exam.questionCount = 80;
+    changed.exam.questionCount = cohort.count === 80 ? 79 : 80;
     await assert.rejects(validateRun(changed), { code: "SESSION_CONFIG" }, "missing official questions cannot become saved unanswered entries");
   }
   const bookmark = makeBookmark(bundle, refOf(first), 100000);

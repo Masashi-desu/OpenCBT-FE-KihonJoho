@@ -8,6 +8,7 @@ type ReviewedMorningAdaptation = {
   paper: SourceRef;
   answer: SourceRef;
   commonPages: SourceRef[];
+  commonContexts?: Question['contexts'];
   paperRights: Rights;
   commonRightsIds: string[];
   officialKey: string;
@@ -77,6 +78,10 @@ export async function makeAdaptedMorningSupplement(definition: GenerationDefinit
     record.contexts = ownContexts(reference, adapted).map(context => ({
       ...context, content: { ...context.content, blocks: blocks(context.content.blocks) },
     }));
+    for (const context of reviewed.commonContexts ?? []) {
+      assert(context.content.blocks.every(block => block.type !== 'image'), 'shared notation uses reviewed native content');
+      record.contexts.push(structuredClone(context));
+    }
     record.contextRefs = record.contexts.map(context => context.id);
   }
   bindBodyAnswers(base, reference, own);

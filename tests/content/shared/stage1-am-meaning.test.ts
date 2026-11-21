@@ -83,7 +83,8 @@ test('all467 released AM producers retain independently reviewed all-choice mean
  const bundle=readDistributionBundle(),defs=await makeLegacyMorningRegistry({...bundle,bindCore:bindQuestion});
  const templates=bundle.templates.filter(t=>fixed.some(r=>t.generatorRef.id==='generator-source-'+r.source));
  assert.equal(fixed.length,467);assert.equal(new Set(fixed.map(r=>r.source)).size,467);assert.equal(templates.length,467);
- assert.deepEqual(defs.map(d=>d.source).sort(),fixed.map(r=>r.source).sort());
+ const reviewed = new Set(fixed.map(row => row.source));
+ assert.deepEqual(defs.filter(d => reviewed.has(d.source)).map(d=>d.source).sort(),fixed.map(r=>r.source).sort());
  let accepted=0,rejected=0,negative=0;const books=new Map<string,number>();
  for(const row of fixed){const d=defs.find(d=>d.source===row.source)!;books.set(row.source.replace(/-\d+$/,''),(books.get(row.source.replace(/-\d+$/,''))??0)+1);
   function walk(v:number[]){if(v.length<d.fields.length){const f=d.fields[v.length];for(let n=f.minimum;n<=f.maximum;n++)walk([...v,n]);return;}

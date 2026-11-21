@@ -215,11 +215,37 @@ test('an append-only choice matrix gate belongs to its newly added booklet', () 
     ]) assert.equal(answerChoiceMatrixAppendScopes(before, invalid), null, invalid);
     const distribution = fixture();
     distribution.records.questions.push(question('new', 2009, '秋期', '午前'));
-    const scopeProof = { extensionScopes: { [file]: selected } };
-    const narrowed = classify([file], own(), own(distribution), scopeProof);
+    const classifyMatrix = (previous: ReturnType<typeof own>, proposed: ReturnType<typeof own>) =>
+        classify([file], previous, proposed, {
+            extensionScopes: { [file]: answerChoiceMatrixAppendScopes(before, after, previous, proposed) },
+        });
+    const narrowed = classifyMatrix(own(), own(distribution));
     assert.deepEqual([narrowed.profile, narrowed.scopes], ['booklets', ['2009-autumn-am']]);
-    assert.equal(classify([file], own(), own(), scopeProof).profile, 'full');
-    assert.equal(classify([file], own(distribution), own(distribution), scopeProof).profile, 'full');
+    assert.equal(classifyMatrix(own(), own()).profile, 'full');
+    assert.equal(classifyMatrix(own(distribution), own(distribution)).profile, 'full');
+
+    const supplement = structuredClone(distribution);
+    for (const number of ['25', '36']) {
+        const fixed = question('fixed-' + number, 2009, '秋期', '午前');
+        fixed.origin.kind = 'official_adaptation';
+        fixed.origin.derivedFrom = [];
+        fixed.origin.isModified = true;
+        fixed.origin.modificationBasis = 'official_source';
+        fixed.origin.sourceRefs[0].sourceId = 'source-ipa-2009h21a-fe-am-qs';
+        fixed.origin.sourceRefs[0].locator.questionNumber = number;
+        const base = structuredClone(fixed);
+        base.id = 'base-' + number;
+        base.origin.derivedFrom = [{ questionId: fixed.id, revision: 1 }];
+        supplement.records.questions.push(fixed, base);
+    }
+    assert.deepEqual(classifyMatrix(own(distribution), own(supplement)).scopes, ['2009-autumn-am']);
+    assert.equal(classifyMatrix(own(distribution), own(supplement)).profile, 'booklets');
+    const incomplete = structuredClone(supplement);
+    incomplete.records.questions.pop();
+    assert.equal(classifyMatrix(own(distribution), own(incomplete)).profile, 'full');
+    const alreadyShipped = structuredClone(distribution);
+    alreadyShipped.records.questions.push(supplement.records.questions.at(-1));
+    assert.equal(classifyMatrix(own(alreadyShipped), own(supplement)).profile, 'full');
 });
 test('core and UI figure extension declarations use the same guarded append-only scope grammar', () => {
     for (const [file, c] of Object.entries(EXTENSION_DECLARATIONS).filter(([p]) => p.includes('booklet-figure-'))) {
@@ -263,6 +289,26 @@ test('morning booklet declarations can append only a matching owned morning modu
         assert.equal(parseBookletExtensions(bad, file), null);
     }
     assert.equal(appendOnlyExtensionScopes(after, before, file), null);
+    const supplements = 'src/core/generators/legacy-morning-supplements.ts';
+    const actualSupplements = readFileSync(new URL(`../../${supplements}`, import.meta.url), 'utf8');
+    assert(parseBookletExtensions(actualSupplements, supplements)?.some(entry => entry.scope === '2019-autumn-am'));
+    const retained = [
+        "import type { LegacyMorningSupplement } from './legacy-morning-supplement-contract';",
+        "import { autumn } from './legacy-2019-autumn-am-adaptations';",
+        "export const legacyMorningSupplements: readonly LegacyMorningSupplement[] = [{scope:'2019-autumn-am',definitions:autumn},];",
+    ].join('\n');
+    const withSpring = "import { spring } from './legacy-2018-spring-am-adaptations';\n" +
+        retained.trimEnd().replace(/\];$/, "  { scope: '2018-spring-am', definitions: spring },\n];");
+    assert.deepEqual(appendOnlyExtensionScopes(retained, withSpring, supplements), ['2018-spring-am']);
+    const withAutumn2016 = withSpring.replaceAll('2018-spring-am', '2016-autumn-am');
+    assert.deepEqual(appendOnlyExtensionScopes(retained, withAutumn2016, supplements), ['2016-autumn-am']);
+    const withSpring2016 = withAutumn2016.replaceAll('2016-autumn-am', '2016-spring-am');
+    assert.deepEqual(appendOnlyExtensionScopes(retained, withSpring2016, supplements), ['2016-spring-am']);
+    assert.equal(parseBookletExtensions(withAutumn2016.replaceAll('2016-autumn-am', '2015-autumn-am'), supplements), null);
+    assert.equal(parseBookletExtensions(withSpring.replace('2018-spring-am-adaptations', '2018-autumn-am-adaptations'), supplements), null);
+    assert.equal(parseBookletExtensions(withSpring.replace('definitions: spring', 'definitions: make(spring)'), supplements), null);
+    assert.equal(appendOnlyExtensionScopes(withSpring, retained, supplements), null);
+
 });
 test('a deletion retains the old owner and multiple changed booklets are selected together', () => {
     const a = fixture(), b = structuredClone(a);
@@ -378,6 +424,7 @@ const expected = 80;
     assert(!dataDependentBookletManifest(wrapper, entry, successor, [{ kind: 'questions', scopes: ['2013-spring-am'] }]));
     assert(!dataDependentBookletManifest(wrapper.replace('content-contract', 'bookmarks'), entry, successor, actualChange));
     for (const [file, host] of [
+        ['src/core/generators/legacy-2015-autumn-am-54-80.ts', 'src/core/generators/stage3-morning-install.ts'],
         ['src/core/generators/legacy-2016-autumn-am-41-80.ts', 'src/core/generators/stage3-morning-install.ts'],
         ['src/core/generators/legacy-2016-spring-am-57-80.ts', 'src/core/generators/stage3-morning-install.ts'],
         ['src/core/generators/legacy-2016-spring-am-57-80-study-terms.ts', 'src/core/study-terms.ts'],

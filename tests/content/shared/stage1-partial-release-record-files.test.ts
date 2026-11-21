@@ -13,8 +13,30 @@ import {assertPublishedSourceScope, isDeclaredExtensionAsset, publishedSourceSco
 
 const root = path.resolve("public/data");
 const sha = (bytes: Uint8Array | string) => createHash("sha256").update(bytes).digest("hex");
-const current = readDistributionBundle(root);
-assertPublishedSourceScope(current);
+const distribution = readDistributionBundle(root);
+assertPublishedSourceScope(distribution);
+
+// Exercise the sealed initial transport using the admitted historical
+// questions. The supplements have their own current app/release tests.
+const laterSources = new Set(stage1AMCollections.flatMap(collection => collection.held.map(number => `${collection.id}-${number}`)));
+const supplementQuestions = new Set([...laterSources].flatMap(id => [`question-ipa-${id}`, `question-template-source-${id}`]));
+const supplementTemplates = new Set([...laterSources].map(id => "template-source-" + id));
+const current: Bundle = {
+  ...distribution,
+  questions: distribution.questions.filter(question => !supplementQuestions.has(question.id)),
+  templates: distribution.templates.filter(template => !supplementTemplates.has(template.id)),
+  sets: distribution.sets.map(set => ({
+    ...set,
+    questionRefs: set.questionRefs.filter(ref => !supplementQuestions.has(ref.questionId)),
+    generationBindings: set.generationBindings.filter(binding => !supplementTemplates.has(binding.templateRef.id)),
+  })),
+  exams: distribution.exams.map(exam => {
+    const collection = stage1AMCollections.find(booklet => exam.id.startsWith(`exam-${booklet.id}-`));
+    return collection ? { ...exam, questionCount: 80 - collection.held.length,
+      ...(exam.mode === "practice" ? { practiceScope: "public_subset" } : {}) } : exam;
+  }),
+};
+const expectedOriginalIds = publishedSourceScope.originalIds.filter(id => !supplementQuestions.has(id));
 type Kind = typeof catalogKinds[number];
 type Node = { id: string };
 
@@ -80,7 +102,7 @@ const sorted = (bundle: Bundle, kind: Kind) => [...bundle[kind]].sort((a, b) => 
 const transport = () => stage1PartialReleaseRecordFiles(baseline, approved, readBaseline);
 
 test("partial-release transport appends467 families, preserves every old record and all afternoon majors, and changes only mix-A", async () => {
-  const retainedCount = publishedSourceScope.originalCount - 467;
+  const retainedCount = expectedOriginalIds.length - 467;
   assert.equal(baseline.questions.filter(isOfficialBookletQuestion).length, retainedCount);
   assert.equal(baseline.templates.length, retainedCount);
   const laterMorningCrops = new Set([
@@ -94,9 +116,9 @@ test("partial-release transport appends467 families, preserves every old record 
   });
   assert.equal(result.catalog.revision, baseline.catalog.revision + 1);
   assert.equal(result.catalogHash, sha(result.files.get("catalog.json")!));
-  assertPublishedSourceScope(decoded);
-  assert.equal(decoded.questions.filter(q => isOfficialBookletQuestion(q)).length, publishedSourceScope.originalCount);
-  assert.equal(decoded.templates.length, publishedSourceScope.originalCount);
+  assert.deepEqual(decoded.questions.filter(isOfficialBookletQuestion).map(q => q.id).sort(), expectedOriginalIds);
+  assert.equal(decoded.questions.length, expectedOriginalIds.length * 2);
+  assert.equal(decoded.templates.length, expectedOriginalIds.length);
   assert.deepEqual(Object.fromEntries(catalogKinds.map(kind => [kind,
     result.added[kind].filter(n => !baseline[kind].some(old => old.id === n.id)).length])),
     { questions: 934, sources: 75, rights: 51, assets: 471, sets: 6, exams: 12, templates: 467 });

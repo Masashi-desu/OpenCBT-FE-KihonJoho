@@ -10,6 +10,7 @@ import type {Asset, Bundle} from '../../src/core/types';
 const extensionCollectionIds = (extensionDeclarations as InventoryExtensions).collections.map(c => c.collectionId);
 const belongsToExtension = (sourceId: string) => extensionCollectionIds.some(id => sourceId.startsWith(id + '-'));
 const eligibleSourceIds = sourceScope.filter(id => !Object.hasOwn(sourceExclusions, id));
+export const stage1MorningSources = eligibleSourceIds.filter(id => /^201[789].+-fe-am-\d+$/.test(id));
 const afternoonCount = eligibleSourceIds.filter(id => /-fe-pm-\d+$/.test(id)).length;
 const subjectPoolCounts = {
   A: eligibleSourceIds.filter(id => /-(?:a|fe-am)-\d+$/.test(id)).length,

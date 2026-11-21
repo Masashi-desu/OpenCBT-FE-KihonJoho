@@ -6,11 +6,12 @@ import path from "node:path";
 import { fixture, installFixtureGenerators } from "../fixtures";
 import { generationCoverage } from "../../src/core/generation-coverage";
 import { contractFor } from "../../src/core/generation";
+import { refKey, refOf } from "../../src/core/types";
 import { scopeForQuestion } from "../../scripts/ci/booklet-scope.mjs";
 import { generationPathInventory, generationPathWorkInventory, partitionBookletRows, bookletKinds } from "../helpers/generation-paths/scope";
 import { bookletContentContractInventory } from "../helpers/booklet-content-contracts";
 import { sourceCollections } from "../../src/core/source-collections";
-import { afternoonPaperSelection, expectedAfternoonSelectionCount, legalAfternoonSelections, finiteSeedBudget, isAfternoon } from "../helpers/generation-paths/issuance";
+import { afternoonPaperSelection, legalAfternoonSelections, finiteSeedBudget, isAfternoon } from "../helpers/generation-paths/issuance";
 
 before(installFixtureGenerators);
 
@@ -128,23 +129,68 @@ test("per-source content-contract wrappers partition the former installed-regist
   assert.deepEqual(Object.keys(entries).filter(file => /^tests\/booklets\/[^/]+\/content-contract\.test\.ts$/.test(file)).sort(), expected.sort());
 });
 
+// Selection instructions on the IPA covers, including the rule changes in 2009 and 2014.
+function officialAfternoonRule(year: number) {
+  assert(Number.isInteger(year) && year >= 2004 && year <= 2019, `unreviewed afternoon paper year: ${year}`);
+  if (year <= 2008) return { required: [1, 2, 3, 4, 5], general: [6, 7, 8, 9], choose: 1, languages: [10, 11, 12, 13], fullCount: 16 };
+  if (year <= 2013) return { required: [8], general: [1, 2, 3, 4, 5, 6, 7], choose: 5, languages: [9, 10, 11, 12, 13], fullCount: 105 };
+  return { required: [1, 8], general: [2, 3, 4, 5, 6, 7], choose: 4, languages: [9, 10, 11, 12, 13], fullCount: 75 };
+}
+
+function officialAfternoonPapers(rule: ReturnType<typeof officialAfternoonRule>, admitted: number[]) {
+  const required = rule.required.filter(number => admitted.includes(number));
+  assert(required.length > 0);
+  // Enumerate subsets of published original numbers. Neither the app's policy nor the
+  // issuance helper's group generation and combination count determine this expectation.
+  const result: string[] = [];
+  const included: number[] = [];
+  function visit(index: number) {
+    if (index === admitted.length) {
+      if (required.every(number => included.includes(number))
+        && rule.general.filter(number => included.includes(number)).length === rule.choose
+        && rule.languages.filter(number => included.includes(number)).length === 1) {
+        result.push(included.join(","));
+      }
+      return;
+    }
+    visit(index + 1);
+    included.push(admitted[index]);
+    visit(index + 1);
+    included.pop();
+  }
+  visit(0);
+  return result.sort();
+}
+
 test("afternoon paper selection preserves released rules and uses the original numbers when material is held", () => {
-  const bundle = fixture(), beforeSecurity = new Set([
-    "2009-autumn-pm", "2010-spring-pm", "2010-autumn-pm", "2011-special-pm", "2011-autumn-pm",
-    "2012-spring-pm", "2012-autumn-pm", "2013-spring-pm", "2013-autumn-pm",
-  ]);
+  const bundle = fixture();
   const oldAfternoon = sourceCollections(bundle, "B").filter(collection => collection.id.endsWith("-pm"));
+  const byRef = new Map(bundle.questions.map(question => [refKey(refOf(question)), question]));
+  const fullPaper = Array.from({ length: 13 }, (_, index) => index + 1);
   assert(oldAfternoon.length > 0);
   for (const collection of oldAfternoon) {
     const scope = collection.id.replace(/^set-annual-/, "");
-    const all = legalAfternoonSelections(collection, bundle.questions);
-    const fullCount = ["2008-autumn-pm", "2008-spring-pm", "2007-autumn-pm"].includes(scope) ? 16 : beforeSecurity.has(scope) ? 105 : 75;
-    const expected = collection.questionRefs.length === 13 ? fullCount : expectedAfternoonSelectionCount(scope);
-    const paper = afternoonPaperSelection(scope);
-    const selectedCount = paper.required.length + paper.choose + 1;
-    assert.equal(all.length, expected, scope);
-    assert(all.every(selection => selection.length === selectedCount), scope);
-    assert.equal(new Set(all.map(selection => JSON.stringify(selection))).size, expected, scope);
+    const rule = officialAfternoonRule(Number(scope.slice(0, 4)));
+    const numbers = new Map(collection.questionRefs.map(ref => {
+      const question = byRef.get(refKey(ref));
+      assert(question, refKey(ref));
+      const locators = question.origin.sourceRefs.filter(({ locator }) => locator.timeSlot === "午後" && locator.questionNumber !== undefined);
+      const sourceNumbers = [...new Set(locators.map(({ locator }) => Number(locator.questionNumber)))];
+      assert.equal(sourceNumbers.length, 1, ref.questionId);
+      return [refKey(ref), sourceNumbers[0]] as const;
+    }));
+    const admitted = [...numbers.values()];
+    assert.deepEqual(admitted, fullPaper.filter(number => admitted.includes(number)), scope);
+    const selections = legalAfternoonSelections(collection, bundle.questions);
+    const actual = selections.map(selection => selection.map(ref => numbers.get(refKey(ref))).join(",")).sort();
+    assert.deepEqual(actual, officialAfternoonPapers(rule, admitted), scope);
+
+    // Exercise each known scope with every original admitted, even before its last release.
+    const complete = afternoonPaperSelection(scope, []);
+    assert.deepEqual(complete, {
+      numbers: fullPaper, required: rule.required, general: rule.general, choose: rule.choose,
+      languages: rule.languages, count: rule.fullCount,
+    }, scope);
   }
 
   const early = afternoonPaperSelection("2008-autumn-pm", []);

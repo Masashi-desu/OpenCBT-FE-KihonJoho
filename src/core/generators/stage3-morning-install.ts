@@ -17,6 +17,7 @@ import { legacy2015AutumnAm40 } from './legacy-2015-autumn-am-40';
 import { legacy2015AutumnAm5480Definitions } from './legacy-2015-autumn-am-54-80';
 import { autumn2015CommonContexts } from './legacy-2015-autumn-am-common';
 import { additionalStage3MorningDefinitions, isAdditionalStage3MorningSource } from './stage3-morning-booklet-extension-contract';
+import { legacy2016SpringMorningSupplementDefinitions, legacy2016AutumnMorningSupplementDefinitions } from './legacy-morning-supplement-contract';
 
 // Implementations are application-owned capabilities. Catalog admission and
 // material/answer validation still apply to every requested template.
@@ -27,7 +28,9 @@ export const stage3MorningDefinitions: readonly GenerationDefinition[] = [
   ...legacy2016SpringAm0932Definitions,
   ...legacy2016SpringAm3356Definitions(),
   ...legacy2016SpringAm5780Definitions,
-].map(d => ({...d, notes:(Number(d.source.split('-').at(-1))<=8?
+  ...legacy2016SpringMorningSupplementDefinitions,
+].sort((a,b) => Number(a.source.split('-').at(-1)) - Number(b.source.split('-').at(-1)))
+  .map(d => ({...d, notes:(Number(d.source.split('-').at(-1))<=8?
   variableNotes+' 2016年度春期・旧午前問1〜8。候補番号から有限の実条件へ復号し、原基準0・原4択の役割・注記と図の構成を保つ。':d.notes)+' 2016年度春期の共通表記p2–3を解答前の参照資料に保持する。',
   build:(values:number[])=>{const body=d.build(values);return {...body,contexts:[...spring2016CommonContexts(),...(body.contexts??[])]};}}));
 
@@ -35,7 +38,9 @@ export const stage3MorningDefinitions: readonly GenerationDefinition[] = [
 // The installer and subsequent booklet observer use the complete capability list.
 export const stage3AutumnMorningDefinitions:readonly GenerationDefinition[]=[
   ...legacy2016AutumnAm0140Definitions(),...legacy2016AutumnAm4180Definitions,
-].map(d=>({...d,notes:d.notes+' 2016年度秋期の共通表記p2–3（規格の版、論理回路・回路記号と注記）を解答前の参照資料に保持する。',
+  ...legacy2016AutumnMorningSupplementDefinitions,
+].sort((a,b) => Number(a.source.split('-').at(-1)) - Number(b.source.split('-').at(-1)))
+  .map(d=>({...d,notes:d.notes+' 2016年度秋期の共通表記p2–3（規格の版、論理回路・回路記号と注記）を解答前の参照資料に保持する。',
   build:(values:number[])=>{const body=d.build(values);return{...body,contexts:[...autumn2016CommonContexts(),...(body.contexts??[])]};}}));
 export const stage3Autumn2015MorningDefinitions: readonly GenerationDefinition[] = [
   ...legacy2015AutumnAm0126Definitions, ...legacy2015AutumnAm2753Definitions(), legacy2015AutumnAm40, ...legacy2015AutumnAm5480Definitions,

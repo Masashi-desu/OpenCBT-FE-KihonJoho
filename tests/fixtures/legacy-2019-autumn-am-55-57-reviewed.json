@@ -1,0 +1,51 @@
+{
+  "55": {
+    "source": "2019r01a-fe-am-55",
+    "officialKey": "イ",
+    "sourcePage": 28,
+    "serviceCases": [
+      {
+        "service": "問い合わせ窓口",
+        "choices": [
+          {"stage": "Do", "markers": ["合意済みの手順", "新しい窓口に導入", "受付と引継ぎを始める"]},
+          {"stage": "Act", "markers": ["点検で分かった引継ぎ漏れ", "その原因に対処", "日常業務に組み込む"]},
+          {"stage": "Plan", "markers": ["開設前に", "引継ぎ方法を決め", "関係者の合意を得る"]},
+          {"stage": "Check", "markers": ["回答までの時間と引継ぎの記録", "対応目標と比べた結果", "報告する"]}
+        ]
+      },
+      {
+        "service": "アカウント発行サービス",
+        "choices": [
+          {"stage": "Do", "markers": ["合意済みの本人確認", "新しい受付に導入", "申請を処理する"]},
+          {"stage": "Act", "markers": ["点検で判明した二重登録", "原因に対処", "日常の手順へ組み込む"]},
+          {"stage": "Plan", "markers": ["開始前に", "確認項目を定め", "関係者の合意を得る"]},
+          {"stage": "Check", "markers": ["発行までの時間と再処理件数", "目標や運用条件に照らした結果", "報告する"]}
+        ]
+      }
+    ],
+    "expectedStages": ["Act", "Do", "Plan", "Check", "Act", "Do", "Plan", "Check"],
+    "truthByStage": {
+      "Act": [false, true, false, false],
+      "Do": [true, false, false, false],
+      "Plan": [false, false, true, false],
+      "Check": [false, false, false, true]
+    }
+  },
+  "57": {
+    "source": "2019r01a-fe-am-57",
+    "officialKey": "エ",
+    "sourcePage": 29,
+    "choices": [
+      {"term": "MTBF", "origin": "故障と次の故障の間", "quantity": "実績の稼働時間の平均", "matches": false},
+      {"term": "MTTR", "origin": "修復又は復旧", "quantity": "実績の所要時間の平均", "matches": false},
+      {"term": "RPO", "origin": "保存されたデータ", "quantity": "戻す時点", "matches": false},
+      {"term": "RTO", "origin": "インシデント発生", "quantity": "計画上の所要時間", "matches": true}
+    ],
+    "contexts": [
+      {"origin": "インシデントの発生", "milestones": ["製品の供給やサービスの提供を再開", "中断した業務をもう一度行える", "人員，設備，情報などを再び使える"]},
+      {"origin": "災害の発生後", "milestones": ["製品の出荷を再開", "出荷日を調整する業務を再開", "検査機器と検査担当者を配置"]},
+      {"origin": "停電の発生後", "milestones": ["利用者から予約を受けられる", "予約結果の連絡業務を再開", "予備の端末から参照"]},
+      {"origin": "故障の発生後", "milestones": ["加盟店の決済を受け付けられる", "取引結果を照合する作業を再開", "通信設備を再び使える"]}
+    ]
+  }
+}

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { sourceExclusions } from "../../../scripts/source-inventory";
 import ledger from "../../../scripts/source-evidence/stage1-am-partial-release-review.json";
 import {auditPre2023Readiness,morningPartialImportReviews,pre2023Reviews} from "../../../scripts/audit-pre-2023-readiness";
 import {readDistributionBundle} from "../../../scripts/distribution-files";
@@ -32,7 +33,7 @@ test("partial AM review metadata preserves all480 obligations and admits only467
     (v:ReturnType<typeof syntheticAccepted>)=>{v.collections[1]=structuredClone(v.collections[0]);},
   ]){const bad=syntheticAccepted();change(bad);assert(morningPartialImportReviews(bad).every(r=>Object.keys(r.checks).length===0));}
 });
-test("a published subset supplies its own collection without inventing originals, reviews or unanswered rows for the13 holds",()=>{
+test("the initial 467-question approval cannot approve later supplements or invent missing originals",()=>{
   const bundle=readDistributionBundle(),before=JSON.stringify(bundle);
   const other=pre2023Reviews.filter(r=>!ledger.collections.some(c=>c.id===r.collectionId));
   const report=auditPre2023Readiness(bundle,evidence(),[...other,...morningPartialImportReviews(syntheticAccepted())]);
@@ -40,7 +41,12 @@ test("a published subset supplies its own collection without inventing originals
   for(const c of ledger.collections){
     const actual=report.collections.find(v=>v.id===c.id)!;assert.equal(actual.questions.length,80);assert.equal(actual.ready,80-c.heldNumbers.length);
     for(const row of actual.questions)if(c.heldNumbers.includes(row.number)){
-      assert.equal(row.questionId,undefined);assert(row.pending.includes("missing_original"));for(const kind of kinds)assert(row.pending.includes(kind));
+      const source = c.id + "-" + row.number;
+      const missing = Object.hasOwn(sourceExclusions, source);
+      assert.equal(row.questionId, missing ? undefined : "question-ipa-" + source, source);
+      assert.equal(row.originalSemanticsReviewed, false, source);
+      const expected = missing ? ["missing_original", ...kinds] : kinds;
+      assert.deepEqual([...row.pending].sort(), [...expected].sort(), source);
     }else assert.deepEqual(row.pending,[],`${c.id}:${row.number}`);
   }
   const changed=structuredClone(bundle),annual=changed.sets.find(s=>s.id==="set-annual-2018h30h-fe-am")!;

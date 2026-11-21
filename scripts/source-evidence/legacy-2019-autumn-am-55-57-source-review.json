@@ -1,0 +1,80 @@
+{
+  "collectionId": "2019r01a-fe-am",
+  "checkedOn": "2026-11-21",
+  "questionPaper": {
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf",
+    "sha256": "4cd404654bb4f465befc78a3ac44c79bcd0f019b12b68f93a38d9836710c7cb0"
+  },
+  "answerPaper": {
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_ans.pdf",
+    "sha256": "074c4437b57dc5ba96b6f87da90d4b2fa905d436f4c606690010e1262f32e4e0"
+  },
+  "materialReview": {
+    "classification": "official_adaptation",
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "thirdPartyBoundary": "原冊子の該当問題画像、原選択肢の規格由来の説明文、規格・外部資料の定義文や図表を収録しない。規格番号・用語・略語及び活動や測定値の事実関係を独立記述する。原冊子、問位置、改変の区別を教材内で示す。",
+    "commonReference": "二問とも固有の図表・注記はない。2019年度秋期の論理記号の共通表記p.2は冊子として従来の構造化参照経路を使う。"
+  },
+  "questions": [
+    {
+      "number": 55,
+      "page": 28,
+      "answer": "イ",
+      "area": "management",
+      "adaptation": "SMSにおける四段階の活動を、問い合わせ窓口とアカウント発行サービスの独立事例で記述。基準ではActを問い、原問順のDo・Act・Plan・Checkと正答イを維持する。",
+      "evidence": [
+        {
+          "url": "https://www.jipdec.or.jp/archives/publications/JIP-ITSMS112-21.pdf",
+          "locator": "2013年11月20日、印刷pp.13、31–32、99–100",
+          "finding": "JIS Q 20000-1:2012の序文及びSMSへの適用を説明する旧版ガイド。四段階の対象はSMS及びサービスであり、策定・文書化・合意、合意済み手順の導入・運用、監視・評価・報告、評価結果を受けた改善の実施を区別する。ガイドの文言・図表は再利用しない。"
+        },
+        {
+          "url": "https://webdesk.jsa.or.jp/preview/pre_jis_q_20000_001_000_2012_j_ed10_ch.pdf",
+          "finding": "日本規格協会の2012年版の版情報を確認。対象版はISO/IEC 20000-1:2011に対応する。無断の複製・転載禁止の表示を確認した。"
+        }
+      ],
+      "generationReview": "実際に管理するサービスと問う段階をバインドする。2サービスと全4段階の組合せ8入力の本文、四肢、正誤、解説を独立fixtureで照合した。"
+    },
+    {
+      "number": 57,
+      "page": 29,
+      "answer": "エ",
+      "area": "management",
+      "adaptation": "BCPで用いる用語を選ぶ方向、インシデント発生起点、製品・サービスと事業活動と資源の三識別点、四肢の用語と順序を保持。『計画で定める』を加え、出題文のBCP条件が表す目標時間と実績平均の区別を明示する。期間や復旧水準の数値条件を加えない。",
+      "evidence": [
+        {
+          "url": "https://www.ipa.go.jp/archive/digital/iot-en-ci/kousinrai/ent04-d.html",
+          "locator": "2011–2012年度事業、2012年の高回復力システム基盤導入ガイド",
+          "finding": "業務範囲等の復旧目標をまず定め、そこに達する時間をRTOとして計画する。RPOは時間の長さではなく、どの時点のデータを回復させるかを指す。出題機関による当時の公開説明で目標と実績の区別を確認できる。"
+        },
+        {
+          "url": "https://www.bousai.go.jp/kyoiku/kigyou/pdf/guideline03_ex.pdf",
+          "locator": "内閣府、事業継続ガイドライン第三版解説書、2014年7月",
+          "finding": "計画策定では優先して継続・復旧する業務を定め、事業影響に基づく目標復旧時間を設定する。経営資源の確保と業務・供給の再開を区別できる。"
+        },
+        {
+          "url": "https://www.iso.org/standard/50038.html",
+          "locator": "ISO 22301:2012、2012年5月、同年6月修正版",
+          "finding": "RTOの当時版の照合先。後年版の構成を原問の三つの到達点へ遡及させない。教材は公式試験冊子と公開ガイドから復旧目標の区別を確認して独立編集する。"
+        },
+        {
+          "url": "https://csrc.nist.gov/glossary/term/recovery_time_objective",
+          "finding": "RTOが事業目的に照らした復旧の時間尺度であることを確認した。"
+        },
+        {
+          "url": "https://csrc.nist.gov/glossary/term/recovery_point_objective",
+          "finding": "RPOがデータの復元時点であることを確認した。"
+        },
+        {
+          "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-guides/glossary-computer-system-software-development-terminology-895",
+          "finding": "MTBFは故障間隔の実績平均、MTTRの修復系の用法は実績の平均であり、それぞれRTOとは異なる。"
+        },
+        {
+          "url": "https://csrc.nist.gov/glossary/term/mean_time_to_recovery",
+          "finding": "MTTRの復旧系の用法も復旧実績に基づく平均。"
+        }
+      ],
+      "generationReview": "原問の一般条件に加え、メーカー、予約サービス、決済事業の三例を用意した。各例で復旧時の供給・サービス、別個の業務、資源の到達点が具体的に変わる。三条件の範囲と全四肢の意味を維持するため、全4入力の正答はエで固定する。目標が2時間で実績が45分の事例では、問う量は2時間の側であり、単発の45分も実績平均も目標時間にはならない。"
+    }
+  ]
+}

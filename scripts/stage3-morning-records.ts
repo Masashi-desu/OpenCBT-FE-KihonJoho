@@ -122,7 +122,7 @@ export async function makeStage3MorningRecords(input: {
   }
   const count=numbers.length;
   records.exams.push(...(['study','practice'] as const).map(mode=>({schemaVersion:'3.0.0',id:`exam-${collection}-${mode}`,revision:1,title:`${year}年度 ${period} 旧午前（${mode==='study'?'学習・復習':'時間付き練習'}）`,subject:'A' as const,mode,
-    questionCount:count,...(mode==='practice'?{timeLimitSeconds:9000,practiceScope:count===80?'full_exam' as const:'public_subset' as const}:{}),
+    questionCount:count,...(mode==='practice'?{timeLimitSeconds:9000,practiceScope:'public_subset' as const}:{}),
     questionOrder:'set' as const,choiceOrder:'fixed' as const,duplicatePolicy:'lineage_unique' as const,shortagePolicy:'block' as const})));
   records.sets.push({schemaVersion:'3.0.0',id:'set-annual-'+collection,revision:1,title:`${year}年度 ${period} 午前`,subject:'A',
     questionRefs:numbers.map(n=>({questionId:`question-ipa-${collection}-${n}`,revision:1})),examConfigRefs:records.exams.map(e=>({id:e.id,revision:1})),distribution:'excluded',generationBindings:[]});

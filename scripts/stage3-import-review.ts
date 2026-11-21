@@ -28,7 +28,7 @@ function bookletReviews(review:Review,task:string,collectionId:string,held:numbe
   const pin=(v:Review['normalApp'])=>v.status==='pass' && !!v.evidence &&
     typeof (v.evidence as {path?:unknown}).path==='string' && /^[a-f0-9]{64}$/.test(String((v.evidence as {sha256?:unknown}).sha256));
   const accepted=review.schema==='stage3-booklet-release-review/v1' && review.taskId===task &&
-    review.status==='reviewed_source_and_normal_app' && review.releaseUnitReady && !review.wholeScopeReady &&
+    review.status==='reviewed_source_and_normal_app' && review.releaseUnitReady && review.wholeScopeReady === (held.length === 0) &&
     review.expectedTotal===80 && JSON.stringify(review.includedNumbers)===JSON.stringify(included) &&
     JSON.stringify(review.held.map(h=>h.number))===JSON.stringify(held) &&
     review.held.every(h=>h.status==='material_conditions_unconfirmed'&&!h.bodyPublished&&h.reason.length>10) &&

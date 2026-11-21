@@ -1,3 +1,4 @@
+import { stage1MorningSources } from "../helpers/published-source-scope";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -27,7 +28,7 @@ test("generation preparation reads packed inputs, revises only the requested ser
     const oldPM = before.templates.filter(t => t.generatorRef.id.startsWith("generator-source-2017h29h-fe-pm-"));
     assert.equal(oldPM.length, 13, "selective refresh must include the complete new booklet in its preservation domain");
     const oldAM = before.templates.filter(t => /^generator-source-(?:2017h29[ha]|2018h30[ha]|2019h31h|2019r01a)-fe-am-/.test(t.generatorRef.id));
-    assert.equal(oldAM.length, 467, "all admitted morning bases are booklet-managed preservation inputs");
+    assert.equal(oldAM.length, stage1MorningSources.length, "all admitted morning bases are booklet-managed preservation inputs");
     const stage3AM=before.templates.filter(t=>/^generator-source-2016h28h-fe-am-/.test(t.generatorRef.id));
     assert.deepEqual(stage3AM.map(template => template.generatorRef.id).sort(),
       reviewedSpring2016.includedNumbers.map(number => `generator-source-2016h28h-fe-am-${number}`).sort(),
@@ -106,7 +107,7 @@ test("generic generation refresh refuses explicit and bulk booklet-managed rebui
       ["--refresh-sources=2016h28h-fe-am-1", /BOOKLET_REVIEW_REQUIRED: 2016h28h-fe-am-1/],
       ["--refresh-sources=2016h28h-fe-am-81", /Unknown refresh source 2016h28h-fe-am-81/],
       ["--refresh-sources=2016h28a-fe-am-1", /BOOKLET_REVIEW_REQUIRED: 2016h28a-fe-am-1/],
-      ["--refresh-sources=2016h28a-fe-am-55", /Unknown refresh source 2016h28a-fe-am-55/],
+      ["--refresh-sources=2016h28a-fe-am-81", /Unknown refresh source 2016h28a-fe-am-81/],
       ["--refresh-all", /BOOKLET_REVIEW_REQUIRED: 2017h29[ha]-fe-pm-/],
       ["--refresh-additional", /BOOKLET_REVIEW_REQUIRED: 2017h29[ha]-fe-pm-/],
     ] as const) {
