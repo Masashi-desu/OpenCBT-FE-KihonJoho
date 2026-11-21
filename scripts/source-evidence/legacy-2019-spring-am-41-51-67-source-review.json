@@ -1,0 +1,56 @@
+{
+  "collection": "2019h31h-fe-am",
+  "checkedOn": "2026-11-21",
+  "numberOfPublished": 80,
+  "donor": 40,
+  "common": false,
+  "questionPaper": {
+    "id": "source-ipa-2019h31h-fe-am-qs",
+    "sha256": "55210d293f5fd96673cc1131acea3f8237209b4599d95d48bad02964abe62eb6"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2019h31h-fe-am-ans",
+    "sha256": "0f871ce45cf3824b208591be14f7898b21bf4109b59aa82833d3693302f033df"
+  },
+  "questions": [
+    {
+      "number": 41,
+      "page": 19,
+      "key": "イ",
+      "area": "technology",
+      "change": "当時のJIS Q 27000:2014に対応する四肢を事例にし、リスクの大きさ、弱点、措置の順、評価の目安の違いを維持する。",
+      "materialBoundary": "定義文、翻訳、原冊子の画像を同梱せず、リスクの大きさと対策する順序を明確に区別する。",
+      "references": [
+        {"key":"jsa","publisher":"一般財団法人日本規格協会","title":"JIS Q 27000:2014 試読","section":"序文、箇条2の対応","url":"https://webdesk.jsa.or.jp/preview/pre_jis_q_27000_000_000_2014_j_ed10_ch.pdf","fact":"用語の出題に対応する2014年版はISO/IEC 27000:2014と技術的差異をつけず採用した。"},
+        {"key":"iso","publisher":"ISO","title":"ISO/IEC 27000:2014","section":"2.44、2.73、2.89","url":"https://www.iso.org/standard/63411.html","fact":"リスクレベル、リスク基準、脆弱性を定義する当時版を確認する。"},
+        {"key":"sist","publisher":"Slovenian Institute for Standardization","title":"ISO/IEC 27001:2013 プレビュー","section":"6.1.2 d)・e)","url":"https://preview.sist.si/sist-preview/54534/3f6832e38d66411b9650e53999f99c63/ISO-IEC-27001-2013.pdf","fact":"リスクの分析と、評価したリスクへの対応の優先付けを別の手続として扱う。"}
+      ]
+    },
+    {
+      "number": 51,
+      "page": 23,
+      "key": "イ",
+      "area": "management",
+      "change": "原問の目的1と2、対象群の四肢、正答を保ち、スコープを定める活動と変更の影響を調整する活動を新規事例で表現した。",
+      "materialBoundary": "規格の目的文は使わない。出題当時の版を照合根拠として記録し、新たな規格指定を設問の解答条件に加えない。",
+      "references": [
+        {"key":"jsa","publisher":"一般財団法人日本規格協会","title":"JIS Q 21500:2018 プロジェクトマネジメントの手引","section":"対応国際規格","url":"https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Q+21500%3A2018","fact":"2018年版はISO 21500:2012に一致する。"},
+        {"key":"iso","publisher":"ISO","title":"ISO 21500:2012 Guidance on project management","section":"4.3.11、4.3.14","url":"https://www.iso.org/standard/50003.html","fact":"スコープの範囲を定める目的と、スコープ変更による影響を管理する目的の出題当時の参照版。"}
+      ]
+    },
+    {
+      "number": 67,
+      "page": 30,
+      "key": "イ",
+      "area": "strategy",
+      "change": "全社の資源計画、他社が模倣しにくい自社の能力、仕事の流れの根本的な再設計、先行企業との比較を部品メーカーの事例へ置き換えた。",
+      "materialBoundary": "原冊子、BPRとベンチマーキングの書籍・訳文の定型記述を使わず、独立した題材で同じ役割の四肢を表現した。",
+      "references": [
+        {"key":"ipa","publisher":"独立行政法人情報処理推進機構","title":"令和5年度 基本情報技術者試験 科目A 公開問題","section":"問17","url":"https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf#page=10","fact":"ERPの全社的な資源管理という役割を確認する。"},
+        {"key":"core","publisher":"Harvard Business Review","title":"The Core Competence of the Corporation","section":"企業の中核能力","url":"https://hbr.org/1990/05/the-core-competence-of-the-corporation","fact":"企業の競争上の優位と組織の中核的な能力を結びつける。"},
+        {"key":"bpr","publisher":"Harvard Business Review","title":"Reengineering Work: Don't Automate, Obliterate","section":"業務プロセスの再設計","url":"https://hbr.org/1990/07/reengineering-work-dont-automate-obliterate","fact":"既存業務の個別自動化から視点を広げ、仕事の流れ自体を再設計する。"},
+        {"key":"benchmarking","publisher":"American Society for Quality","title":"Benchmarking","section":"ベンチマーキングの活動","url":"https://asq.org/quality-resources/benchmarking","fact":"他者の実績・手順と比較して改善の基準を見いだす。"}
+      ]
+    }
+  ]
+}

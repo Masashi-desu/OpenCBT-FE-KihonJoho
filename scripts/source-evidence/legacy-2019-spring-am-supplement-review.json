@@ -1,0 +1,65 @@
+{
+  "collectionId": "2019h31h-fe-am",
+  "questionPaperSHA256": "55210d293f5fd96673cc1131acea3f8237209b4599d95d48bad02964abe62eb6",
+  "evidence": {
+    "source": {
+      "path": "scripts/source-evidence/legacy-2019-spring-am-41-51-67-source-review.json",
+      "sha256": "35a5ed52e98d70ccedccd8bbb290b692b54079a97054a93ef98ed97a45ee336b"
+    },
+    "independent": {
+      "path": "output/source-review/holds-92-next/next-2019-spring/independent.log",
+      "sha256": "b984176085902ea3216457f3154922c1c9fbeb19629152c1837c5159d834b43f"
+    },
+    "app": {
+      "path": "output/source-review/holds-92-next/next-2019-spring/local-app.json",
+      "sha256": "e1f8d29cedfc8de6d892a2061596948ace3c103f1328a3e6c86b94fb4914a8df"
+    }
+  },
+  "questions": [
+    {
+      "number": 41,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2019-spring-am/legacy-2019-spring-am-41-51.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2019-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 51,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2019-spring-am/legacy-2019-spring-am-41-51.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2019-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 67,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2019-spring-am/legacy-2019-spring-am-67.test.ts",
+        "tests/content/shared/stage1-partial-release-integration.test.ts",
+        "tests/booklets/2019-spring-am/content-contract.test.ts"
+      ]
+    }
+  ]
+}

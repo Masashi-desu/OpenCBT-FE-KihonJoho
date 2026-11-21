@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3082件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2503問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3085件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2506問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -400,6 +400,7 @@
 | [旧午前問38 p.18](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=18) | generator-source-2019h31h-fe-am-38@3.7.0 | メッセージ認証符号。着目する条件・記述：0〜3（0） | 文章／4択 |
 | [旧午前問39 p.18](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=18) | generator-source-2019h31h-fe-am-39@3.7.0 | 楕円曲線暗号の特徴。securityCondition：0〜3（0） | 文章／4択 |
 | [旧午前問40 p.18](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=18) | generator-source-2019h31h-fe-am-40@3.7.0 | リスクファイナンシング。securityCondition：0〜3（0） | 文章／4択 |
+| [旧午前問41 p.19](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=19) | generator-source-2019h31h-fe-am-41@3.2.0 | JIS Q 27000:2014のリスクレベル。caseIndex：0〜3（0） | 文章／4択 |
 | [旧午前問42 p.19](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=19) | generator-source-2019h31h-fe-am-42@3.7.0 | 不正のトライアングル。securityCondition：0〜3（0） | 文章／4択 |
 | [旧午前問43 p.19](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=19) | generator-source-2019h31h-fe-am-43@3.2.0 | 通信の暗号化プロトコル。securityCondition：0〜3（0） | 文章／4択 |
 | [旧午前問44 p.20](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=20) | generator-source-2019h31h-fe-am-44@3.2.0 | セキュリティの機器とネットワーク。securityCondition：0〜3（0） | 文章／4択 |
@@ -409,6 +410,7 @@
 | [旧午前問48 p.21](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=21) | generator-source-2019h31h-fe-am-48@3.2.0 | ソフトウェアテストの支援ツール。securityCondition：0〜3（0） | 文章／4択 |
 | [旧午前問49 p.22](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=22) | generator-source-2019h31h-fe-am-49@3.2.0 | 初年度修正費用の期待値。sizeThousands：1〜3（2）、defectsHundredths：2〜5（4）、discoveryTenths：1〜3（2）、majorTenths：2〜4（2）、costHundreds：1〜3（2） | 文章・箇条書き／4択 |
 | [旧午前問50 p.22](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=22) | generator-source-2019h31h-fe-am-50@3.2.0 | Webの技術とサービス。managementCondition：0〜3（0） | 文章／4択 |
+| [旧午前問51 p.23](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=23) | generator-source-2019h31h-fe-am-51@3.2.0 | プロジェクトマネジメントの対象群。caseIndex：0〜3（0） | 文章／4択 |
 | [旧午前問52 p.23](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=23) | generator-source-2019h31h-fe-am-52@3.2.0 | PDMの依存関係。managementCondition：0〜3（0） | 文章／4択 |
 | [旧午前問53 p.24](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=24) | generator-source-2019h31h-fe-am-53@3.8.0 | 最少所要日数。Aの日数：1〜3（2）、Eの日数：1〜3（2） | 文章・図／4択 |
 | [旧午前問54 p.24](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=24) | generator-source-2019h31h-fe-am-54@3.2.0 | 開発に必要な最少要員。programScale：1〜3（1）、daysIndex：0〜2（1）、otherWorkMultiplier：7〜9（8） | 文章・表／4択 |
@@ -424,6 +426,7 @@
 | [旧午前問64 p.28](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=28) | generator-source-2019h31h-fe-am-64@3.2.0 | ビッグデータの分析結果の反映先と時機。managementCondition：0〜3（3） | 文章・図／4択 |
 | [旧午前問65 p.29](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=29) | generator-source-2019h31h-fe-am-65@3.8.0 | ROIによる比較。利益構成：0〜3（0）、金額倍率：1〜2（1） | 文章・表／4択 |
 | [旧午前問66 p.30](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=30) | generator-source-2019h31h-fe-am-66@3.7.0 | 非機能要件の条件。strategyCondition：0〜3（0） | 文章／4択 |
+| [旧午前問67 p.30](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=30) | generator-source-2019h31h-fe-am-67@3.2.0 | コアコンピタンス。caseIndex：0〜3（0） | 文章／4択 |
 | [旧午前問68 p.30](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=30) | generator-source-2019h31h-fe-am-68@3.2.0 | 競争上の地位と戦略。strategyCondition：0〜3（0） | 文章／4択 |
 | [旧午前問69 p.31](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=31) | generator-source-2019h31h-fe-am-69@3.2.0 | Web改善の効果指標。strategyCondition：0〜3（0） | 文章／4択 |
 | [旧午前問70 p.31](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=31) | generator-source-2019h31h-fe-am-70@3.2.0 | 革新と標準化・製造委託。strategyCondition：0〜3（0） | 文章／4択 |

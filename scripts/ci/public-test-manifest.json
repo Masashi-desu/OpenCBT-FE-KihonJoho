@@ -8301,7 +8301,7 @@
       ]
     },
     "tests/booklets/2019-spring-am/content-contract.test.ts": {
-      "count": 77,
+      "count": 80,
       "scopes": [
         "2019-spring-am"
       ],
@@ -8382,7 +8382,10 @@
         "2019h31h-fe-am-79: baseline, source answer and 64 seeded parameter sets",
         "2019h31h-fe-am-8: baseline, source answer and 64 seeded parameter sets",
         "2019h31h-fe-am-80: baseline, source answer and 64 seeded parameter sets",
-        "2019h31h-fe-am-9: baseline, source answer and 64 seeded parameter sets"
+        "2019h31h-fe-am-9: baseline, source answer and 64 seeded parameter sets",
+        "2019h31h-fe-am-41: baseline, source answer and 64 seeded parameter sets",
+        "2019h31h-fe-am-51: baseline, source answer and 64 seeded parameter sets",
+        "2019h31h-fe-am-67: baseline, source answer and 64 seeded parameter sets"
       ],
       "sourceIds": [
         "2019h31h-fe-am-1",
@@ -8521,6 +8524,7 @@
           "question-ipa-2019h31h-fe-am-39",
           "question-ipa-2019h31h-fe-am-4",
           "question-ipa-2019h31h-fe-am-40",
+          "question-ipa-2019h31h-fe-am-41",
           "question-ipa-2019h31h-fe-am-42",
           "question-ipa-2019h31h-fe-am-43",
           "question-ipa-2019h31h-fe-am-44",
@@ -8531,6 +8535,7 @@
           "question-ipa-2019h31h-fe-am-49",
           "question-ipa-2019h31h-fe-am-5",
           "question-ipa-2019h31h-fe-am-50",
+          "question-ipa-2019h31h-fe-am-51",
           "question-ipa-2019h31h-fe-am-52",
           "question-ipa-2019h31h-fe-am-53",
           "question-ipa-2019h31h-fe-am-54",
@@ -8547,6 +8552,7 @@
           "question-ipa-2019h31h-fe-am-64",
           "question-ipa-2019h31h-fe-am-65",
           "question-ipa-2019h31h-fe-am-66",
+          "question-ipa-2019h31h-fe-am-67",
           "question-ipa-2019h31h-fe-am-68",
           "question-ipa-2019h31h-fe-am-69",
           "question-ipa-2019h31h-fe-am-7",
@@ -8600,6 +8606,7 @@
           "template-source-2019h31h-fe-am-39",
           "template-source-2019h31h-fe-am-4",
           "template-source-2019h31h-fe-am-40",
+          "template-source-2019h31h-fe-am-41",
           "template-source-2019h31h-fe-am-42",
           "template-source-2019h31h-fe-am-43",
           "template-source-2019h31h-fe-am-44",
@@ -8609,6 +8616,7 @@
           "template-source-2019h31h-fe-am-48",
           "template-source-2019h31h-fe-am-5",
           "template-source-2019h31h-fe-am-50",
+          "template-source-2019h31h-fe-am-51",
           "template-source-2019h31h-fe-am-52",
           "template-source-2019h31h-fe-am-53",
           "template-source-2019h31h-fe-am-54",
@@ -8625,6 +8633,7 @@
           "template-source-2019h31h-fe-am-64",
           "template-source-2019h31h-fe-am-65",
           "template-source-2019h31h-fe-am-66",
+          "template-source-2019h31h-fe-am-67",
           "template-source-2019h31h-fe-am-68",
           "template-source-2019h31h-fe-am-69",
           "template-source-2019h31h-fe-am-7",
@@ -8648,7 +8657,7 @@
         "notApplicable": []
       },
       "diagnostics": [
-        "2019-spring-am: 76 domains, 539 valid inputs, 2695 initial draws, 539 draws with complete prior history; current-format domains retain all five paths.",
+        "2019-spring-am: 79 domains, 551 valid inputs, 2755 initial draws, 551 draws with complete prior history; current-format domains retain all five paths.",
         "2019-spring-am: 1 larger domains, 64 seeded inputs, 320 initial draws on applicable issuance paths, 64 draws with prior history."
       ]
     },
@@ -19492,6 +19501,18 @@
     "tests/content/2018-spring-am/legacy-2018-spring-am-62.test.ts": {
       "scopes": [
         "2018-spring-am"
+      ],
+      "count": 3
+    },
+    "tests/content/2019-spring-am/legacy-2019-spring-am-41-51.test.ts": {
+      "scopes": [
+        "2019-spring-am"
+      ],
+      "count": 3
+    },
+    "tests/content/2019-spring-am/legacy-2019-spring-am-67.test.ts": {
+      "scopes": [
+        "2019-spring-am"
       ],
       "count": 3
     }
