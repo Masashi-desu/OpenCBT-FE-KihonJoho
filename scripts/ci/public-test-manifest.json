@@ -17321,6 +17321,7 @@
           "question-ipa-2006h18h-fe-am-3",
           "question-ipa-2006h18h-fe-am-30",
           "question-ipa-2006h18h-fe-am-31",
+          "question-ipa-2006h18h-fe-am-32",
           "question-ipa-2006h18h-fe-am-33",
           "question-ipa-2006h18h-fe-am-34",
           "question-ipa-2006h18h-fe-am-35",
@@ -17342,6 +17343,7 @@
           "question-ipa-2006h18h-fe-am-5",
           "question-ipa-2006h18h-fe-am-50",
           "question-ipa-2006h18h-fe-am-51",
+          "question-ipa-2006h18h-fe-am-52",
           "question-ipa-2006h18h-fe-am-53",
           "question-ipa-2006h18h-fe-am-54",
           "question-ipa-2006h18h-fe-am-55",
@@ -17401,6 +17403,7 @@
           "template-source-2006h18h-fe-am-3",
           "template-source-2006h18h-fe-am-30",
           "template-source-2006h18h-fe-am-31",
+          "template-source-2006h18h-fe-am-32",
           "template-source-2006h18h-fe-am-33",
           "template-source-2006h18h-fe-am-34",
           "template-source-2006h18h-fe-am-35",
@@ -17422,6 +17425,7 @@
           "template-source-2006h18h-fe-am-5",
           "template-source-2006h18h-fe-am-50",
           "template-source-2006h18h-fe-am-51",
+          "template-source-2006h18h-fe-am-52",
           "template-source-2006h18h-fe-am-53",
           "template-source-2006h18h-fe-am-54",
           "template-source-2006h18h-fe-am-55",
@@ -17461,7 +17465,7 @@
         ]
       },
       "diagnostics": [
-        "2006-spring-am: 78 domains, 312 valid inputs, 1560 initial draws, 312 draws with complete prior history; current-format domains retain all five paths."
+        "2006-spring-am: 80 domains, 320 valid inputs, 1600 initial draws, 320 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2006-spring-am/bookmarks.test.ts": {
@@ -17487,7 +17491,7 @@
       ]
     },
     "tests/booklets/2006-spring-am/content-contract.test.ts": {
-      "count": 78,
+      "count": 80,
       "scopes": [
         "2006-spring-am"
       ],
@@ -17569,7 +17573,9 @@
         "2006h18h-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2006h18h-fe-am-79: baseline, source answer and 64 seeded parameter sets",
         "2006h18h-fe-am-80: baseline, source answer and 64 seeded parameter sets",
-        "2006h18h-fe-am-8: baseline, source answer and 64 seeded parameter sets"
+        "2006h18h-fe-am-8: baseline, source answer and 64 seeded parameter sets",
+        "2006h18h-fe-am-32: baseline, source answer and 64 seeded parameter sets",
+        "2006h18h-fe-am-52: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -19741,6 +19747,12 @@
     "tests/content/2006-autumn-am/legacy-2006-autumn-am-32.test.ts": {
       "scopes": [
         "2006-autumn-am"
+      ],
+      "count": 2
+    },
+    "tests/content/2006-spring-am/legacy-2006-spring-am-32-52.test.ts": {
+      "scopes": [
+        "2006-spring-am"
       ],
       "count": 2
     }

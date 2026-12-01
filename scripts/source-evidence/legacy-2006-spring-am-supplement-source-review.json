@@ -1,0 +1,65 @@
+{
+  "collectionId": "2006h18h-fe-am",
+  "taskId": "S3-043",
+  "checkedOn": "2026-12-02",
+  "status": "official_source_and_adaptation_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2006h18h-fe-am-qs",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf",
+    "sha256": "31cce7aa607889609734cd08b4c7602c8d75303a324520aa309caf17336fa4fb"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2006h18h-fe-am-ans",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_ans.pdf",
+    "sha256": "f04a89fb8ac0b1ade6f125e4f26fc4bb500e3505ef872c9e67d74cefcc96b26f"
+  },
+  "materialReview": {
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "classification": "official_adaptation",
+    "boundary": "公式問題と公式解答を照合し、原文にない仮定を教材側の補足として解答前に表示する。外部の規格・研究資料の図版や説明は転載しない。"
+  },
+  "questions": [
+    {
+      "number": 32,
+      "physicalAndPrintedPage": 17,
+      "officialKey": "イ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=17",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "並列構成の装置の同時停止条件が未指定。同一周辺確率でア、イ、ウがそれぞれ最大になる。",
+      "addedConditions": "各構成について装置が独立に稼働・停止する。切替に失敗しない。",
+      "independentCheck": "4構成それぞれの停止状態を列挙して比較する。同時故障の依存を許す原条件では順位が変わる。",
+      "references": [
+        {
+          "key": "nist-parallel",
+          "publisher": "NIST/SEMATECH",
+          "title": "e-Handbook of Statistical Methods",
+          "section": "8.1.8.3 Parallel model",
+          "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm",
+          "fact": "並列接続で少なくとも一台が動けば稼働する。独立性は教材で同時点の稼働状態に明示する。"
+        }
+      ],
+      "rightsBoundary": "数値・技術的事実と選択肢を用いて独立編集し、外部図版や規格文を転載しない。"
+    },
+    {
+      "number": 52,
+      "physicalAndPrintedPage": 27,
+      "officialKey": "ア",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=27",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "データは37.5秒分、取得待ち時間は50秒。問が指定するデータ量に対応する秒数が選択肢にない。",
+      "addedConditions": "原文の「何秒分」は再生時間と区別し、必要データを記載の回線速度で受信するための秒数と明示。",
+      "independentCheck": "初期蓄積2,400 kbit、取得50秒、再生37.5秒。生成時にも両方を計算し、「最低」の方向・解答前の単位・十進接頭語を保つ。",
+      "references": [
+        {
+          "key": "buffering",
+          "publisher": "University of Saskatchewan",
+          "title": "Anirban Mahanti, Scalable Reliable On-Demand Media Streaming Protocols",
+          "section": "2004年のストリーミング方式研究、p.57",
+          "url": "https://harvest.usask.ca/server/api/core/bitstreams/8b34cc7e-ca77-4bc9-a0c0-9fe681a59b6b/content",
+          "fact": "再生開始前の蓄積とネットワーク受信・再生の時間軸を区別する。教材の回線時間の定義は本問に追加した条件である。"
+        }
+      ],
+      "rightsBoundary": "数値・技術的事実と選択肢を用いて独立編集し、外部図版や規格文を転載しない。"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3117件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2538問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3119件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2540問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -3059,6 +3059,7 @@
 | [旧午前問29 p.16](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=16) | generator-source-2006h18h-fe-am-29@3.7.0 | スプールファイルの必要な総容量。ジョブの実行時間・ファイル容量・印刷速度：0〜3（0） | 文章／4択 |
 | [旧午前問30 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=17) | generator-source-2006h18h-fe-am-30@3.7.0 | OSが提供するAPI。機器・OS・通信・画面の境界：0〜3（0） | 文章／4択 |
 | [旧午前問31 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=17) | generator-source-2006h18h-fe-am-31@3.7.0 | スループットを向上させる処理。時間当たりの完了件数に効く処理条件：0〜3（0） | 文章／4択 |
+| [旧午前問32 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=17) | generator-source-2006h18h-fe-am-32@3.7.0 | 並列構成のうち稼働率が最大になるもの。各構成をつくる装置の稼働率：0〜3（0） | 文章／4択 |
 | [旧午前問33 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=18) | generator-source-2006h18h-fe-am-33@3.7.0 | 工作機械でのフェールセーフ。異常を受けた機械の安全・保守・継続：0〜3（0） | 文章／4択 |
 | [旧午前問34 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=18) | generator-source-2006h18h-fe-am-34@3.7.0 | RASISにおける可用性。RASISと復旧に用いる測定・対策：0〜3（0） | 文章／4択 |
 | [旧午前問35 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=18) | generator-source-2006h18h-fe-am-35@3.7.0 | ADSLの通信方式。ADSLの通信・ISDNのチャネル利用条件：0〜3（0） | 文章／4択 |
@@ -3078,6 +3079,7 @@
 | [旧午前問49 p.25](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=25) | generator-source-2006h18h-fe-am-49@3.7.0 | 利用量と利用料金の逓減課金。使用量と利用料金の関係：0〜3（0） | 文章・図／4択 |
 | [旧午前問50 p.26](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=26) | generator-source-2006h18h-fe-am-50@3.7.0 | システム運用管理のアカウントと情報。管理アカウントと公開範囲の方針：0〜3（0） | 文章／4択 |
 | [旧午前問51 p.26](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=26) | generator-source-2006h18h-fe-am-51@3.7.0 | IPv6で変更されたアドレス仕様。IPv4とIPv6のアドレス管理方式：0〜3（0） | 文章／4択 |
+| [旧午前問52 p.27](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=27) | generator-source-2006h18h-fe-am-52@3.7.0 | 連続再生前に蓄えるデータと回線で受信する時間。音声と回線の速度・ファイルサイズ：0〜3（0） | 文章／4択 |
 | [旧午前問53 p.27](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=27) | generator-source-2006h18h-fe-am-53@3.7.0 | ホスト名からIPアドレスを得るDNS。TCP/IPネットワークの利用目的：0〜3（0） | 文章／4択 |
 | [旧午前問54 p.27](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=27) | generator-source-2006h18h-fe-am-54@3.7.0 | TCPとIPのOSI層。対象・判断条件：0〜3（0） | 文章・図／4択 |
 | [旧午前問55 p.28](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf#page=28) | generator-source-2006h18h-fe-am-55@3.7.0 | 回線と処理時間を含む応答時間。対象・判断条件：0〜3（0） | 文章・表／4択 |

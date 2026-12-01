@@ -665,10 +665,15 @@ WARPに保存されたIPA公式の問題冊子と解答例を照合した。公�
 
 ### 第3段階 S3-043 2006年度春期・旧午前
 
+初回収録と原冊子の査読記録
+
 - 国立国会図書館WARPの保存版で、IPAの[問題冊子](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_qs.pdf)と[解答例](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_1/2006h18h_fe_am_ans.pdf)を照合した。公式の制限時間150分を保持し、確認済みの78問を原問番号のまま収録する。
 - 問8を追加した。原問題p.5の本文と4択、公式正答ウを維持した。JIS0201 table 2.0の6文字の符号値を公開CP932と照合し、上位・下位の4ビットで読める独立参考表を表示する。原表の転載は保留する。基準を含む全4条件で、文字の順序と全ビットを独立検算した。[Unicode公開JIS0201](https://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/JIS/JIS0201.TXT) [素材の査読記録](../scripts/source-evidence/legacy-2006-spring-am-8-source-review.json)
 - 問32を保留した。並列構成の装置の同時停止条件が未指定。同一周辺確率でア、イ、ウがそれぞれ最大になる。
 - 問52を保留した。データは37.5秒分、取得待ち時間は50秒。問が指定するデータ量に対応する秒数が選択肢にない。
+
+- 問32では、教材が補った条件を解答前に表示する。各構成について装置が独立に稼働・停止する。切替に失敗しない。 原冊子p.17と公式解答「イ」の組合せを維持した。 [e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm)
+- 問52では、教材が補った条件を解答前に表示する。原文の「何秒分」は再生時間と区別し、必要データを記載の回線速度で受信するための秒数と明示。 原冊子p.27と公式解答「ア」の組合せを維持した。 [Anirban Mahanti, Scalable Reliable On-Demand Media Streaming Protocols](https://harvest.usask.ca/server/api/core/bitstreams/8b34cc7e-ca77-4bc9-a0c0-9fe681a59b6b/content)
 
 ### 第3段階 S3-044 2006年度春期・旧午後
 

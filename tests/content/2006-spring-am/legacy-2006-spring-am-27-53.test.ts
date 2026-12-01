@@ -23,7 +23,7 @@ function picture(block:Block) {
   return {block,profile,values,dom:renderToStaticMarkup(createElement(found.component,{values,caption:block.caption}))};
 }
 
-test('25問100条件で原キー・各4択・解説が揃い，問32・52の保留を独立に再現する',()=>{
+test('25問100条件で原キー・各4択・解説が揃い，問32・52で補足が必要な理由を独立に再現する',()=>{
   const keys='ウウウイエイアウアエアアイイエエアアウウイエウウアアウ';
   const range=Array.from({length:27},(_,i)=>i+27).filter(q=>q!==32&&q!==52);
   assert.deepEqual(definitions.map(def=>Number(def.source.split('-').at(-1))),range);

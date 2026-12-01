@@ -3,7 +3,7 @@
   "taskId": "S3-043",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -37,6 +37,7 @@
     29,
     30,
     31,
+    32,
     33,
     34,
     35,
@@ -56,6 +57,7 @@
     49,
     50,
     51,
+    52,
     53,
     54,
     55,
@@ -85,43 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 32,
-      "reason": "並列構成の装置の同時停止条件が未指定。同一周辺確率でア、イ、ウがそれぞれ最大になる。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 52,
-      "reason": "データは37.5秒分、取得待ち時間は50秒。問が指定するデータ量に対応する秒数が選択肢にない。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "31cce7aa607889609734cd08b4c7602c8d75303a324520aa309caf17336fa4fb",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-043-2006-spring-am/PREFLIGHT-REVIEW.json",
-      "sha256": "56f18f04c4c1d6f5d013cdbc4de6ca9598d8c1ab8b27cd0f11d9c585faf8d67d",
-      "byteLength": 7244
+      "path": "scripts/source-evidence/legacy-2006-spring-am-supplement-source-review.json",
+      "sha256": "7fa061984660ad9c3c7faf076ebc39d4d32b803e22d508a564e65be4d678f5a1",
+      "byteLength": 4270
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-043-2006-spring-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "31db045b664146a71df3ae54778bba96ee40f6302f068f9aba04452d6bf38c36",
-      "byteLength": 2983
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2006-spring-am/independent.log",
+      "sha256": "30c0cd603a8de2f40f2e0e93fff7c5d98d5992612e48e68fea195d33bf577af2",
+      "byteLength": 379
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-043/local.json",
-      "sha256": "3660ac5be223f45d360905607e337dc7647c4ca0d83248a36f955332776b872b",
-      "byteLength": 2227
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2006-spring-am/local-app.json",
+      "sha256": "adb23de06177cc2e158fd85fcba50fb0d97f08974ddc24a2b183783c07a52adc",
+      "byteLength": 429
     }
   },
   "questions": [
@@ -591,6 +580,21 @@
       ]
     },
     {
+      "number": 32,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2006-spring-am/legacy-2006-spring-am-32-52.test.ts",
+        "tests/content/2006-spring-am/legacy-2006-spring-am-integration.test.ts",
+        "tests/booklets/2006-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 33,
       "checks": {
         "transcription": "pass",
@@ -871,6 +875,21 @@
       },
       "testFiles": [
         "tests/content/2006-spring-am/legacy-2006-spring-am-27-53.test.ts",
+        "tests/content/2006-spring-am/legacy-2006-spring-am-integration.test.ts",
+        "tests/booklets/2006-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 52,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2006-spring-am/legacy-2006-spring-am-32-52.test.ts",
         "tests/content/2006-spring-am/legacy-2006-spring-am-integration.test.ts",
         "tests/booklets/2006-spring-am/content-contract.test.ts"
       ]
@@ -1305,6 +1324,19 @@
         "sha256": "3c0f3df75dd7065464c832b72420f3aafebe1a1a6b8d3f9169df393a55f7995b",
         "catalogSHA256": "79981e016295c118e11a6a9df08fa4e783b9c53502d9cecdeafad55164484099"
       }
+    },
+    {
+      "previouslyHeld": [
+        32,
+        52
+      ],
+      "includedNumbers": [
+        32,
+        52
+      ],
+      "officialQuestionPaperSHA256": "31cce7aa607889609734cd08b4c7602c8d75303a324520aa309caf17336fa4fb",
+      "candidateCatalogSHA256": "094eafb70f9ce5db6d9b5ab2773c4758033d47db0ad843fc3b51db670f980137",
+      "verificationDate": "2026-12-02"
     }
   ]
 }
