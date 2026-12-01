@@ -5,7 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readDistributionBundle } from '../../../scripts/distribution-files';
 import review from '../../../scripts/source-evidence/legacy-2004-autumn-pm-source-review.json';
-import morningReview from '../../../scripts/source-evidence/legacy-2004-autumn-am-source-review.json';
+import { sourceExclusions, sourceScope } from '../../../scripts/source-inventory';
 import { displayedAnswerParts } from '../../../src/core/answers';
 import { bookmarkSource, bookmarkTemplate } from '../../../src/core/bookmarks';
 import { bindQuestion, checkParameters } from '../../../src/core/generation';
@@ -153,7 +153,8 @@ test('S3-050 shows IPA and WARP credit while retaining the collection and search
     const afternoon = chooseMenuSourceGroup(menuSourceGroups(bundle), selection(kind), group.id, 'B');
     assert.equal(selectQuestions(bundle, afternoon, items => items).questions.length, published.length);
     const morning = chooseMenuSourceGroup(menuSourceGroups(bundle), afternoon, group.id, 'A');
-    assert.equal(selectQuestions(bundle, morning, items => items).questions.length, morningReview.includedNumbers.length);
+    const morningObligations = sourceScope.filter(id => id.startsWith('2004h16a-fe-am-') && !Object.hasOwn(sourceExclusions, id));
+    assert.equal(selectQuestions(bundle, morning, items => items).questions.length, morningObligations.length);
   }
   const search = new Set(questionSearchDocuments(bundle).map(document => document.question.id));
   for (const row of published) {

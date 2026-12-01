@@ -18726,9 +18726,11 @@
           "question-ipa-2004h16a-fe-am-2",
           "question-ipa-2004h16a-fe-am-20",
           "question-ipa-2004h16a-fe-am-21",
+          "question-ipa-2004h16a-fe-am-22",
           "question-ipa-2004h16a-fe-am-23",
           "question-ipa-2004h16a-fe-am-24",
           "question-ipa-2004h16a-fe-am-25",
+          "question-ipa-2004h16a-fe-am-26",
           "question-ipa-2004h16a-fe-am-27",
           "question-ipa-2004h16a-fe-am-28",
           "question-ipa-2004h16a-fe-am-29",
@@ -18736,17 +18738,20 @@
           "question-ipa-2004h16a-fe-am-30",
           "question-ipa-2004h16a-fe-am-31",
           "question-ipa-2004h16a-fe-am-32",
+          "question-ipa-2004h16a-fe-am-33",
           "question-ipa-2004h16a-fe-am-34",
           "question-ipa-2004h16a-fe-am-35",
           "question-ipa-2004h16a-fe-am-36",
           "question-ipa-2004h16a-fe-am-37",
           "question-ipa-2004h16a-fe-am-38",
+          "question-ipa-2004h16a-fe-am-39",
           "question-ipa-2004h16a-fe-am-4",
           "question-ipa-2004h16a-fe-am-40",
           "question-ipa-2004h16a-fe-am-41",
           "question-ipa-2004h16a-fe-am-42",
           "question-ipa-2004h16a-fe-am-43",
           "question-ipa-2004h16a-fe-am-44",
+          "question-ipa-2004h16a-fe-am-45",
           "question-ipa-2004h16a-fe-am-46",
           "question-ipa-2004h16a-fe-am-47",
           "question-ipa-2004h16a-fe-am-48",
@@ -18803,9 +18808,11 @@
           "template-source-2004h16a-fe-am-2",
           "template-source-2004h16a-fe-am-20",
           "template-source-2004h16a-fe-am-21",
+          "template-source-2004h16a-fe-am-22",
           "template-source-2004h16a-fe-am-23",
           "template-source-2004h16a-fe-am-24",
           "template-source-2004h16a-fe-am-25",
+          "template-source-2004h16a-fe-am-26",
           "template-source-2004h16a-fe-am-27",
           "template-source-2004h16a-fe-am-28",
           "template-source-2004h16a-fe-am-29",
@@ -18813,17 +18820,20 @@
           "template-source-2004h16a-fe-am-30",
           "template-source-2004h16a-fe-am-31",
           "template-source-2004h16a-fe-am-32",
+          "template-source-2004h16a-fe-am-33",
           "template-source-2004h16a-fe-am-34",
           "template-source-2004h16a-fe-am-35",
           "template-source-2004h16a-fe-am-36",
           "template-source-2004h16a-fe-am-37",
           "template-source-2004h16a-fe-am-38",
+          "template-source-2004h16a-fe-am-39",
           "template-source-2004h16a-fe-am-4",
           "template-source-2004h16a-fe-am-40",
           "template-source-2004h16a-fe-am-41",
           "template-source-2004h16a-fe-am-42",
           "template-source-2004h16a-fe-am-43",
           "template-source-2004h16a-fe-am-44",
+          "template-source-2004h16a-fe-am-45",
           "template-source-2004h16a-fe-am-46",
           "template-source-2004h16a-fe-am-47",
           "template-source-2004h16a-fe-am-48",
@@ -18871,7 +18881,7 @@
         ]
       },
       "diagnostics": [
-        "2004-autumn-am: 75 domains, 300 valid inputs, 1500 initial draws, 300 draws with complete prior history; current-format domains retain all five paths."
+        "2004-autumn-am: 80 domains, 324 valid inputs, 1620 initial draws, 324 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2004-autumn-am/bookmarks.test.ts": {
@@ -18897,7 +18907,7 @@
       ]
     },
     "tests/booklets/2004-autumn-am/content-contract.test.ts": {
-      "count": 75,
+      "count": 80,
       "scopes": [
         "2004-autumn-am"
       ],
@@ -18976,7 +18986,12 @@
         "2004h16a-fe-am-77: baseline, source answer and 64 seeded parameter sets",
         "2004h16a-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2004h16a-fe-am-79: baseline, source answer and 64 seeded parameter sets",
-        "2004h16a-fe-am-80: baseline, source answer and 64 seeded parameter sets"
+        "2004h16a-fe-am-80: baseline, source answer and 64 seeded parameter sets",
+        "2004h16a-fe-am-22: baseline, source answer and 64 seeded parameter sets",
+        "2004h16a-fe-am-26: baseline, source answer and 64 seeded parameter sets",
+        "2004h16a-fe-am-33: baseline, source answer and 64 seeded parameter sets",
+        "2004h16a-fe-am-39: baseline, source answer and 64 seeded parameter sets",
+        "2004h16a-fe-am-45: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -19704,6 +19719,12 @@
         "2016-spring-am"
       ],
       "count": 3
+    },
+    "tests/content/2004-autumn-am/legacy-2004-autumn-am-supplement.test.ts": {
+      "scopes": [
+        "2004-autumn-am"
+      ],
+      "count": 7
     }
   }
 }

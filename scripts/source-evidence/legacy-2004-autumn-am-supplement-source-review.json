@@ -1,0 +1,188 @@
+{
+  "collectionId": "2004h16a-fe-am",
+  "scope": "2004-autumn-am",
+  "taskId": "S3-049",
+  "checkedOn": "2026-12-02",
+  "status": "official_source_and_adaptation_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2004h16a-fe-am-qs",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_qs.pdf",
+    "sha256": "e3c002417e631967956f0525ea59167d58046aa26548775764cdb61acb544931"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2004h16a-fe-am-ans",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_ans.pdf",
+    "sha256": "0f7526219e86a0773bf1d62723b72279d3ea724918e759a30a1fb251d3d829d3"
+  },
+  "materialReview": {
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "classification": "official_adaptation",
+    "boundary": "原冊子は出典リンクとして示し、本文・図表・解説は独立編集した。第三者の技術規格の図・文面を転載しない。表計算の巻末資料は今回の5問の解答に使用しない。"
+  },
+  "questions": [
+    {
+      "number": 22,
+      "physicalAndPrintedPage": 12,
+      "officialKey": "エ",
+      "area": "technology",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_qs.pdf#page=12",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_ans.pdf#page=1",
+      "sourceBoundary": "キャッシュ参照時間がミス時に含まれるかを指定していない。キャッシュ・主記憶を排他的に選ぶ加重平均では両系が22nsとなるヒット率0.8が公式エに一致する。キャッシュ照合後に主記憶アクセスを追加する直列方式では0.75で両系が27.5nsとなり、選択肢にはない。どちらも本文のヒット率が同じ、実効時間が同じという条件を満たす。",
+      "addedConditions": "表の主記憶欄をキャッシュ照合を含むミス時の総時間と定義する。",
+      "rightsBoundary": "設問の数値と技術的事実を独立編集し、教材で加えた条件を明記する。原図版や外部文献の表現は転載しない。",
+      "independentReferences": [
+        {
+          "key": "cache-model",
+          "publisher": "University of California, Berkeley",
+          "title": "CS152 Spring 2004, Lecture 21",
+          "section": "p.1",
+          "url": "https://people.eecs.berkeley.edu/~kubitron/courses/cs152-S04/lectures/lec21-virtual.pdf#page=1",
+          "fact": "ミス時の総時間を重み付けする式と、基本時間に追加時間を足す式は、ミスの時間の定義を合わせて使う。"
+        }
+      ],
+      "verifiedChoices": [
+        "ヒット率0.2",
+        "ヒット率0.3",
+        "ヒット率0.5",
+        "ヒット率0.8。総時間を加重平均して両システム22ns"
+      ],
+      "independentCalculation": "100回分を独立に積算。ヒット80回で両者2,200ns、1回平均22ns。主記憶を追加時間とみるモデルでは75回でのみ等しい。"
+    },
+    {
+      "number": 26,
+      "physicalAndPrintedPage": 13,
+      "officialKey": "ウ",
+      "area": "technology",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_qs.pdf#page=13",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_ans.pdf#page=1",
+      "sourceBoundary": "磁気ヘッドで直接読取りしないという意味では公式ウの光磁気ディスクを選べるが、記録層の磁化に依存するKerr回転の光学検出を使い、出題前2001年のMAMMOSの実験では読出し時にも直流磁界10 kA/mを実際に印加した。原題は「磁気を使用しない」を太字で示し、磁化や能動印加を除いた検出器の種類への限定がないため、公式選択肢を無条件に導けない。",
+      "addedConditions": "「磁気を使用しない」の対象を、読取り信号を磁気ヘッドで直接検出するかどうかとする。光磁気記録層の磁化の存在や磁界補助方式を否定しない。",
+      "rightsBoundary": "設問の数値と技術的事実を独立編集し、教材で加えた条件を明記する。原図版や外部文献の表現は転載しない。",
+      "independentReferences": [
+        {
+          "key": "optical-read",
+          "publisher": "Ecma International",
+          "title": "ECMA-322, Data interchange on 130 mm magneto-optical disk cartridges",
+          "section": "2001年初版・光磁気記録方式",
+          "url": "https://ecma-international.org/publications-and-standards/standards/ecma-322/",
+          "fact": "磁化に依存する情報を光学的に読み取る方式。"
+        },
+        {
+          "key": "mo-research",
+          "publisher": "Magnetics Society of Japan",
+          "title": "MAMMOS with DC Magnetic Field by Using RE-rich Readout Magnetic Layer",
+          "section": "2001年 pp.367–370",
+          "url": "https://www.jstage.jst.go.jp/article/jmsjmag/25/3_2/25_3_2_367/_article",
+          "fact": "読取りで外部磁界を使う実装が存在する。磁気を一切用いないとの一般化を避ける。"
+        }
+      ],
+      "verifiedChoices": [
+        "固定磁気ディスク（磁気ヘッド）",
+        "磁気テープ（磁気ヘッド）",
+        "光磁気ディスク（光学検出）",
+        "フロッピー（磁気ヘッド）"
+      ],
+      "independentCalculation": "磁気ディスク、磁気テープ、フロッピーの磁気ヘッドと、光磁気ディスクの偏光検出を照合。選択肢ウを保持する。生成第4条件では、硬い円盤と磁気ヘッドの組合せを各肢と照合する。解答前の注記には装置名も媒体の着脱条件も示さない。"
+    },
+    {
+      "number": 33,
+      "physicalAndPrintedPage": 15,
+      "officialKey": "ウ",
+      "area": "technology",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_qs.pdf#page=15",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_ans.pdf#page=1",
+      "sourceBoundary": "p.15の公式ウは、密結合マルチプロセッサの各タスクをどのプロセッサでも実行できるとする。DECの1987年2月発行の開発者資料は、VAX 8800上のVMSを密結合・非対称と明記し、主記憶・OSを共有したまま二次CPUではカーネルモードを実行できず、入出力、ページング、資源管理を一次CPUに限定する。原題は対称構成やユーザモードだけを条件にしていないため、公式ウの一般化が成立しない。",
+      "addedConditions": "密結合の例を同一仕様の対称型マルチプロセッサとし、各タスクに固定CPU割当てや専用機器依存を設けない。",
+      "rightsBoundary": "設問の数値と技術的事実を独立編集し、教材で加えた条件を明記する。原図版や外部文献の表現は転載しない。",
+      "independentReferences": [
+        {
+          "key": "multiprocessor-os",
+          "publisher": "Digital Equipment Corporation",
+          "title": "Digital Technical Journal No. 4",
+          "section": "1987年2月 pp.110,114–115",
+          "url": "https://bitsavers.org/pdf/dec/dtj/dtj_v01-04_feb1987.pdf",
+          "fact": "同じ主記憶を共有するVAX/VMSでも非対称CPUの役割差が存在した。対称か非対称かを指定する。"
+        }
+      ],
+      "verifiedChoices": [
+        "疎結合で主記憶共有とする誤り",
+        "疎結合で一つの主記憶にあるOSとする誤り",
+        "対称型の共通タスク実行と同期",
+        "タスク単位の割当てをジョブ単位とする誤り"
+      ],
+      "independentCalculation": "共有メモリ上の同時操作に同期を要することを検算する。原題が含み得た非対称VAX/VMSは二次CPUでは全タスクを実行できない。"
+    },
+    {
+      "number": 39,
+      "physicalAndPrintedPage": 17,
+      "officialKey": "イ",
+      "area": "technology",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_qs.pdf#page=17",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_ans.pdf#page=1",
+      "sourceBoundary": "A・B・Cの稼働が独立との記載がない。3台が同時に稼働・停止する場合は各台0.8かつ全体も0.8となる。独立時の0.768を原題の条件だけから一意に導けない。",
+      "addedConditions": "A・B・Cの同一時点の稼働状態を相互に独立とする。図は並列のA・BとCの直列接続。",
+      "rightsBoundary": "設問の数値と技術的事実を独立編集し、教材で加えた条件を明記する。原図と同じトポロジーを既存の自作ベクトル図で再構成する。",
+      "independentReferences": [
+        {
+          "key": "series",
+          "publisher": "NIST/SEMATECH",
+          "title": "e-Handbook of Statistical Methods",
+          "section": "8.1.8.2 Series model",
+          "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr182.htm",
+          "fact": "独立な直列要素の全成立確率を積で計算する。本文では同一時点の稼働事象を用いる。"
+        },
+        {
+          "key": "parallel",
+          "publisher": "NIST/SEMATECH",
+          "title": "e-Handbook of Statistical Methods",
+          "section": "8.1.8.3 Parallel model",
+          "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm",
+          "fact": "並列の場合は独立な各要素の全停止確率の補事象を計算する。"
+        }
+      ],
+      "verifiedChoices": [
+        "3台全て直列",
+        "A/B並列の後にC直列",
+        "A/B直列とCが並列",
+        "3台全て並列"
+      ],
+      "independentCalculation": "8状態を列挙してP((AまたはB)かつC)=0.768。完全相関なら0.8となる。"
+    },
+    {
+      "number": 45,
+      "physicalAndPrintedPage": 19,
+      "officialKey": "ウ",
+      "area": "technology",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_qs.pdf#page=19",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_am_ans.pdf#page=1",
+      "sourceBoundary": "p.19の公式ウはJavaサーブレット。出題時に実用されていたIIS 6.0のClassic ASPは、VBScriptをWebサーバ側で実行して動的ページを生成し、ブラウザ側ではスクリプトの実行を要求しない。サーバ側のみで動作するVBScriptのプログラムも成立するため、原題が問う動的処理と実行場所だけではエを排除できない。",
+      "addedConditions": "個別プログラムを任意に置けるかではなく、出題当時の標準的な実行方式そのものがWebサーバの管理下に限定されるものを問う。",
+      "rightsBoundary": "設問の数値と技術的事実を独立編集し、教材で加えた条件を明記する。原図版や外部文献の表現は転載しない。",
+      "independentReferences": [
+        {
+          "key": "servlet",
+          "publisher": "Java Community Process",
+          "title": "JSR 154 Java Servlet 2.4 Specification",
+          "section": "2003年最終版",
+          "url": "https://jcp.org/en/jsr/detail?id=154",
+          "fact": "サーバ側のコンテナで要求・応答を扱う実行契約を確認した。"
+        },
+        {
+          "key": "iis6",
+          "publisher": "Microsoft",
+          "title": "IIS 6.0 SDK / Active Server Pages",
+          "section": "IIS SDK 6.0",
+          "url": "https://learn.microsoft.com/en-us/previous-versions/iis/6.0-sdk/ms525153(v=vs.90)",
+          "fact": "VBScriptをクライアントへの送信前にサーバで実行できる。個別プログラムの配置と、言語が取り得る実行環境は別である。"
+        }
+      ],
+      "verifiedChoices": [
+        "JavaScriptはクライアントとサーバの両方",
+        "Javaアプレットはクライアント上のホスト",
+        "Javaサーブレットはサーバコンテナ",
+        "VBScriptはクライアントとサーバの両方"
+      ],
+      "independentCalculation": "サーブレットはコンテナ上。JavaScript/VBScriptは両側の実行環境が存在し、Classic ASPによるサーバだけの具体例は原題への反例。"
+    }
+  ]
+}
