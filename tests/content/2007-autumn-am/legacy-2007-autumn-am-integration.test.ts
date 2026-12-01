@@ -21,7 +21,8 @@ import { materialPages } from '../../../src/ui/MaterialViewer';
 
 const collection = official.collectionId;
 const setId = `set-annual-${collection}`;
-const held = review.held.map((row: { number: number }) => row.number);
+const held = official.records.filter(row => Object.hasOwn(sourceExclusions, row.source)).map(row => row.number);
+const areaOf = (row: typeof official.records[number]) => row.number === 49 ? 'management' : row.officialArea;
 const published = official.records.filter(row => !held.includes(row.number));
 const originalId = (n: number) => `question-ipa-${collection}-${n}`;
 const config = (kind: 'annual' | 'mix'): Selection => ({ subject: 'A', kind, mode: 'practice', size: 'public',
@@ -36,6 +37,7 @@ test('S3-037 preserves all official obligations and admits only the reviewed sou
   const annual = sourceCollections(bundle, 'A').find(item => item.id === setId);
   assert(annual);
   assert.equal(official.records.length, 80);
+  assert.deepEqual(held, []);
   assert.equal(published.length + held.length, official.officialQuestionCount);
   assert.deepEqual(sourceScope.filter(id => id.startsWith(`${collection}-`)), official.records.map(row => `${collection}-${row.number}`));
   assert.deepEqual(annual.questionRefs.map(ref => ref.questionId), published.map(row => originalId(row.number)));
@@ -45,7 +47,7 @@ test('S3-037 preserves all official obligations and admits only the reviewed sou
   for (const row of published) {
     const original = questions.get(originalId(row.number));
     assert(original);
-    assert.equal(original.learning.area, row.officialArea);
+    assert.equal(original.learning.area, areaOf(row));
     assert.equal(original.correctAnswer.choiceId, original.choices['アイウエ'.indexOf(row.officialKey)].id);
     assert.equal(original.origin.sourceRefs.find(ref => ref.locator.questionNumber)?.locator.page, row.physicalPage);
     const { base, template } = bookmarkTemplate(bundle, refOf(original));
@@ -57,7 +59,7 @@ test('S3-037 preserves all official obligations and admits only the reviewed sou
     assert(fields);
     assert.equal(fields.length, 1);
     const [condition] = fields;
-    assert.deepEqual([condition.minimum, condition.maximum], [0, 3]);
+    assert.deepEqual([condition.minimum, condition.maximum], [0, row.number === 49 ? 7 : 3]);
     for (let value = condition.minimum; value <= condition.maximum; value++) {
       const generated = bindQuestion(base, template, [value], 's3-037-format-check', '2026-11-12T00:00:00Z');
       assert.doesNotThrow(() => validateSourceFormat(generated, template), `問${row.number} 条件${value}`);
@@ -90,7 +92,7 @@ test('S3-037 uses its year and period, the admitted count and the official 150-m
   assert.equal(configured?.practiceScope, 'public_subset');
   const profile = mixProfile(bundle, config('mix'));
   assert.deepEqual(profile.quota, Object.fromEntries(['technology', 'management', 'strategy'].map(area =>
-    [area, published.filter(row => row.officialArea === area).length])));
+    [area, published.filter(row => areaOf(row) === area).length])));
   for (const kind of ['annual', 'mix'] as const) {
     const selected = selectQuestions(bundle, config(kind), items => items);
     assert.equal(selected.questions.length, published.length);
@@ -181,14 +183,21 @@ test('S3-037 attributes each original and adaptation to the correct booklet and 
   assert(Object.values(rights.uses).every(value => value === 'allowed'));
   for (const row of published) {
     const original = bundle.questions.find(question => question.id === originalId(row.number));
-    assert(original && !original.origin.isModified);
+    assert(original);
+    assert.equal(original.origin.isModified, row.number === 49);
+    if (row.number === 49) {
+      assert.equal(original.origin.kind, 'official_adaptation');
+      assert.deepEqual(original.assetRefs, []);
+      assert(original.prompt.blocks.some(block => block.type === 'paragraph' && block.text.includes('予定工数は等しく')));
+    }
+    const paperRight = row.number === 49 ? rightId + '-49-adapted' : rightId;
     const { base, template } = bookmarkTemplate(bundle, refOf(original));
     assert(base.origin.isModified);
     assert.equal(original.prompt.attribution.sourceRefs[0].sourceId, `source-ipa-${collection}-qs`);
     assert.equal(original.correctAnswer.attribution.sourceRefs[0].sourceId, `source-ipa-${collection}-ans`);
-    assert(original.prompt.attribution.rightsRefs.includes(rightId));
-    assert(base.prompt.attribution.rightsRefs.includes(rightId));
-    assert(template.attribution.rightsRefs.includes(rightId));
+    assert(original.prompt.attribution.rightsRefs.includes(paperRight));
+    assert(base.prompt.attribution.rightsRefs.includes(paperRight));
+    assert(template.attribution.rightsRefs.includes(paperRight));
     assert.deepEqual(original.explanation.attribution.rightsRefs, ['rights-original']);
     assert.deepEqual(base.explanation.attribution.rightsRefs, ['rights-original']);
   }

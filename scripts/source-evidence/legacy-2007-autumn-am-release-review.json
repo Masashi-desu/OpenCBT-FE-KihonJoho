@@ -3,7 +3,7 @@
   "taskId": "S3-037",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -54,6 +54,7 @@
     46,
     47,
     48,
+    49,
     50,
     51,
     52,
@@ -86,37 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 49,
-      "reason": "原冊子p.22ではプログラムの本数と工数の比例関係が指定されていない。予定全工数と完成本数が同じでも、完了側の工数によって公式のウ（54%）とエ（59%）の両方が成立するため保留。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "6dbc8cdb473d255894482c6b2761f23ca530fd9cd672a761b34a98a6ec923068",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-037-2007-autumn-am/PREFLIGHT-REVIEW.json",
-      "sha256": "8c8717c256acdbe2513a49f84705f248a881ed240b09e266c423435de0369e9f",
-      "byteLength": 7227
+      "path": "scripts/source-evidence/legacy-2007-autumn-am-49-source-review.json",
+      "sha256": "784d4042a9d464ab0a58fd082c3826a310dc0c6514456a0a7f7487784e98ab71",
+      "byteLength": 3509
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-037-2007-autumn-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "a756cace5f28ca1022692c779bc523ef052955f5c00651dad6d9071f41337ef9",
-      "byteLength": 3010
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2007-autumn-am/independent.log",
+      "sha256": "47b9e9ed8e4d31d288717c6375e054d85bb1a44e5b7c416cceff8cd7e8f2bd6d",
+      "byteLength": 632
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-037/local.json",
-      "sha256": "344347b3ac4c4d85a216c52ce434d0752ecf2e3bea9bafd8b632bf765dc57732",
-      "byteLength": 2273
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2007-autumn-am/local-app.json",
+      "sha256": "d4f4d2c0aece0149f79c703908bbe75ce056f581f774abf560ad65e122f2221a",
+      "byteLength": 421
     }
   },
   "questions": [
@@ -841,6 +835,21 @@
       ]
     },
     {
+      "number": 49,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2007-autumn-am/legacy-2007-autumn-am-49.test.ts",
+        "tests/content/2007-autumn-am/legacy-2007-autumn-am-integration.test.ts",
+        "tests/booklets/2007-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 50,
       "checks": {
         "transcription": "pass",
@@ -1304,6 +1313,19 @@
         "tests/content/2007-autumn-am/legacy-2007-autumn-am-integration.test.ts",
         "tests/booklets/2007-autumn-am/content-contract.test.ts"
       ]
+    }
+  ],
+  "supplements": [
+    {
+      "previouslyHeld": [
+        49
+      ],
+      "includedNumbers": [
+        49
+      ],
+      "officialQuestionPaperSHA256": "6dbc8cdb473d255894482c6b2761f23ca530fd9cd672a761b34a98a6ec923068",
+      "candidateCatalogSHA256": "7432be8f2e5f55b720d7afde581e2e674cfacd2e6e1434b145ed3db9492fdfe0",
+      "verificationDate": "2026-12-02"
     }
   ]
 }

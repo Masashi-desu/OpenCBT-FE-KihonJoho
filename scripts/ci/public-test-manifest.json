@@ -15848,6 +15848,7 @@
           "question-ipa-2007h19a-fe-am-46",
           "question-ipa-2007h19a-fe-am-47",
           "question-ipa-2007h19a-fe-am-48",
+          "question-ipa-2007h19a-fe-am-49",
           "question-ipa-2007h19a-fe-am-5",
           "question-ipa-2007h19a-fe-am-50",
           "question-ipa-2007h19a-fe-am-51",
@@ -15929,6 +15930,7 @@
           "template-source-2007h19a-fe-am-46",
           "template-source-2007h19a-fe-am-47",
           "template-source-2007h19a-fe-am-48",
+          "template-source-2007h19a-fe-am-49",
           "template-source-2007h19a-fe-am-5",
           "template-source-2007h19a-fe-am-50",
           "template-source-2007h19a-fe-am-51",
@@ -15972,7 +15974,7 @@
         ]
       },
       "diagnostics": [
-        "2007-autumn-am: 79 domains, 316 valid inputs, 1580 initial draws, 316 draws with complete prior history; current-format domains retain all five paths."
+        "2007-autumn-am: 80 domains, 324 valid inputs, 1620 initial draws, 324 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2007-autumn-am/bookmarks.test.ts": {
@@ -15998,7 +16000,7 @@
       ]
     },
     "tests/booklets/2007-autumn-am/content-contract.test.ts": {
-      "count": 79,
+      "count": 80,
       "scopes": [
         "2007-autumn-am"
       ],
@@ -16081,7 +16083,8 @@
         "2007h19a-fe-am-77: baseline, source answer and 64 seeded parameter sets",
         "2007h19a-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2007h19a-fe-am-79: baseline, source answer and 64 seeded parameter sets",
-        "2007h19a-fe-am-80: baseline, source answer and 64 seeded parameter sets"
+        "2007h19a-fe-am-80: baseline, source answer and 64 seeded parameter sets",
+        "2007h19a-fe-am-49: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -16175,6 +16178,12 @@
     },
     "tests/content/2007-autumn-am/legacy-2007-autumn-am-27-53.test.ts": {
       "count": 12,
+      "scopes": [
+        "2007-autumn-am"
+      ]
+    },
+    "tests/content/2007-autumn-am/legacy-2007-autumn-am-49.test.ts": {
+      "count": 3,
       "scopes": [
         "2007-autumn-am"
       ]

@@ -269,7 +269,7 @@ test('問48のA〜Hとダミーに従い独立した5経路を合計し、短縮
   }
 });
 
-test('問49は同じ完了数と工数配分でウ及びエとなる構成があり、配布対象から除く', () => {
+test('問49の補足前の原条件では、同じ完了数と工数配分からウとエが成立する', () => {
   const whole = 6000, finishedCount = 1200, unfinishedCount = 1800;
   const progress = (finishedHours: number, unfinishedHours: number) => {
     assert.equal(finishedHours * finishedCount + unfinishedHours * unfinishedCount, whole);

@@ -1,0 +1,72 @@
+{
+  "collectionId": "2007h19a-fe-am",
+  "taskId": "S3-037",
+  "checkedOn": "2026-12-02",
+  "status": "official_source_and_adaptation_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2007h19a-fe-am-qs",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_2/2007h19a_fe_am_qs.pdf",
+    "sha256": "6dbc8cdb473d255894482c6b2761f23ca530fd9cd672a761b34a98a6ec923068"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2007h19a-fe-am-ans",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_2/2007h19a_fe_am_ans.pdf",
+    "sha256": "b52d656c3ad4ea1748e6121ecceff26b6709b020f8ae1d12e6a257f864cb3dba"
+  },
+  "materialReview": {
+    "classification": "official_adaptation",
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "additionalMaterials": "問49は数値表のみで第三者の図版や規格文を含まない。",
+    "commonPages": []
+  },
+  "questions": [
+    {
+      "number": 49,
+      "physicalAndPrintedPage": 22,
+      "officialAnswerPage": 1,
+      "officialKey": "ウ",
+      "area": "management",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_2/2007h19a_fe_am_qs.pdf#page=22",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_2/2007h19a_fe_am_ans.pdf#page=1",
+      "wordingReview": "2007年度の表の数値、完成本数、四肢の数値と順序を保持し、全プログラムの予定開発工数を等しくし、完成時に計上する教材上の計算条件を本文に明記した。",
+      "rightsBoundary": "自作の表に工程名と工数比率だけを示す。原冊子の紙面や他者の解説を転載しない。2018年度の同題は等工数モデルの資料であり、2007年度の公式訂正として扱わない。",
+      "referenceInput": [
+        1
+      ],
+      "finiteInputs": 8,
+      "independentReferences": [
+        {
+          "key": "ipa-2018-spring-52",
+          "publisher": "独立行政法人情報処理推進機構（IPA）",
+          "title": "平成30年度春期 基本情報技術者試験 午前",
+          "section": "問52、印刷p.25",
+          "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000fabr-att/2018h30h_fe_am_qs.pdf#page=25",
+          "fact": "同じ3,000本・1,200本、工程別配分と四肢で、各プログラムの開発工数が等しいと明示する。"
+        }
+      ],
+      "choices": [
+        {
+          "label": "ア",
+          "baseline": 40,
+          "role": "プログラミング工程だけの完成割合"
+        },
+        {
+          "label": "イ",
+          "baseline": 44,
+          "role": "終了済みの設計工程分"
+        },
+        {
+          "label": "ウ",
+          "baseline": 54,
+          "role": "設計工程にプログラミングの完了工数を加えた全体進捗"
+        },
+        {
+          "label": "エ",
+          "baseline": 59,
+          "role": "設計工程分にプログラミングの未完了分を加えた誤り"
+        }
+      ],
+      "independentCalculation": "1本に割り当てた予算工数を完成フラグで集計する。基準入力は300,000人時のうち実績計上162,000人時、54%。全8入力で4候補の役割と一意性を検査対象とする。"
+    }
+  ]
+}
