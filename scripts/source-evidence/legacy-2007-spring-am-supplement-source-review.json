@@ -1,0 +1,44 @@
+{
+  "collectionId": "2007h19h-fe-am",
+  "taskId": "S3-039",
+  "checkedOn": "2026-12-02",
+  "status": "official_source_and_adaptation_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2007h19h-fe-am-qs",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_1/2007h19h_fe_am_qs.pdf",
+    "sha256": "f14efa5540d2a4e1eed1a4d2a44fcd6949a6fec3fbc00cb1dc3fef7744ce5663"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2007h19h-fe-am-ans",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_1/2007h19h_fe_am_ans.pdf",
+    "sha256": "14c09eb7e584de8d79505658597d2dbf91498c20dc715d442cd94a84f29261bf"
+  },
+  "materialReview": {
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "classification": "official_adaptation",
+    "boundary": "公式問題と公式解答を照合し、原文にない仮定を教材側の補足として解答前に表示する。外部の規格・研究資料の図版や説明は転載しない。"
+  },
+  "questions": [
+    {
+      "number": 33,
+      "physicalAndPrintedPage": 15,
+      "officialKey": "エ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_1/2007h19h_fe_am_qs.pdf#page=15",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_1/2007h19h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "p.15はA/C、B/D各組の各装置の周辺確率のみを指定する。各装置独立は0.9504（エ）、各組の二台を同時に稼働・停止させ両組を独立にすると0.72（ア）となり、どちらも同じ周辺確率を満たす。",
+      "addedConditions": "A〜Dの同時点の稼働状態を相互に独立とし、配線・切替は完全とする。",
+      "independentCheck": "各装置の状態を全列挙。公式0.9504と、原条件だけなら0.72も成立する反例を別に保持する。",
+      "references": [
+        {
+          "key": "nist-parallel",
+          "publisher": "NIST/SEMATECH",
+          "title": "e-Handbook of Statistical Methods",
+          "section": "8.1.8.3 Parallel model",
+          "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm",
+          "fact": "並列接続で少なくとも一台が動けば稼働する。独立性は教材で同時点の稼働状態に明示する。"
+        }
+      ],
+      "rightsBoundary": "接続とラベルを保持した自作の図に再構成し、原冊子のスキャンを配信しない。"
+    }
+  ]
+}

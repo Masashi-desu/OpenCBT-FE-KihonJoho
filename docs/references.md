@@ -633,9 +633,13 @@ WARPに保存されたIPA公式の問題冊子と解答例を照合した。公�
 
 ### 第3段階 S3-039 2007年度春期・旧午前
 
+初回収録と原冊子の査読記録
+
 - 国立国会図書館WARPの保存版で、IPAの[問題冊子](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_1/2007h19h_fe_am_qs.pdf)と[解答例](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_1/2007h19h_fe_am_ans.pdf)を確認した。公式は80問、制限時間150分。査読済み79問を原問番号のまま収録する。
 - 問11を追加した。原問題p.6の本文と4択、公式正答エを維持した。UnicodeData 17.0.0の16文字の符号値をRFC 20と照合し、上位・下位ビットから読める独立参考表として表示する。原表の転載は保留する。正答と生成4条件の偶奇、連結順序を独立に検算した。[UnicodeData 17.0.0](https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt) [RFC 20 §2](https://www.rfc-editor.org/rfc/rfc20.html#section-2) [素材の査読記録](../scripts/source-evidence/legacy-2007-spring-am-11-source-review.json)
 - 問33について確認した。p.15はA/C、B/D各組の各装置の周辺確率のみを指定する。各装置独立は0.9504（エ）、各組の二台を同時に稼働・停止させ両組を独立にすると0.72（ア）となり、どちらも同じ周辺確率を満たす。
+
+- 問33では、教材が補った条件を解答前に表示する。A〜Dの同時点の稼働状態を相互に独立とし、配線・切替は完全とする。 原冊子p.15と公式解答「エ」の組合せを維持した。 [e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm)
 
 ### 第3段階 S3-040 2007年度春期・旧午後
 

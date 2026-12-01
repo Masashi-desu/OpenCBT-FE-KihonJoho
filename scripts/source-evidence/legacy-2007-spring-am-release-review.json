@@ -3,7 +3,7 @@
   "taskId": "S3-039",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -38,6 +38,7 @@
     30,
     31,
     32,
+    33,
     34,
     35,
     36,
@@ -86,37 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 33,
-      "reason": "p.15はA/C、B/D各組の各装置の周辺確率のみを指定する。各装置独立は0.9504（エ）、各組の二台を同時に稼働・停止させ両組を独立にすると0.72（ア）となり、どちらも同じ周辺確率を満たす。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "f14efa5540d2a4e1eed1a4d2a44fcd6949a6fec3fbc00cb1dc3fef7744ce5663",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-039-2007-spring-am/PREFLIGHT-REVIEW.json",
-      "sha256": "9305f2bf9b2dbc985c3129a847c5cddd419ade275f464b9c67486b1b45d263bd",
-      "byteLength": 7227
+      "path": "scripts/source-evidence/legacy-2007-spring-am-supplement-source-review.json",
+      "sha256": "d4bc0a497b5336d1e8c5e1030510736bef2450b3f6efb02e26cb6d16011c93d5",
+      "byteLength": 2694
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-039-2007-spring-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "e7a0f4d6629adfe49536fc73c1a037073c07f3d62a0935d8a5394c1c271fc798",
-      "byteLength": 2990
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2007-spring-am/independent.log",
+      "sha256": "cd69bb359548c6003ffc5ffeca387afa7eb108321ac2f3fa0e6d8fcc3f166e44",
+      "byteLength": 360
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-039/local.json",
-      "sha256": "4ba10bd7a315a0eec3c6a1b3e536478030c80b5e40313c560489375f1dd945b5",
-      "byteLength": 2249
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2007-spring-am/local-app.json",
+      "sha256": "63b576928747f89e08b53d1f83c9973ba9481fe73be0c872ac4347b0557b537c",
+      "byteLength": 421
     }
   },
   "questions": [
@@ -596,6 +590,21 @@
       },
       "testFiles": [
         "tests/content/2007-spring-am/legacy-2007-spring-am-27-53.test.ts",
+        "tests/content/2007-spring-am/legacy-2007-spring-am-integration.test.ts",
+        "tests/booklets/2007-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 33,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2007-spring-am/legacy-2007-spring-am-33.test.ts",
         "tests/content/2007-spring-am/legacy-2007-spring-am-integration.test.ts",
         "tests/booklets/2007-spring-am/content-contract.test.ts"
       ]
@@ -1315,6 +1324,17 @@
         "sha256": "735a0cefdb466ae1fedaad346147fc1c6575c51d285ea8c713ca73eb0ae14732",
         "catalogSHA256": "b6ff1140394b92a3a5af91721bc75130c7c72e5f6de1c9bfd54bdc8d4da6ebdf"
       }
+    },
+    {
+      "previouslyHeld": [
+        33
+      ],
+      "includedNumbers": [
+        33
+      ],
+      "officialQuestionPaperSHA256": "f14efa5540d2a4e1eed1a4d2a44fcd6949a6fec3fbc00cb1dc3fef7744ce5663",
+      "candidateCatalogSHA256": "c97d78daed037e8bacb91a95193bccf1c0d9236a9955126d2daa6d22d391e20a",
+      "verificationDate": "2026-12-02"
     }
   ]
 }

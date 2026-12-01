@@ -16337,6 +16337,7 @@
           "question-ipa-2007h19h-fe-am-30",
           "question-ipa-2007h19h-fe-am-31",
           "question-ipa-2007h19h-fe-am-32",
+          "question-ipa-2007h19h-fe-am-33",
           "question-ipa-2007h19h-fe-am-34",
           "question-ipa-2007h19h-fe-am-35",
           "question-ipa-2007h19h-fe-am-36",
@@ -16418,6 +16419,7 @@
           "template-source-2007h19h-fe-am-30",
           "template-source-2007h19h-fe-am-31",
           "template-source-2007h19h-fe-am-32",
+          "template-source-2007h19h-fe-am-33",
           "template-source-2007h19h-fe-am-34",
           "template-source-2007h19h-fe-am-35",
           "template-source-2007h19h-fe-am-36",
@@ -16478,7 +16480,7 @@
         ]
       },
       "diagnostics": [
-        "2007-spring-am: 79 domains, 316 valid inputs, 1580 initial draws, 316 draws with complete prior history; current-format domains retain all five paths."
+        "2007-spring-am: 80 domains, 320 valid inputs, 1600 initial draws, 320 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2007-spring-am/bookmarks.test.ts": {
@@ -16504,7 +16506,7 @@
       ]
     },
     "tests/booklets/2007-spring-am/content-contract.test.ts": {
-      "count": 79,
+      "count": 80,
       "scopes": [
         "2007-spring-am"
       ],
@@ -16587,7 +16589,8 @@
         "2007h19h-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2007h19h-fe-am-79: baseline, source answer and 64 seeded parameter sets",
         "2007h19h-fe-am-80: baseline, source answer and 64 seeded parameter sets",
-        "2007h19h-fe-am-11: baseline, source answer and 64 seeded parameter sets"
+        "2007h19h-fe-am-11: baseline, source answer and 64 seeded parameter sets",
+        "2007h19h-fe-am-33: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -19725,6 +19728,12 @@
         "2004-autumn-am"
       ],
       "count": 7
+    },
+    "tests/content/2007-spring-am/legacy-2007-spring-am-33.test.ts": {
+      "scopes": [
+        "2007-spring-am"
+      ],
+      "count": 2
     }
   }
 }

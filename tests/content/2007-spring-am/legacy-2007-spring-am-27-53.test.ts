@@ -24,7 +24,7 @@ const stem = (body: GeneratedBody) => {
 };
 const answer = (body: GeneratedBody) => choices(body)[body.correctIndex!];
 
-test('公式問27〜53のキー、選択肢、収録26問と問33保留を原資料と照合する', () => {
+test('公式問27〜53のキー、選択肢、本ファイル担当の原条件26問と問33の公式キーを原資料と照合する', () => {
   assert.deepEqual(series.map(rule => questionNumber(rule.source)), questionNumbers);
   assert.deepEqual(Object.keys(source).map(Number), questionNumbers);
   assert.equal(officialKeys.at(33 - 27), 'エ');
