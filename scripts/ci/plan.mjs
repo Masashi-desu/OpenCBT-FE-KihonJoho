@@ -299,7 +299,12 @@ export function createPlan({ forceFull = false, baseCommit, bookletScope = null,
     return { version: 2, commit, runId: process.env.GITHUB_RUN_ID ?? 'local', attempt: process.env.GITHUB_RUN_ATTEMPT ?? '1', workspaceKind, forceFullRequested: forceFull, bookletScope, combineParts, ...selected, baselineCommit: base.commit, baseSelection: base, inputsSHA256: sha(canonical(Object.entries(actual).sort(([a], [b]) => a.localeCompare(b)))), testFilesSHA256: sha(canonical(files.map(p => [p, sha(fs.readFileSync(p))]))), manifestSHA256: sha(canonical(entries)), parts: Object.keys(partSpecs), partSpecs, files, selectedFiles, expectedCount: Object.values(partSpecs).reduce((n, s) => n + s.expectedCount, 0), fullTestCount: Object.values(entries).reduce((n, e) => n + e.count, 0) };
 }
 export function partSpec(plan, part) { requireCI(plan.version === 2 && plan.parts.includes(part) && plan.partSpecs[part], 'unknown or unnecessary test part ' + part); return plan.partSpecs[part]; }
-export function testArguments(root, spec, witness) { return ['--import', 'tsx', '--test', '--test-reporter=' + path.resolve(root, 'scripts/ci/reporter.mjs'), '--test-reporter-destination=' + witness, '--test-reporter=spec', '--test-reporter-destination=stdout', ...spec.filters, ...spec.files]; }
+export function testArguments(root, spec, witness, runId) {
+    const concurrency = runId === 'local' ? ['--test-concurrency=1'] : [];
+    return ['--import', 'tsx', '--test', ...concurrency,
+        '--test-reporter=' + path.resolve(root, 'scripts/ci/reporter.mjs'), '--test-reporter-destination=' + witness,
+        '--test-reporter=spec', '--test-reporter-destination=stdout', ...spec.filters, ...spec.files];
+}
 export function assertSamePlan(plan) { const actual = createPlan({ forceFull: plan.forceFullRequested, baseCommit: plan.baselineCommit, bookletScope: plan.bookletScope, combineParts: plan.combineParts }); requireCI(canonical(actual) === canonical(plan), 'fresh checkout/plan/input equality'); return actual; }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
     const output = process.argv[2], baseArg = process.argv.find(a => a.startsWith('--base='));

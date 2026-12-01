@@ -16,7 +16,7 @@ test('every verification job installs the locked runtime before invoking depende
 });
 function plan(): any { return { version: 2, profile: 'full', scopes: ['2016-autumn-pm'], commit: 'fixed', runId: 'synthetic', attempt: '1', parts: ['common'], partSpecs: { common: { files: [file], expectedByFile: { [file]: 1 }, expectedNames: { [file]: [name] }, expectedCount: 1, filters: [] } }, files: [file], selectedFiles: [file], expectedCount: 1, fullTestCount: 1 }; }
 function events(f = file, n = name): any[] { return [{ type: 'test:pass', data: { file: path.join(root, f), name: n, nesting: 0, details: { type: 'test' } } }, { type: 'test:summary', data: { success: true, counts: { tests: 1, passed: 1, failed: 0, cancelled: 0, skipped: 0, todo: 0 } } }]; }
-function report(p = plan()): any { const es = events(), witness = path.join(root, 'output', 'synthetic-events.jsonl'); return { part: 'common', commit: p.commit, runId: p.runId, attempt: p.attempt, planSHA256: sha(canonical(p)), root, witness, argv: testArguments(root, p.partSpecs.common, witness), exitCode: 0, events: es, proof: validateEvents(p, 'common', es, 0) }; }
+function report(p = plan()): any { const es = events(), witness = path.join(root, 'output', 'synthetic-events.jsonl'); return { part: 'common', commit: p.commit, runId: p.runId, attempt: p.attempt, planSHA256: sha(canonical(p)), root, witness, argv: testArguments(root, p.partSpecs.common, witness, p.runId), exitCode: 0, events: es, proof: validateEvents(p, 'common', es, 0) }; }
 test('only an exact main push after and a nonzero complete ancestor before authorize a scoped comparison', () => {
     const commit = 'a'.repeat(40), before = 'b'.repeat(40), args = { commit, eventName: 'push', event: { ref: 'refs/heads/main', after: commit, before }, isAncestor: (a: string, b: string) => a === before && b === commit };
     assert.equal(trustedBase(args).trusted, true);
@@ -93,6 +93,14 @@ test('aggregation requires all distinct parts from the exact same plan, commit, 
 });
 test('aggregation recomputes raw event proofs and exact executable argv', () => {
     const p = plan(), r = report(p), forged = structuredClone(r);
+    const localPlan = { ...p, runId: 'local' };
+    const localReport = report(localPlan);
+    const limit = '--test-concurrency=1';
+    assert.deepEqual(localReport.argv.filter((arg: string) => arg !== limit), r.argv);
+    assert.equal(localReport.argv.filter((arg: string) => arg === limit).length, 1);
+    assert.equal(aggregate(localPlan, [localReport]).passed, 1);
+    assert.throws(() => aggregate(localPlan, [{ ...localReport, argv: r.argv }]));
+    assert.throws(() => aggregate(p, [{ ...r, argv: localReport.argv }]));
     forged.proof.passed = 9;
     assert.throws(() => aggregate(p, [forged]));
     const bad = structuredClone(r);

@@ -44,7 +44,7 @@ export function aggregate(plan, reports) {
         seen.add(report.part);
         requireCI(report.planSHA256 === sha(canonical(plan)) && report.commit === plan.commit && report.runId === plan.runId && report.attempt === plan.attempt, 'same plan/commit/run/attempt');
         const spec = partSpec(plan, report.part);
-        requireCI(typeof report.witness === 'string' && canonical(report.argv) === canonical(testArguments(report.root, spec, report.witness)), 'exact actual test argv without unplanned filters or hooks');
+        requireCI(typeof report.witness === 'string' && canonical(report.argv) === canonical(testArguments(report.root, spec, report.witness, plan.runId)), 'exact actual test argv without unplanned filters or hooks');
         const proof = validateEvents(plan, report.part, report.events, report.exitCode, report.root);
         requireCI(canonical(proof) === canonical(report.proof), 'independently recomputed result proof');
     }

@@ -11,7 +11,7 @@ export function runPart(plan, part, dir) {
     const spec = partSpec(plan, part);
     fs.mkdirSync(dir, { recursive: true });
     const witness = path.resolve(dir, 'events.jsonl');
-    const args = testArguments(process.cwd(), spec, witness);
+    const args = testArguments(process.cwd(), spec, witness, plan.runId);
     const started = Date.now(), child = spawnSync(process.execPath, args, { stdio: 'inherit' });
     // Preserve the actual execution even when a later evidence check rejects it.
     // This record alone is never a successful test/admission result.
