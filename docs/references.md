@@ -649,8 +649,12 @@ WARPに保存されたIPA公式の問題冊子と解答例を照合した。公�
 
 ### 第3段階 S3-041 2006年度秋期・旧午前
 
+初回収録と原冊子の査読記録
+
 - 国立国会図書館WARPの保存版で、IPAの[問題冊子](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_am_qs.pdf)と[解答例](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_am_ans.pdf)を照合した。公式の制限時間150分を保持し、確認済みの79問を原問番号のまま収録する。
 - 問32を保留した。各装置の稼働率は0.9だが同時停止の関係が未指定。停止が互いに素なら最少2台、独立なら3台、停止が重なる構成では4台でも同じ周辺稼働率を満たせる。
+
+- 問32では、教材が補った条件を解答前に表示する。並列装置が同時点で独立に稼働・停止し、切替の失敗を考えない。 原冊子p.16と公式解答「イ」の組合せを維持した。 [e-Handbook of Statistical Methods](https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm)
 
 ### 第3段階 S3-042 2006年度秋期・旧午後
 

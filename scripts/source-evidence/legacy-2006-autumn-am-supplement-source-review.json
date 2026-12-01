@@ -1,0 +1,44 @@
+{
+  "collectionId": "2006h18a-fe-am",
+  "taskId": "S3-041",
+  "checkedOn": "2026-12-02",
+  "status": "official_source_and_adaptation_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2006h18a-fe-am-qs",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_am_qs.pdf",
+    "sha256": "85d9a8dabcc6c416518a4efca51c102a0904df26d6a906c6d200f43646248f04"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2006h18a-fe-am-ans",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_am_ans.pdf",
+    "sha256": "0ba5d697cec314b0001017353485347f7dea6bc1ac7df10e9416f08082dc0f59"
+  },
+  "materialReview": {
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "classification": "official_adaptation",
+    "boundary": "公式問題と公式解答を照合し、原文にない仮定を教材側の補足として解答前に表示する。外部の規格・研究資料の図版や説明は転載しない。"
+  },
+  "questions": [
+    {
+      "number": 32,
+      "physicalAndPrintedPage": 16,
+      "officialKey": "イ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_am_qs.pdf#page=16",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_am_ans.pdf#page=1",
+      "originalBoundary": "各装置の稼働率は0.9だが同時停止の関係が未指定。停止が互いに素なら最少2台、独立なら3台、停止が重なる構成では4台でも同じ周辺稼働率を満たせる。",
+      "addedConditions": "並列装置が同時点で独立に稼働・停止し、切替の失敗を考えない。",
+      "independentCheck": "台数ごとの全停止確率を計算し、2台は閾値に届かず3台は達する。元の同時停止分布によって2台/4台にもなる。",
+      "references": [
+        {
+          "key": "nist-parallel",
+          "publisher": "NIST/SEMATECH",
+          "title": "e-Handbook of Statistical Methods",
+          "section": "8.1.8.3 Parallel model",
+          "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm",
+          "fact": "並列接続で少なくとも一台が動けば稼働する。独立性は教材で同時点の稼働状態に明示する。"
+        }
+      ],
+      "rightsBoundary": "数値・技術的事実と選択肢を用いて独立編集し、外部図版や規格文を転載しない。"
+    }
+  ]
+}

@@ -3,7 +3,7 @@
   "taskId": "S3-041",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -37,6 +37,7 @@
     29,
     30,
     31,
+    32,
     33,
     34,
     35,
@@ -86,37 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 32,
-      "reason": "各装置の稼働率は0.9だが同時停止の関係が未指定。停止が互いに素なら最少2台、独立なら3台、停止が重なる構成では4台でも同じ周辺稼働率を満たせる。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "85d9a8dabcc6c416518a4efca51c102a0904df26d6a906c6d200f43646248f04",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-041-2006-autumn-am/PREFLIGHT-REVIEW.json",
-      "sha256": "1a9bb2de0c4feb446627f5860d15212b4dd4bdecf740dcf8e1e98c81bc6f0974",
-      "byteLength": 7218
+      "path": "scripts/source-evidence/legacy-2006-autumn-am-supplement-source-review.json",
+      "sha256": "7fa760c4e663a74d08e4ed41c6e68fc4453f9e2a13bfb8161677cd84f04cab6d",
+      "byteLength": 2673
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-041-2006-autumn-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "67c9f3504129a3c55124abc0ac1c17db91f7f2237f5e77795088fa512acb4978",
-      "byteLength": 2999
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2006-autumn-am/independent.log",
+      "sha256": "606f7de95b93964d13620ee5f246b000b3f297f98a75486f11c91455b3760220",
+      "byteLength": 373
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-041/local.json",
-      "sha256": "87fb41967a4676258625399602b2f45f446f289d78c39045fa2da910ad9ff592",
-      "byteLength": 2273
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2006-autumn-am/local-app.json",
+      "sha256": "6cd207b1e8e6fb764a8136d831950856c65eea360ee8a5fb552f66daf072af53",
+      "byteLength": 421
     }
   },
   "questions": [
@@ -581,6 +575,21 @@
       },
       "testFiles": [
         "tests/content/2006-autumn-am/legacy-2006-autumn-am-27-53.test.ts",
+        "tests/content/2006-autumn-am/legacy-2006-autumn-am-integration.test.ts",
+        "tests/booklets/2006-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 32,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2006-autumn-am/legacy-2006-autumn-am-32.test.ts",
         "tests/content/2006-autumn-am/legacy-2006-autumn-am-integration.test.ts",
         "tests/booklets/2006-autumn-am/content-contract.test.ts"
       ]
@@ -1304,6 +1313,19 @@
         "tests/content/2006-autumn-am/legacy-2006-autumn-am-integration.test.ts",
         "tests/booklets/2006-autumn-am/content-contract.test.ts"
       ]
+    }
+  ],
+  "supplements": [
+    {
+      "previouslyHeld": [
+        32
+      ],
+      "includedNumbers": [
+        32
+      ],
+      "officialQuestionPaperSHA256": "85d9a8dabcc6c416518a4efca51c102a0904df26d6a906c6d200f43646248f04",
+      "candidateCatalogSHA256": "1e6c6b52ee0578ed0a7c9275d9eeaec1df982e9dde6c2d6ab5916832e6745f90",
+      "verificationDate": "2026-12-02"
     }
   ]
 }

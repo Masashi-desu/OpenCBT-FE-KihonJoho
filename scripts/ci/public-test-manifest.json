@@ -16829,6 +16829,7 @@
           "question-ipa-2006h18a-fe-am-3",
           "question-ipa-2006h18a-fe-am-30",
           "question-ipa-2006h18a-fe-am-31",
+          "question-ipa-2006h18a-fe-am-32",
           "question-ipa-2006h18a-fe-am-33",
           "question-ipa-2006h18a-fe-am-34",
           "question-ipa-2006h18a-fe-am-35",
@@ -16910,6 +16911,7 @@
           "template-source-2006h18a-fe-am-3",
           "template-source-2006h18a-fe-am-30",
           "template-source-2006h18a-fe-am-31",
+          "template-source-2006h18a-fe-am-32",
           "template-source-2006h18a-fe-am-33",
           "template-source-2006h18a-fe-am-34",
           "template-source-2006h18a-fe-am-35",
@@ -16971,7 +16973,7 @@
         ]
       },
       "diagnostics": [
-        "2006-autumn-am: 79 domains, 316 valid inputs, 1580 initial draws, 316 draws with complete prior history; current-format domains retain all five paths."
+        "2006-autumn-am: 80 domains, 320 valid inputs, 1600 initial draws, 320 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2006-autumn-am/bookmarks.test.ts": {
@@ -16997,7 +16999,7 @@
       ]
     },
     "tests/booklets/2006-autumn-am/content-contract.test.ts": {
-      "count": 79,
+      "count": 80,
       "scopes": [
         "2006-autumn-am"
       ],
@@ -17080,7 +17082,8 @@
         "2006h18a-fe-am-77: baseline, source answer and 64 seeded parameter sets",
         "2006h18a-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2006h18a-fe-am-79: baseline, source answer and 64 seeded parameter sets",
-        "2006h18a-fe-am-80: baseline, source answer and 64 seeded parameter sets"
+        "2006h18a-fe-am-80: baseline, source answer and 64 seeded parameter sets",
+        "2006h18a-fe-am-32: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -19732,6 +19735,12 @@
     "tests/content/2007-spring-am/legacy-2007-spring-am-33.test.ts": {
       "scopes": [
         "2007-spring-am"
+      ],
+      "count": 2
+    },
+    "tests/content/2006-autumn-am/legacy-2006-autumn-am-32.test.ts": {
+      "scopes": [
+        "2006-autumn-am"
       ],
       "count": 2
     }

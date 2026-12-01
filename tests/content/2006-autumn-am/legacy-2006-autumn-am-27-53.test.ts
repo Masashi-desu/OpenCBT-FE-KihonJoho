@@ -26,7 +26,7 @@ function drawn(number:number,condition:number) {
   return {b,profile,values,markup:renderToStaticMarkup(createElement(renderer.component,{values,caption:b.caption}))};
 }
 
-test('問27〜53の公式キー26件と保留問32を追跡し、各問で本文または図が4通りに変わる', () => {
+test('問27〜53の公式キー26件と補足前の問32を追跡し、各問で本文または図が4通りに変わる', () => {
   const official='ウウウエウイウアイウウウエエアイウアアアエエウアアアア';
   const numbers=Array.from({length:27},(_,i)=>i+27).filter(n=>n!==32);
   assert.deepEqual(definitions.map(d=>Number(d.source.split('-').at(-1))),numbers);
@@ -105,7 +105,7 @@ test('問27・33は挿入時刻の追跡と厳密な比によって全候補を�
   }
 });
 
-test('保留の問32は原条件が同じでも最少2台・3台・4台の構成を全状態列挙できる',()=>{
+test('問32の原冊子は原条件が同じでも最少2台・3台・4台の構成を全状態列挙できる',()=>{
   const countBits=(mask:number)=>[0,1,2,3].filter(bit=>mask&(1<<bit)).length;
   const populations=[
     [60000,10000,10000,0,10000,0,0,0,10000,0,0,0,0,0,0,0],
