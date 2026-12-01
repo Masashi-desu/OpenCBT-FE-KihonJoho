@@ -92,6 +92,21 @@ test('verification-only changes run verification tests and preserve full-invento
   };
   const selected = classify(f)!; assert.deepEqual(selected.features, ['verification']);
   assert.deepEqual(Object.values(makeParts(Object.keys(entries), entries, [], false, selected)).flatMap(p => p.files), [verify]);
+  const before = { scripts: { 'test:ui': 'tsx --test tests/a.test.ts tests/b.test.ts', build: 'vite build' } };
+  const executable = 'tsx --test --test-concurrency=1 tests/a.test.ts tests/b.test.ts';
+  const readBefore = () => Buffer.from(JSON.stringify(before));
+  const localUi = fixture();
+  const scoped = (command: string, build = before.scripts.build) => {
+    localUi.files = { 'package.json': JSON.stringify({ scripts: { 'test:ui': command, build } }) };
+    return classify(localUi, { readBefore });
+  };
+  assert.deepEqual(scoped(executable)?.features, ['verification']);
+  assert.equal(scoped(executable.replace(' tests/b.test.ts', '')), null);
+  assert.equal(scoped(executable.replace('=1', '=2')), null);
+  assert.equal(scoped(executable + ' --test-name-pattern=x'), null);
+  assert.equal(scoped(executable, 'vite build --mode preview'), null);
+  localUi.after.records.questions[0].correctAnswer.choiceId = 'two';
+  assert.equal(scoped(executable), null);
   f.after.records.questions[0].correctAnswer.choiceId = 'two';
   assert.equal(classify(f), null);
 });

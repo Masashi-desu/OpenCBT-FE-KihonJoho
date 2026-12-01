@@ -96,6 +96,9 @@ test('aggregation recomputes raw event proofs and exact executable argv', () => 
     const localPlan = { ...p, runId: 'local' };
     const localReport = report(localPlan);
     const limit = '--test-concurrency=1';
+    const uiArgs: string[] = JSON.parse(fs.readFileSync('package.json', 'utf8')).scripts['test:ui'].split(' ');
+    assert.deepEqual(uiArgs.slice(0, 3), ['tsx', '--test', limit]);
+    assert(uiArgs.slice(3).length > 0 && uiArgs.slice(3).every(arg => /^tests\/.+\.test\.tsx?$/.test(arg)));
     assert.deepEqual(localReport.argv.filter((arg: string) => arg !== limit), r.argv);
     assert.equal(localReport.argv.filter((arg: string) => arg === limit).length, 1);
     assert.equal(aggregate(localPlan, [localReport]).passed, 1);

@@ -34,6 +34,16 @@ export function validFeatureTest(entry) {
         entry.features.every(f => FEATURE_IDS.includes(f)) && new Set(entry.features).size === entry.features.length &&
         (entry.runtime === undefined || entry.runtime === 'chromium' && entry.features.filter(f => Object.hasOwn(BROWSER_FEATURE_PARTS, f)).length === 1);
 }
+// The manual UI check uses the same six (or otherwise unchanged) test files.
+// A changed file list, hook, dependency or other script still needs its own ownership proof.
+function onlySerializesUiTests(beforeBytes, afterBytes) {
+    const before = json(beforeBytes), after = json(afterBytes);
+    const command = before?.scripts?.['test:ui'];
+    if (typeof command !== 'string' || !/^tsx --test(?: tests\/[\w./-]+\.test\.tsx?)+$/.test(command))
+        return false;
+    const expected = command.replace('tsx --test ', 'tsx --test --test-concurrency=1 ');
+    return equal({ ...before, scripts: { ...before.scripts, 'test:ui': expected } }, after);
+}
 function packagesUnchangedExceptBrowser(beforeBytes, afterBytes, lock = false) {
     const a = json(beforeBytes), b = json(afterBytes); check(a && b);
     if (!lock) {
@@ -112,6 +122,9 @@ export function classifyFeatureChanges(args) {
                     before.replace(logLabel, '$1') === after.replace(logLabel, '$1')) {
                     features.add('verification'); continue;
                 }
+            }
+            if (file === 'package.json' && onlySerializesUiTests(readBefore(file), readAfter(file))) {
+                features.add('verification'); continue;
             }
             if (file === 'package.json' || file === 'package-lock.json') {
                 packagesUnchangedExceptBrowser(readBefore(file), readAfter(file), file.endsWith('lock.json'));
