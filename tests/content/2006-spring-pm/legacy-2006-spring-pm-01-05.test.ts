@@ -11,7 +11,7 @@ import { legacy2006SpringPm0105Figures as figures } from '../../../src/core/gene
 import { legacy2006SpringPm0105FigureRenderers as renderers } from '../../../src/ui/Legacy2006SpringPm0105Figures';
 import { spring2006Pm01To05Specs as specs } from '../../../scripts/legacy-2006-spring-pm-01-05-specs';
 
-const [query, otp, campaign] = definitions;
+const [query, otp, campaign] = specs.map(spec => spec.definition);
 const variants = [0, 1, 2, 3];
 const symbols = 'アイウエオカキクケコ';
 type Part = NonNullable<GeneratedBody['answerParts']>[number];
@@ -74,7 +74,7 @@ test('原紙と解答例のページ境界・元の解答群・チェックリ�
 
 test('全入力域で候補数・順序制約・解答欄が成立し，正答参照と本文の変化を再現する', () => {
   const expectedBankLengths = [[6,6,2,4],[7,7,7],[7,7,9,9,4,4]];
-  definitions.forEach((definition, index) => {
+  specs.map(spec => spec.definition).forEach((definition, index) => {
     const different = new Set<string>();
     for (const variant of variants) {
       const body = definition.build([variant]);
@@ -245,7 +245,7 @@ test('問5の前処理・終了条件を全択査読し，テストデータの�
 });
 
 test('図の再生成は台帳と一対一に対応し，タイトルと読み上げ説明をSVG内へ出す', () => {
-  assert.equal(figures.length, 5);
+  assert.equal(figures.length, 8);
   assert.deepEqual(renderers.map(renderer => renderer.profile).sort(), figures.map(figure => figure.profile).sort());
   for (const definition of definitions) for (const variant of variants) {
     const body = definition.build([variant]);

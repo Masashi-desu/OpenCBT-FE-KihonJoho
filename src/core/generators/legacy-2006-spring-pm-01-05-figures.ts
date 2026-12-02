@@ -1,9 +1,14 @@
+import { clusterDescription } from './legacy-2006-spring-pm-4-model';
+import { networkConditions, networkDescription } from './legacy-2006-spring-pm-3-model';
 import type { BookletFigureDefinition } from '../booklet-figure-extension-contract';
 import { figure } from './definition';
 import { selectCase } from './legacy-2006-spring-pm-01-05-shared';
 import { customerColumns, salesColumns } from './legacy-2006-spring-pm-01-05-models';
 
 export const profiles = {
+  'cluster-example': 'legacy-2006-spring-pm-4-cluster-example',
+  'network-initial': 'legacy-2006-spring-pm-3-network-initial',
+  'network-additions': 'legacy-2006-spring-pm-3-network-additions',
   'otp-system': 'legacy-2006-spring-pm-2-otp-system',
   'otp-flow': 'legacy-2006-spring-pm-2-otp-flow',
   'file-layout': 'legacy-2006-spring-pm-5-file-layout',
@@ -13,6 +18,9 @@ export const profiles = {
 export type FigureKind = keyof typeof profiles;
 
 const models: Record<FigureKind, { count: number; alt: (index: number) => string }> = {
+  'cluster-example': { count:4, alt:clusterDescription },
+  'network-initial': { count: 4, alt: i => networkDescription(networkConditions[i], false) },
+  'network-additions': { count: 4, alt: i => networkDescription(networkConditions[i], true) },
   'otp-system': { count: 1, alt: () =>
     '使い捨てパスワード生成装置、利用者、クライアントPC、ネットワーク、サーバを左から並べる。利用者から装置とPCへの矢印は入力、装置とPCから利用者への矢印は表示。クライアントPCとサーバをネットワークで結ぶ。' },
   'otp-flow': { count: 1, alt: () =>

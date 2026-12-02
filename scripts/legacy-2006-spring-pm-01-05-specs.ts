@@ -14,8 +14,9 @@ const source = [
     keywords: ['プログラム設計', '中間ファイル', '突合せ処理', '前処理', '昇順', 'モジュール構造図'] },
 ];
 
-export const spring2006Pm01To05Specs: Stage3AfternoonQuestionSpec[] = definitions.map((definition, i) => {
-  const { number, first, pages, topics, keywords } = source[i];
+export const spring2006Pm01To05Specs: Stage3AfternoonQuestionSpec[] = source.map(({number, first, pages, topics, keywords}) => {
+  const definition = definitions.find(item => item.source === '2006h18h-fe-pm-' + number);
+  if (!definition) throw Error('SOURCE_FORMAT');
   const blocks = pages(0), originalPageAlt = pageAlt(blocks, first);
   if (number === 1) originalPageAlt[first] = '次の問1から問5までの5問については，全問解答してください。\n' + originalPageAlt[first];
   return { number, title: definition.title, definition, pages: blocks.map((_, i) => first + i), original: definition.build([...definition.reference]),

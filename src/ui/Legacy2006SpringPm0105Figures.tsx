@@ -1,3 +1,5 @@
+import { clusterExample } from '../core/generators/legacy-2006-spring-pm-4-model';
+import { networkConditions } from '../core/generators/legacy-2006-spring-pm-3-model';
 import { useId, type ReactNode } from 'react';
 import type { BookletFigureProps, BookletFigureRenderer } from './booklet-figure-renderer-contract';
 import { legacy2006SpringPm0105Figures, profiles, type FigureKind } from '../core/generators/legacy-2006-spring-pm-01-05-figures';
@@ -117,7 +119,65 @@ function ModuleTree(props: BookletFigureProps) {
   </Drawing>;
 }
 
+function NetworkRow({ index, method }: { index: number; method: number }) {
+  const { ab, slow, fast, added, slowUp, fastUp } = networkConditions[index];
+  const placement = ['', 'AとBの間に追加', 'BとCの間に追加', 'AとCを直結'][method];
+  return <g>
+    {placement && <Label x={15} y={18} start>{'（' + method + '）' + placement}</Label>}
+    <path d="M65 82H285 M315 77Q435 12 550 77 M315 87Q435 150 550 87"/>
+    <Label x={173} y={68}>{'0.9 ・ ' + ab + ' Mbps'}</Label>
+    <Label x={431} y={39}>{slowUp/10 + ' ・ ' + slow + ' Mbps'}</Label>
+    <Label x={431} y={102}>{fastUp/10 + ' ・ ' + fast + ' Mbps'}</Label>
+    {['A', 'B', 'C'].map((name,i) => <g key={name}><circle cx={[49,300,566][i]} cy="82" r="16"/>
+      <Label x={[49,300,566][i]} y={87}>{name}</Label></g>)}
+    {method > 0 && <>
+      <path strokeDasharray="7 4" d={['', 'M64 87 Q176 158 285 88',
+        'M315 90 Q429 204 551 90', 'M61 93 Q299 220 554 93'][method]}/>
+      <Label x={[0,170,432,300][method]} y={method === 1 ? 141 : 166}>{'追加　0.9 ・ '+ added + ' Mbps'}</Label>
+    </>}
+  </g>;
+}
+function InitialNetwork(props: BookletFigureProps) {
+  return <Drawing {...props} kind="network-initial" width={625} height={155}>
+    <NetworkRow index={props.values[0]} method={0}/>
+    <Label x={20} y={148} start>回線の表示は稼働率・通信速度</Label>
+  </Drawing>;
+}
+function ProposedNetworks(props: BookletFigureProps) {
+  return <Drawing {...props} kind="network-additions" width={625} height={550}>
+    {[1,2,3].map((method,i) => <g key={method} transform={'translate(0,' + (i * 181) + ')'}>
+      <NetworkRow index={props.values[0]} method={method}/>
+    </g>)}
+  </Drawing>;
+}
+
+function ClusterTables(props: BookletFigureProps) {
+  const { lengths, chains, fat }=clusterExample(props.values[0]);
+  const names=['AAA','（空文字列）','BBB','CCC','（空文字列）'];
+  const dates=['2006-01-04 10:01','2006-01-05 14:21','2006-01-05 20:45'];
+  return <Drawing {...props} kind="cluster-example" width={770} height={340}>
+    <Label x={12} y={24} start>FCT</Label><Label x={680} y={24} start>FAT</Label>
+    <rect x="20" y="34" width="540" height="189"/>
+    {[125,295,408].map(x=><path key={x} d={'M'+x+' 34V223'}/>)}
+    {[61,88,115,142,169,196].map(y=><path key={y} d={'M20 '+y+'H560'}/>)}
+    {['ファイル名','作成日時','大きさ','先頭クラスタ'].map((title,i)=><Label key={title} x={[71,210,351,483][i]} y={53}>{title}</Label>)}
+    {names.map((name,row)=>{
+      const file=[0,-1,1,2,-1][row],y=81+row*27;
+      return <g key={row}><Label x={10} y={y}>{row+1}</Label><Label x={73} y={y}>{name}</Label>
+        {file>=0&&<><Label x={209} y={y}>{dates[file]}</Label><Label x={352} y={y}>{lengths[file]}</Label>
+          <Label x={482} y={y}>{chains[file][0]}</Label><Arrow d={'M503 '+(y-4)+' L676 '+(53+(chains[file][0]-1)*30)}/></>}
+      </g>;
+    })}
+    <Label x={276} y={216}>…</Label><rect x="700" y="34" width="52" height="270"/>
+    {fat.map((value,i)=><g key={i}><path d={'M700 '+(64+i*30)+'H752'}/><Label x={685} y={56+i*30}>{i+1}</Label>
+      <Label x={726} y={56+i*30}>{value}</Label></g>)}<Label x={725} y={294}>…</Label>
+  </Drawing>;
+}
+
 export const legacy2006SpringPm0105FigureRenderers: readonly BookletFigureRenderer[] = [
+  { profile: profiles['cluster-example'], component: ClusterTables },
+  { profile: profiles['network-initial'], component: InitialNetwork },
+  { profile: profiles['network-additions'], component: ProposedNetworks },
   { profile: profiles['otp-system'], component: OtpSystem },
   { profile: profiles['otp-flow'], component: OtpFlow },
   { profile: profiles['file-layout'], component: FileLayout },
