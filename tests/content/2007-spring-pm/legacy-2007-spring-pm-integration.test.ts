@@ -1,4 +1,3 @@
-import { expectedPublishedQuestionCount } from '../../helpers/published-source-scope';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
@@ -6,6 +5,8 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { readDistributionBundle } from '../../../scripts/distribution-files';
 import review from '../../../scripts/source-evidence/legacy-2007-spring-pm-source-review.json';
+import release from '../../../scripts/source-evidence/legacy-2007-spring-pm-release-review.json';
+import { expectedPublishedQuestionCount } from '../../helpers/published-source-scope';
 import { displayedAnswerParts } from '../../../src/core/answers';
 import { bookmarkSource, bookmarkTemplate } from '../../../src/core/bookmarks';
 import { bindQuestion, checkParameters } from '../../../src/core/generation';
@@ -23,7 +24,7 @@ import { Content } from '../../../src/ui/Content';
 const bundle = readDistributionBundle();
 const collection = review.collectionId;
 const setId = 'set-annual-2007-spring-pm';
-const held = review.held.map((row: { number: number }) => row.number);
+const held = release.held.map((row: { number: number }) => row.number);
 const published = review.questions.filter(row => !held.includes(row.number));
 const totalFields = published.reduce((count, row) => count + row.answerSlots, 0);
 const totalMarks = published.reduce((count, row) => count + row.selectionMarks, 0);
@@ -54,13 +55,13 @@ function correctParts(question: Question) {
   return Object.fromEntries(answers);
 }
 
-test('S3-040 keeps the 13 official majors, matches the 63 official and 58 admitted answer fields and binds each admitted generator', () => {
+test('S3-040 keeps the 13 official majors, matches the 63 official and admitted answer fields and binds each admitted generator', () => {
   assert.deepEqual(review.questions.map(row => row.number), Array.from({ length: 13 }, (_, index) => index + 1));
   assert.equal(review.questions.reduce((count, row) => count + row.answerSlots, 0), 63);
   assert.equal(review.questions.reduce((count, row) => count + row.selectionMarks, 0), 65);
-  assert.deepEqual(held, [10]);
-  assert.equal(totalFields, 58);
-  assert.equal(totalMarks, 60);
+  assert.deepEqual(held, []);
+  assert.equal(totalFields, 63);
+  assert.equal(totalMarks, 65);
   for (const number of held) {
     assert(!bundle.questions.some(row => row.id === ref(number).questionId));
     assert(!bundle.templates.some(row => row.id === `template-source-${collection}-${number}`));
@@ -70,9 +71,10 @@ test('S3-040 keeps the 13 official majors, matches the 63 official and 58 admitt
   assert(mix && mix.generationBindings.length === published.length);
   for (const [index, row] of published.entries()) {
     const question = original(row.number);
-    assert.equal(question.origin.kind, 'official_reprint');
-    assert.equal(question.origin.isModified, false);
-    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), row.pages);
+    assert.equal(question.origin.kind, row.number === 10 ? 'official_adaptation' : 'official_reprint');
+    assert.equal(question.origin.isModified, row.number === 10);
+    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), row.number === 10 ? [row.pages[0]] : row.pages);
+    if (row.number === 10) assert.deepEqual(question.prompt.attribution.sourceRefs.map(source => source.locator.page), row.pages);
     assert(question.origin.sourceRefs.every(source => source.locator.year === 2007
       && source.locator.period === '春期' && source.locator.timeSlot === '午後'));
     assert.equal(question.correctAnswer.attribution.sourceRefs[0].locator.page, 1);
@@ -165,7 +167,7 @@ test('S3-040 shows IPA and WARP credit while retaining the collection and search
   }
 });
 
-test('S3-040 grades and resumes all 58 answer fields in both practice sources', async () => {
+test('S3-040 grades and resumes all 63 answer fields in both practice sources', async () => {
   for (const kind of ['annual', 'mix'] as const) {
     const config = selection(kind);
     const prepared = selectQuestions(bundle, config, items => items);
@@ -210,18 +212,18 @@ test('S3-040 uses radio groups or the official two-choice checklist and preserve
   }
 });
 
-test('S3-040 uses all 12 admitted two-language choices, seven issued majors and the official 150 minutes', async () => {
+test('S3-040 uses all 16 two-language choices, seven issued majors and the official 150 minutes', async () => {
   const required = [1, 2, 3, 4, 5];
   for (const kind of ['annual', 'mix'] as const) {
     const timed = selection(kind, 'practice');
-    for (const first of [6, 7, 8, 9]) for (const second of [11, 12, 13]) {
+    for (const first of [6, 7, 8, 9]) for (const second of [10, 11, 12, 13]) {
       const expected = [...required, first, second];
       const config = { ...timed, selectedQuestionRefs: [...expected].reverse().map(ref) };
       const prepared = selectQuestions(bundle, config, items => items);
       assert.deepEqual(prepared.questions.map(question => Number(question.origin.sourceRefs[0].locator.questionNumber)), expected);
       assert.equal(prepared.exam.timeLimitSeconds, 9000);
     }
-    for (const invalid of [[1,2,3,4,6,7,10], [1,2,3,4,5,7,8], [1,2,3,4,5,11,12], [1,2,3,4,5,7], [1,2,3,4,5,7,11,12], [1,2,3,4,5,6,10]]) {
+    for (const invalid of [[1,2,3,4,6,7,10], [1,2,3,4,5,7,8], [1,2,3,4,5,11,12], [1,2,3,4,5,7], [1,2,3,4,5,7,11,12], [1,2,3,4,5,6,6]]) {
       assert.throws(() => selectQuestions(bundle, { ...timed, selectedQuestionRefs: invalid.map(ref) }), { code: 'QUESTION_SELECTION' });
     }
     const config = { ...timed, selectedQuestionRefs: [...required, 7, 13].map(ref) };

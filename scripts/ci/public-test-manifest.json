@@ -16716,6 +16716,7 @@
       "coverage": {
         "sourceIds": [
           "question-ipa-2007h19h-fe-pm-1",
+          "question-ipa-2007h19h-fe-pm-10",
           "question-ipa-2007h19h-fe-pm-11",
           "question-ipa-2007h19h-fe-pm-12",
           "question-ipa-2007h19h-fe-pm-13",
@@ -16730,6 +16731,7 @@
         ],
         "smallIds": [
           "template-source-2007h19h-fe-pm-1",
+          "template-source-2007h19h-fe-pm-10",
           "template-source-2007h19h-fe-pm-11",
           "template-source-2007h19h-fe-pm-12",
           "template-source-2007h19h-fe-pm-13",
@@ -16748,8 +16750,8 @@
         ]
       },
       "diagnostics": [
-        "2007-spring-pm: 12 domains, 48 valid inputs, 144 initial draws, 48 draws with complete prior history; current-format domains retain all five paths.",
-        "2007-spring-pm: old afternoon: 12 domains, all 48 finite inputs, 144 initial draws on three applicable explicit routes, 48 history draws; all12 booklet selections separately retained."
+        "2007-spring-pm: 13 domains, 52 valid inputs, 156 initial draws, 52 draws with complete prior history; current-format domains retain all five paths.",
+        "2007-spring-pm: old afternoon: 13 domains, all 52 finite inputs, 156 initial draws on three applicable explicit routes, 52 history draws; all16 booklet selections separately retained."
       ]
     },
     "tests/booklets/2007-spring-pm/bookmarks.test.ts": {
@@ -19847,6 +19849,12 @@
         "2009-spring-pm"
       ],
       "count": 3
+    },
+    "tests/content/2007-spring-pm/legacy-2007-spring-pm-10.test.ts": {
+      "count": 2,
+      "scopes": [
+        "2007-spring-pm"
+      ]
     }
   }
 }

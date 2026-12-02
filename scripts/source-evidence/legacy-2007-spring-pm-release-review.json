@@ -3,7 +3,7 @@
   "taskId": "S3-040",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 13,
   "includedNumbers": [
     1,
@@ -15,41 +15,35 @@
     7,
     8,
     9,
+    10,
     11,
     12,
     13
   ],
-  "held": [
-    {
-      "number": 10,
-      "status": "original_answer_ambiguous",
-      "reason": "原冊子p.35のprintf文の末尾の閉じ括弧とセミコロンを紙面で確認できない。問題の選択肢は該当箇所を補わない。別のIPA保存時点、別の転製版、公式解答・採点講評にも補足を確認できず、原資料のプログラムが成立する根拠が得られるまで保留する。",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "9f51d5c3ecb40bf753b9b048faa88c5e8d33e34de7d58efb66f6905d72baf3e4",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-040-2007-spring-pm/ROOT-SOURCE-ACCEPTANCE.json",
-      "sha256": "d4b9c1302c518c59785ecadf71540beae19f06cf1820267a4ab4941a016137ac",
-      "byteLength": 3642
+      "path": "output/verification/2007-spring-pm10/rootSourceReview.json",
+      "sha256": "b55ce192d225ab473c55291c906c562edb6972e94b79cc97b91c067805704b93",
+      "byteLength": 818
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-040-2007-spring-pm/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "8e22c155354a90c69ba1d082a1e014e9dc1f45ec216b2ac83818f45d7e0711db",
-      "byteLength": 2986
+      "path": "output/verification/2007-spring-pm10/independent.json",
+      "sha256": "a045686a272a3b3e91e6c68a2358eed6d9f9882318f07ec033f5c82713be08bc",
+      "byteLength": 1423
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-040/local.json",
-      "sha256": "b1d687757fc0bb350f9807d346386cae53d4e21f4ba7464537a166d8e2620ac5",
-      "byteLength": 3103
+      "path": "output/verification/2007-spring-pm10-release/normalApp.json",
+      "sha256": "6e5f5c430fb33ae28a47bedc5d5b4ec7cb4b263d7fc570dcea9d1939bf32f422",
+      "byteLength": 93546
     }
   },
   "questions": [
@@ -189,6 +183,23 @@
       ]
     },
     {
+      "number": 10,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2007-spring-pm-10-source-review.json",
+      "testFiles": [
+        "tests/content/2007-spring-pm/legacy-2007-spring-pm-10.test.ts",
+        "tests/content/2007-spring-pm/legacy-2007-spring-pm-integration.test.ts",
+        "tests/booklets/2007-spring-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 11,
       "checks": {
         "transcription": "pass",
@@ -233,5 +244,11 @@
         "tests/booklets/2007-spring-pm/random-bindings.test.ts"
       ]
     }
-  ]
+  ],
+  "supplement": {
+    "question": 10,
+    "reviewedSource": "scripts/source-evidence/legacy-2007-spring-pm-10-source-review.json",
+    "initialSourceAndNormalAppChecksCover": "初回の画像版12大問",
+    "verification": "独立C17検算2件を含む冊子35件、年度別・ミックスの出題、出典、検索、保存再開・採点、13大問・63欄・65選択、390px表示及び本体／文書ビルドを確認。公開CIと配信はコミット後の記録で追跡する。"
+  }
 }
