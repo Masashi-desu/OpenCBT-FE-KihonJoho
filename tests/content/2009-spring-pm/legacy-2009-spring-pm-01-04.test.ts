@@ -43,8 +43,10 @@ test('問1・3・4の公式14欄、原資料9頁、12条件と184候補を照合
   assert.match(specs[2].originalPageAlt[17], /解答群の中から二つ選べ/);
   for (const spec of specs) for (const page of spec.pages) assert(spec.originalPageAlt[page].length > 100);
   let count = 0;
-  for (const [i, definition] of definitions.entries()) {
-    const facts = official.questions[i], bodies = cases(facts.number), original = bodies[0];
+  for (const facts of official.questions) {
+    const definition = definitions.find(row => row.source === official.collection + '-' + facts.number);
+    assert(definition);
+    const bodies = cases(facts.number), original = bodies[0];
     assert.equal(definition.source, official.collection + '-' + facts.number);
     assert.equal(definition.version, '3.2.0');
     assert.deepEqual(definition.reference, [0]);

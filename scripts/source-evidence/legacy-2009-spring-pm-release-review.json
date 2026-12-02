@@ -3,10 +3,11 @@
   "taskId": "S3-032",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 13,
   "includedNumbers": [
     1,
+    2,
     3,
     4,
     5,
@@ -19,14 +20,7 @@
     12,
     13
   ],
-  "held": [
-    {
-      "number": 2,
-      "reason": "JIS X 0129-1:2003の品質特性・定義・副特性の表を原問題に含む。第三者規格の公開・改変条件を確認できるまで、問2の原画像・転記・生成器を保留。",
-      "status": "material_conditions_unconfirmed",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "0edfc6a691e627cf3fa90608e162931180a422f5b72674a713c4aa87c6317f83",
   "questions": [
     {
@@ -40,6 +34,21 @@
       },
       "testFiles": [
         "tests/content/2009-spring-pm/legacy-2009-spring-pm-01-04.test.ts",
+        "tests/content/2009-spring-pm/legacy-2009-spring-pm-integration.test.ts",
+        "tests/booklets/2009-spring-pm/random-bindings.test.ts"
+      ]
+    },
+    {
+      "number": 2,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2009-spring-pm/legacy-2009-spring-pm-2.test.ts",
         "tests/content/2009-spring-pm/legacy-2009-spring-pm-integration.test.ts",
         "tests/booklets/2009-spring-pm/random-bindings.test.ts"
       ]
@@ -213,25 +222,25 @@
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-032-2009-spring-pm/ROOT-SOURCE-ACCEPTANCE.json",
-      "sha256": "e8f343ed8ed829652022d9f1e755d808d8cec081db73181a56b68f0ad24e0e76",
-      "byteLength": 2669
+      "path": "output/verification/2009-spring-pm2/rootSourceReview.json",
+      "sha256": "9f4154eace213b45899f7968abc9a6ae2559910ce8fed549e3a33955dd6121a6",
+      "byteLength": 874
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-032-2009-spring-pm/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "535c9fee3071d298e2590b6f3af99a929f71272d0030dce0aaf2294fde707acf",
-      "byteLength": 3209
+      "path": "output/verification/2009-spring-pm2/independent.json",
+      "sha256": "71678b16c5caee7646866fa25ff360aad43d575e525dee150bfe918e4c8e8b95",
+      "byteLength": 892
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-032/local.json",
-      "sha256": "e98b2f1357abcc678be5a3d970347837b21267dfd6d87d1626f5f162af89ba75",
-      "byteLength": 3105
+      "path": "output/verification/2009-spring-pm2-release/normalApp.json",
+      "sha256": "29bf196f2c6e59b2ad79e649501765585d4fb4cd253601ba54d9f6ff90ce3b80",
+      "byteLength": 16414
     }
   }
 }

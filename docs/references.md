@@ -587,9 +587,9 @@ Stage2の第5冊として全13大問の原問題・基準問題・生成器を�
 
 ### 第3段階 S3-032 2009年度春期・旧午後
 
-2009年4月19日実施。公式13大問のうち、問2を保留して12大問を収録する。時間付き練習は150分。問1〜7の掲載済み6大問から5大問、必須の問8、問9〜13から1大問を選ぶ。問4の設問2は5候補から2つを選ぶ一つの採点欄として扱う。 [IPAの問題冊子・解答例・採点講評](https://www.ipa.go.jp/shiken/mondai-kaiotu/2009h21.html) [当時の配点割合](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/topic_20081216_haiten.pdf)
+2009年4月19日実施。公式13大問すべてを収録する。時間付き練習は150分。問1〜7から5大問、必須の問8、問9〜13から1大問を選ぶ。問4の設問2は5候補から2つを選ぶ一つの採点欄として扱う。 [IPAの問題冊子・解答例・採点講評](https://www.ipa.go.jp/shiken/mondai-kaiotu/2009h21.html) [当時の配点割合](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/topic_20081216_haiten.pdf)
 
-問2のp.9〜11はJIS X 0129-1:2003の品質特性表を含むため、利用条件を確認する。p.10の空欄bでは、関数の戻り値が引数だけに依存することが示される。呼出しに副作用がある場合の等価性は保証されない。原問番号と保留理由を台帳に記録する。 [日本規格協会の規格情報](https://webdesk.jsa.or.jp/books/W11M0090/?bunsyo_id=JIS+X+0129-1%3A2003) [日本産業標準調査会の規格利用案内](https://www.jisc.go.jp/qa/a2-1.html)
+問2は冊子p.9〜11に基づく改変版。表1には、当時の六つの品質特性を販売・出荷の業務で確認する独自の事例を掲載する。空欄bは、外側のループごとに値が決まる関数を内側のループの前で一度だけ呼ぶ最適化である。改変版には、配列の大きさと関数の副作用に関する前提を明記した。 [IPAの採点講評・問2](https://www.ipa.go.jp/shiken/mondai-kaiotu/ug65p90000009bhl-att/2009h21h_fe_pm_cmnt.pdf#page=1) [日本規格協会の規格情報](https://webdesk.jsa.or.jp/books/W11M0090/?bunsyo_id=JIS+X+0129-1%3A2003) [日本産業標準調査会の規格利用案内](https://www.jisc.go.jp/qa/a2-1.html)
 
 共通疑似言語p.3〜4、E-R図p.5、Java APIの説明p.58、CASL II p.59〜64、表計算p.65〜67を使用する。p.61はFRの注記までを抜粋し、JIS X 0201に基づく文字の符号表と関連説明を配布範囲から除く。Javaの説明はIPA冊子のメソッド名・引数・複写時の挙動を掲載する。 [IPAの過去問題利用条件](https://www.ipa.go.jp/shiken/faq.html)
 

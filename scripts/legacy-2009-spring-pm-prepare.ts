@@ -47,8 +47,9 @@ assert.deepEqual(materials.materials.filter(row => row.crop).map(row => [row.pag
 
 const declaration = inventory.collections.find(row => row.collectionId === evidence.collectionId);
 assert(declaration, 'declare the independent release inventory');
-assert.deepEqual(declaration.excluded, evidence.held, 'held numbers and source-review reasons');
-const held = new Set(declaration.excluded.map(row => row.number));
+// The initial scan-based edition excludes Q2. Its later textual edition has a separate review.
+assert.deepEqual(declaration.excluded, evidence.held.filter(row => row.number !== 2), 'the textual supplement accounts for Q2');
+const held = new Set(evidence.held.map(row => row.number));
 const specs = [...spring2009Pm01To04Specs, ...spring2009Pm05To08Specs, ...spring2009Pm09To13Specs]
   .filter(spec => !held.has(spec.number)).map(spec => ({ ...spec, original: structuredClone(spec.original) }));
 const numbers = specs.map(spec => spec.number);

@@ -1,4 +1,3 @@
-import { expectedPublishedQuestionCount } from '../../helpers/published-source-scope';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createElement as h } from 'react';
@@ -6,6 +5,8 @@ import { renderToStaticMarkup as render } from 'react-dom/server';
 import test from 'node:test';
 import { readDistributionBundle } from '../../../scripts/distribution-files';
 import evidence from '../../../scripts/source-evidence/legacy-2009-spring-pm-source-review.json';
+import release from '../../../scripts/source-evidence/legacy-2009-spring-pm-release-review.json';
+import { expectedPublishedQuestionCount } from '../../helpers/published-source-scope';
 import { displayedAnswerParts, gradeAnswer } from '../../../src/core/answers';
 import { bookmarkSource, bookmarkTemplate } from '../../../src/core/bookmarks';
 import { bindQuestion, checkParameters } from '../../../src/core/generation';
@@ -22,7 +23,7 @@ import { Content } from '../../../src/ui/Content';
 const bundle = readDistributionBundle();
 const book = evidence.collectionId;
 const setId = 'set-annual-2009-spring-pm';
-const held = evidence.held.map((row: { number: number }) => row.number);
+const held = release.held.map((row: { number: number }) => row.number);
 const admitted = evidence.questions.filter(row => !held.includes(row.number));
 const fieldCount = admitted.reduce((sum, row) => sum + row.fields.length, 0);
 const officialMarkCount = admitted.reduce((sum, row) => sum + row.selectionSlots, 0);
@@ -57,17 +58,18 @@ function correctParts(question: Question, reverseGroups = false) {
 test('S3-032 keeps 13 official positions and 75 marks, and binds every admitted major to its own generator', () => {
   assert.deepEqual(evidence.questions.map(row => row.number), Array.from({ length: 13 }, (_, index) => index + 1));
   assert.equal(evidence.questions.reduce((sum, row) => sum + row.selectionSlots, 0), 75);
-  assert.deepEqual(held, [2]);
-  assert.equal(fieldCount, 69);
-  assert.equal(officialMarkCount, 70);
+  assert.deepEqual(held, []);
+  assert.equal(fieldCount, 74);
+  assert.equal(officialMarkCount, 75);
   const coverage = generationCoverage(bundle);
   const mix = bundle.sets.find(set => set.id === 'set-mix-2009-spring-pm');
   assert(mix);
   for (const [index, row] of admitted.entries()) {
     const question = original(row.number);
-    assert.equal(question.origin.kind, 'official_reprint');
-    assert.equal(question.origin.isModified, false);
-    assert.deepEqual(question.origin.sourceRefs.map(ref => ref.locator.page), row.pages);
+    assert.equal(question.origin.kind, row.number === 2 ? 'official_adaptation' : 'official_reprint');
+    assert.equal(question.origin.isModified, row.number === 2);
+    assert.deepEqual(question.origin.sourceRefs.map(ref => ref.locator.page), row.number === 2 ? row.pages.slice(0, 1) : row.pages);
+    if (row.number === 2) assert.deepEqual(question.prompt.attribution.sourceRefs.map(ref => ref.locator.page), row.pages);
     assert(question.origin.sourceRefs.every(ref => ref.locator.period === '春期' && ref.locator.timeSlot === '午後'));
     assert.equal(question.correctAnswer.attribution.sourceRefs[0].locator.page, 1);
     const answers = correctParts(question);
@@ -121,7 +123,7 @@ test('S3-032 serves only the admitted images and labels the CASL II excerpt with
     }
   }
   assert(!assets.some(asset => /page-(?:009|010|011|061|068)\.webp$/.test(asset.path)));
-  const sharedMaterials = { 3: [5], 8: [3, 4] };
+  const sharedMaterials = { 2: [3, 4], 3: [5], 8: [3, 4] };
   for (const [number, pages] of Object.entries(sharedMaterials)) {
     if (held.includes(Number(number))) continue;
     const expected = pages.map(page => `asset-ipa-${book}-p00${page}`);
@@ -146,7 +148,8 @@ test('S3-032 groups spring AM and PM in both menu modes', () => {
     const afternoon = chooseMenuSourceGroup(groups, selection(kind), group.id, 'B');
     assert.equal(selectQuestions(bundle, afternoon, items => items).questions.length, admitted.length);
     const morning = chooseMenuSourceGroup(groups, afternoon, group.id, 'A');
-    assert.equal(selectQuestions(bundle, morning, items => items).questions.length, expectedPublishedQuestionCount('2009h21h-fe-am'));
+    assert.equal(selectQuestions(bundle, morning, items => items).questions.length,
+      expectedPublishedQuestionCount('2009h21h-fe-am'));
   }
   const documents = new Set(questionSearchDocuments(bundle).map(document => document.question.id));
   assert(admitted.every(row => documents.has(ref(row.number).questionId)));
@@ -239,8 +242,8 @@ test('S3-032 follows every admitted official seven-major selection, or offers ti
         expectedSets.add(issued.join(','));
       }
     }
-    assert.equal(expectedSets.size, 30);
-    const invalid = [1, 2, 3, 4, 5, 8, 13].map(ref);
+    assert.equal(expectedSets.size, 105);
+    const invalid = [1, 2, 3, 4, 8, 9, 13].map(ref);
     assert.throws(() => selectQuestions(bundle, { ...timed, selectedQuestionRefs: invalid }), { code: 'QUESTION_SELECTION' });
     assert.throws(() => selectQuestions(bundle, { ...timed, selectedQuestionRefs: [...general.slice(0, 5), languages[0]].map(ref) }),
       { code: 'QUESTION_SELECTION' });
