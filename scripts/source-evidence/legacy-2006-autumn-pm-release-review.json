@@ -3,7 +3,7 @@
   "taskId": "S3-042",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 13,
   "includedNumbers": [
     1,
@@ -13,48 +13,37 @@
     5,
     6,
     7,
+    8,
     9,
+    10,
     11,
     12,
     13
   ],
-  "held": [
-    {
-      "number": 8,
-      "status": "original_answer_ambiguous",
-      "reason": "原冊子p.28のputは異なるキーが既に同じ値に対応するときIllegalArgumentExceptionを投げる。p.29の固定条件 reverse.containsKey(value) は同じキーと値の登録を繰り返しても例外を投げる。put(\"A\",7) に続く put(\"A\",7) で再現した。空欄a〜dのいずれを変更しても、先行するこの固定条件だけでは同じキーと他キーは区別できない。JDK実行では putForce(null,7) がNullPointerExceptionを投げる前に既存の対応を削除することも確認。公式索引・解答例・採点講評とIPA公開情報を調べた範囲で訂正を確認できないため保留する。",
-      "bodyPublished": false
-    },
-    {
-      "number": 10,
-      "status": "original_answer_ambiguous",
-      "reason": "IPA冊子と公式解答の該当頁を照合。掲載候補へ出力しない。",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "a74477529ad5c53b823d674c6e067cc666e4e8b2ba7fcf18e5e80f5f4ccd3e30",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-042-2006-autumn-pm/ROOT-SOURCE-ACCEPTANCE.json",
-      "sha256": "7c6aa0e75712d508de0b29b802fc83bb4bdc39ad471524d8aaadaa2c82995d66",
-      "byteLength": 3665
+      "path": "output/verification/edited-2006-autumn-pm/rootSourceReview.json",
+      "sha256": "98c4e22f662e944dd88bd54a8de645bf7a6be2be185f7f0bc8b81f893c9a89ce",
+      "byteLength": 858
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-042-2006-autumn-pm/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "2d284954cc385b960bf6a6b95a282e5165607c3dcf4afc6ef4659b67e6a7c119",
-      "byteLength": 3039
+      "path": "output/verification/edited-2006-autumn-pm/independent.json",
+      "sha256": "6247a332d40b7dacd9818b99bbb028c13e5f8a7950599b89ebf2e150c6045c36",
+      "byteLength": 2977
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-042/local.json",
-      "sha256": "6da08e4a6fa7bc81eaa54c811e0ff3c3b96c7906a2c89e4db744b58e615675d9",
-      "byteLength": 2919
+      "path": "output/verification/edited-2006-autumn-pm/normalApp.json",
+      "sha256": "5e751c3e457aab21eaf553633d957de0733bdd48dab9bc9a9184df52758d8b6a",
+      "byteLength": 1074
     }
   },
   "questions": [
@@ -164,6 +153,23 @@
       ]
     },
     {
+      "number": 8,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2006-autumn-pm-8-source-review.json",
+      "testFiles": [
+        "tests/content/2006-autumn-pm/legacy-2006-autumn-pm-8.test.ts",
+        "tests/content/2006-autumn-pm/legacy-2006-autumn-pm-integration.test.ts",
+        "tests/booklets/2006-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 9,
       "checks": {
         "transcription": "pass",
@@ -177,6 +183,23 @@
         "tests/content/2006-autumn-pm/legacy-2006-autumn-pm-integration.test.ts",
         "tests/booklets/2006-autumn-pm/random-bindings.test.ts"
       ]
+    },
+    {
+      "number": 10,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2006-autumn-pm-10-source-review.json",
+      "testFiles": [
+        "tests/content/2006-autumn-pm/legacy-2006-autumn-pm-10.test.ts",
+        "tests/content/2006-autumn-pm/legacy-2006-autumn-pm-integration.test.ts",
+        "tests/booklets/2006-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
     },
     {
       "number": 11,
@@ -223,5 +246,19 @@
         "tests/booklets/2006-autumn-pm/random-bindings.test.ts"
       ]
     }
-  ]
+  ],
+  "supplements": [
+    {
+      "question": 10,
+      "reviewedSource": "scripts/source-evidence/legacy-2006-autumn-pm-10-source-review.json",
+      "initialSourceAndNormalAppChecksCover": "初回の画像版11大問",
+      "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+    }
+  ],
+  "supplement": {
+    "question": 8,
+    "reviewedSource": "scripts/source-evidence/legacy-2006-autumn-pm-8-source-review.json",
+    "initialSourceAndNormalAppChecksCover": "初回の画像版11大問",
+    "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+  }
 }

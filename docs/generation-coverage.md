@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3148件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2560問、旧午後399大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3150件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2560問、旧午後401大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -2921,7 +2921,9 @@
 | [旧午後問5 p.16](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=16) | generator-source-2006h18a-fe-pm-5@3.6.0 | 原料の必要量の分類・集計と切捨て誤差の補正。牧場を示すコードと、混合で切捨て分を補正する牧場：0〜3（0） | 文章・図・コード／20択・5解答欄 |
 | [旧午後問6 p.21](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=21) | generator-source-2006h18a-fe-pm-6@3.7.0 | C：数当てゲームの Hit と Blow。目標数と推測数のけた数：0〜3（0） | 文章・コード／21択・5解答欄 |
 | [旧午後問7 p.24](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=24) | generator-source-2006h18a-fe-pm-7@3.7.0 | COBOL：電話帳索引の追加・削除と重複番号。同じ氏名で登録される上限と実例の対応：0〜3（0） | 文章・表・コード／13択・5解答欄 |
+| [旧午後問8 p.28](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=28) | generator-source-2006h18a-fe-pm-8@3.7.0 | Java：キーと値の1対1対応。対応付けの対象と例外条件の評価：0〜3（0） | 文章・表・コード／16択・4解答欄 |
 | [旧午後問9 p.31](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=31) | generator-source-2006h18a-fe-pm-9@3.7.0 | CASL II：上位ビット列の結合と分割。1語内のビット列長と残りの長さ：0〜3（0） | 画像・文章・図・コード／14択・5解答欄 |
+| [旧午後問10 p.34](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=34) | generator-source-2006h18a-fe-pm-10@3.7.0 | C：パターン文字列の条件判定。対象文字列・文字種・集合の構成：0〜3（0） | 文章・図・コード／19択・6解答欄 |
 | [旧午後問11 p.38](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=38) | generator-source-2006h18a-fe-pm-11@3.7.0 | COBOL：部品展開と在庫割当て。所要個数・在庫・出荷数：0〜3（0） | 文章・図・コード／16択・5解答欄 |
 | [旧午後問12 p.43](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=43) | generator-source-2006h18a-fe-pm-12@3.7.0 | Java：図書の貸出し・返却と雑誌の最新号。貸出上限・図書・巻号：0〜3（0） | 文章・表・図・コード／23択・5解答欄 |
 | [旧午後問13 p.48](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=48) | generator-source-2006h18a-fe-pm-13@3.7.0 | CASL II：ビット列の置換と左循環シフト。ビット列とパターン長：0〜3（0） | 画像・文章・図・コード／17択・5解答欄 |
@@ -4602,6 +4604,8 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | legacy-2006-autumn-pm-9-word-format | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2006-autumn-pm-9-word-format」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2006-autumn-pm-9-keep-data | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2006-autumn-pm-9-keep-data」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2006-autumn-pm-9-replacements | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2006-autumn-pm-9-replacements」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2006-autumn-pm-10-pattern | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2006-autumn-pm-10-pattern」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2006-autumn-pm-10-examples | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2006-autumn-pm-10-examples」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2006-autumn-pm-11-components | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2006-autumn-pm-11-components」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2006-autumn-pm-11-component-records | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2006-autumn-pm-11-component-records」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2006-autumn-pm-11-record-format-1 | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2006-autumn-pm-11-record-format-1」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
@@ -20864,6 +20868,32 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | `[1]` | 処置と変更内容 αを置換： LD    GR7,=#FFFF SRL   GR7,0,GR2 ［d］       ; 元のデータを取り出す。 OR    GR0,GR7 ST    GR0,0,GR1  βを置換： LD    GR7,=#FFFF SRL   GR7,0,GR4 AND   GR7,0,GR3 ［e］       ; データを結合する。 ST    GR5,0,GR3 |
 | `[2]` | 処置と変更内容 αを置換： LD    GR7,=#FFFF SRL   GR7,0,GR2 ［d］       ; 元のデータを取り出す。 OR    GR0,GR7 ST    GR0,0,GR1  βを置換： LD    GR7,=#FFFF SRL   GR7,0,GR4 AND   GR7,0,GR3 ［e］       ; データを結合する。 ST    GR5,0,GR3 |
 | `[3]` | 処置と変更内容 αを置換： LD    GR7,=#FFFF SRL   GR7,0,GR2 ［d］       ; 元のデータを取り出す。 OR    GR0,GR7 ST    GR0,0,GR1  βを置換： LD    GR7,=#FFFF SRL   GR7,0,GR4 AND   GR7,0,GR3 ［e］       ; データを結合する。 ST    GR5,0,GR3 |
+
+</details>
+
+### legacy-2006-autumn-pm-10-pattern
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 対象文字列の左から第1、第2、…の対象文字が並ぶ。条件文字列にはパターン文字列1、パターン文字列2、…が続く。それぞれの対象文字に対応するパターン文字列を使って順に条件判定する。 |
+| `[1]` | 対象文字列の左から第1、第2、…の対象文字が並ぶ。条件文字列にはパターン文字列1、パターン文字列2、…が続く。それぞれの対象文字に対応するパターン文字列を使って順に条件判定する。 |
+| `[2]` | 対象文字列の左から第1、第2、…の対象文字が並ぶ。条件文字列にはパターン文字列1、パターン文字列2、…が続く。それぞれの対象文字に対応するパターン文字列を使って順に条件判定する。 |
+| `[3]` | 対象文字列の左から第1、第2、…の対象文字が並ぶ。条件文字列にはパターン文字列1、パターン文字列2、…が続く。それぞれの対象文字に対応するパターン文字列を使って順に条件判定する。 |
+
+</details>
+
+### legacy-2006-autumn-pm-10-examples
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 対象文字列：FE2006。条件文字列：FE2@06、F$U2006。 |
+| `[1]` | 対象文字列：Ab3417。条件文字列：Ab34@7、A$L3417。 |
+| `[2]` | 対象文字列：Qa5178。条件文字列：Qa@178、$Ua5178。 |
+| `[3]` | 対象文字列：Bz8394。条件文字列：Bz839@、B$L8394。 |
 
 </details>
 

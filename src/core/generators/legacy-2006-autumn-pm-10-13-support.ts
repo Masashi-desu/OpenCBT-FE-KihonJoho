@@ -82,7 +82,8 @@ type SourceTable = { kind:'table'; columns:string[]; rows:string[][]; codeColumn
 type ProgramOutput = { kind:'output'; text:string; alt:string };
 type Format = { kind:'format'; fields: readonly {text:string;width:number}[]; grouping?:string; alt:string };
 type Bits = { kind:'bits'; source:string; target:string; width:number; prefix:number; pattern?:string; replacement?:string; alt:string };
-export type LanguagePanel = Components | SourceTable | ProgramOutput | Format | Bits;
+type Pattern = { kind: 'pattern'; alt: string };
+export type LanguagePanel = Pattern | Components | SourceTable | ProgramOutput | Format | Bits;
 
 export function numbered(language:string,first:number,contents:string) {
   let next=first;

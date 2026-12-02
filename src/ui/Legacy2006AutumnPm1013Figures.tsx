@@ -72,8 +72,27 @@ function SourceTable({panel}:{panel:Extract<LanguagePanel,{kind:'table'}>}) {
       <td key={j} style={cellStyle}>{j===panel.codeColumn?<pre style={codeStyle}>{cell}</pre>:cell}</td>)}</tr>)}</tbody>
   </table>;
 }
+function PatternDiagram() {
+  const lanes = [201, 305, 409];
+  return <svg className="diagram-svg" viewBox="0 0 522 151" width="522" height="151" aria-hidden="true">
+    <g fill="currentColor" fontSize="15" textAnchor="end">
+      <text x="132" y="34">対象文字列</text><text x="132" y="123">条件文字列</text>
+    </g>
+    {[0, 1].map(i => <g key={i} fill="none" stroke="currentColor">
+      <rect x={lanes[i] - 48} y="13" width="96" height="33"/>
+      <rect x={lanes[i] - 61 + i * 18} y="101" width="122" height="33"/>
+      <path d={`M ${lanes[i] - 48} 46 L ${lanes[i] - 61 + i * 18} 101 M ${lanes[i]+48} 46 L ${lanes[i]+61 + i * 18} 101`} strokeDasharray="3 3"/>
+      <g fill="currentColor" stroke="none" fontSize="14" textAnchor="middle">
+        <text x={lanes[i]} y="35">対象文字{i+1}</text><text x={lanes[i]} y="77">条件判定</text>
+        <text x={lanes[i] + i * 18} y="123">パターン文字列{i+1}</text>
+      </g>
+    </g>)}
+    <g fill="currentColor" fontSize="17"><text x="382" y="34">…</text><text x="413" y="123">…</text></g>
+  </svg>;
+}
 function Content({panel}:{panel:LanguagePanel}) {
   switch(panel.kind) {
+    case 'pattern':return <PatternDiagram/>;
     case 'components':return <Bill panel={panel}/>;
     case 'format':return <RecordFormat panel={panel}/>;
     case 'bits':return <BitIllustration panel={panel}/>;

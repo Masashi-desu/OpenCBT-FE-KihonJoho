@@ -665,6 +665,7 @@ WARPに保存されたIPA公式の問題冊子と解答例を照合した。公�
 - 問8は保留する。原冊子p.28のputは異なるキーが既に同じ値に対応するときIllegalArgumentExceptionを投げる。p.29の固定条件 reverse.containsKey(value) は同じキーと値の登録を繰り返しても例外を投げる。put("A",7) に続く put("A",7) で再現した。空欄a〜dのいずれを変更しても、先行するこの固定条件だけでは同じキーと他キーは区別できない。JDK実行では putForce(null,7) がNullPointerExceptionを投げる前に既存の対応を削除することも確認。公式索引・解答例・採点講評とIPA公開情報を調べた範囲で訂正を確認できないため保留する。
 - 問10は保留する。IPA冊子と公式解答の該当頁を照合。掲載候補へ出力しない。
 - 掲載対象は11大問・51解答欄。時間付き練習では必須5大問と二つの区分から各1大問を選ぶ。Javaの試験用API資料は解答に必要な動作を独自に説明し、CASL IIのp.57は命令とFRの注記までを抜粋する。
+- 問8・問10の教材編集版を追補し、この問題集の収録は13大問・61解答欄です。 [問8の原資料（p.28）](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=28) [問10の原資料（p.34）](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf#page=34) [公式解答例](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_ans.pdf#page=1)
 
 ### 第3段階 S3-043 2006年度春期・旧午前
 

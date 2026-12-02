@@ -1,0 +1,31 @@
+{
+  "collectionId": "2006h18a-fe-pm",
+  "number": 8,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    28,
+    29,
+    30
+  ],
+  "answerPage": 1,
+  "answer": [
+    "ア",
+    "ウ",
+    "エ",
+    "イ"
+  ],
+  "paperSHA256": "a74477529ad5c53b823d674c6e067cc666e4e8b2ba7fcf18e5e80f5f4ccd3e30",
+  "answersSHA256": "b5e347fa882539a15801469aa3459db604b5043e3f59bbd3bc6811fe6794c994",
+  "sources": {
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18_2/2006h18a_fe_pm_ans.pdf",
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2006h18.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "mapAPI": "https://docs.oracle.com/javase/8/docs/api/java/util/Map.html",
+    "hashMapAPI": "https://docs.oracle.com/javase/8/docs/api/java/util/HashMap.html"
+  },
+  "rightsBoundary": "IPAのUniqueMapプログラムと各解答群を教材用に組版し、同一対応の再登録と強制登録時のnull事前検査を空欄外に加えた。Java APIの参考資料を独自に要約し、末尾の付録画像やOracle文書本文は収録しない。",
+  "reviewNotes": "原冊子p.28～30、解答p.1。putではequalsによる同一対応に限り以前の値を返す。既存の他キーの衝突検査を残すため、cのget/putは誤答のまま。putForceのnullは削除前に検査。キー2個・値2個で成立する全7状態と登録・強制・削除・照会の各引数、同値の別参照、例外と状態不変を独立検算する。"
+}

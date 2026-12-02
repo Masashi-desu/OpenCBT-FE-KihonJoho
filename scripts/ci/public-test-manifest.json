@@ -17212,6 +17212,7 @@
       "coverage": {
         "sourceIds": [
           "question-ipa-2006h18a-fe-pm-1",
+          "question-ipa-2006h18a-fe-pm-10",
           "question-ipa-2006h18a-fe-pm-11",
           "question-ipa-2006h18a-fe-pm-12",
           "question-ipa-2006h18a-fe-pm-13",
@@ -17221,10 +17222,12 @@
           "question-ipa-2006h18a-fe-pm-5",
           "question-ipa-2006h18a-fe-pm-6",
           "question-ipa-2006h18a-fe-pm-7",
+          "question-ipa-2006h18a-fe-pm-8",
           "question-ipa-2006h18a-fe-pm-9"
         ],
         "smallIds": [
           "template-source-2006h18a-fe-pm-1",
+          "template-source-2006h18a-fe-pm-10",
           "template-source-2006h18a-fe-pm-11",
           "template-source-2006h18a-fe-pm-12",
           "template-source-2006h18a-fe-pm-13",
@@ -17234,6 +17237,7 @@
           "template-source-2006h18a-fe-pm-5",
           "template-source-2006h18a-fe-pm-6",
           "template-source-2006h18a-fe-pm-7",
+          "template-source-2006h18a-fe-pm-8",
           "template-source-2006h18a-fe-pm-9"
         ],
         "largeIds": [],
@@ -17242,8 +17246,8 @@
         ]
       },
       "diagnostics": [
-        "2006-autumn-pm: 11 domains, 44 valid inputs, 132 initial draws, 44 draws with complete prior history; current-format domains retain all five paths.",
-        "2006-autumn-pm: old afternoon: 11 domains, all 44 finite inputs, 132 initial draws on three applicable explicit routes, 44 history draws; all9 booklet selections separately retained."
+        "2006-autumn-pm: 13 domains, 52 valid inputs, 156 initial draws, 52 draws with complete prior history; current-format domains retain all five paths.",
+        "2006-autumn-pm: old afternoon: 13 domains, all 52 finite inputs, 156 initial draws on three applicable explicit routes, 52 history draws; all16 booklet selections separately retained."
       ]
     },
     "tests/booklets/2006-autumn-pm/bookmarks.test.ts": {
@@ -19910,6 +19914,18 @@
       "count": 2,
       "scopes": [
         "2005-autumn-pm"
+      ]
+    },
+    "tests/content/2006-autumn-pm/legacy-2006-autumn-pm-10.test.ts": {
+      "count": 2,
+      "scopes": [
+        "2006-autumn-pm"
+      ]
+    },
+    "tests/content/2006-autumn-pm/legacy-2006-autumn-pm-8.test.ts": {
+      "count": 2,
+      "scopes": [
+        "2006-autumn-pm"
       ]
     }
   }

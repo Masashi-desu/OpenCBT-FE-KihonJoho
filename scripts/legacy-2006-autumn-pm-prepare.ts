@@ -42,8 +42,9 @@ assert.deepEqual(materials.materials.filter(item => item.crop).map(item => [item
 
 const declaration = inventory.collections.find(row => row.collectionId === evidence.collectionId);
 assert(declaration, 'declare the independent release inventory');
-const held = new Set(declaration.excluded.map(row => row.number));
-assert.deepEqual([...held], evidence.held.map((item: { number: number }) => item.number));
+// This prepares the original scan edition. Later edited editions are installed separately.
+const held = new Set(evidence.held.map(row => row.number));
+assert(declaration.excluded.every(row => held.has(row.number)));
 const specs: Stage3AfternoonQuestionSpec[] = [...autumn2006Pm01To05Specs, ...autumn2006Pm06To09Specs, ...autumn2006Pm10To13Specs]
   .filter(spec => !held.has(spec.number)).map(withAutumn2006PmEditorialReference);
 const numbers = specs.map(spec => spec.number);
