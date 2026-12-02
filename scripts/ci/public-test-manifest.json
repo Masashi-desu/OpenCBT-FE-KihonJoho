@@ -10475,19 +10475,21 @@
       }
     },
     "tests/booklets/2025-b/answer-semantics.test.ts": {
-      "count": 3,
+      "count": 4,
       "scopes": [
         "2025-b"
       ],
       "names": [
         "2025-b-3: independent solution and uniqueness at baseline/bounds/64 seeds",
         "2025-b-4: independent solution and uniqueness at baseline/bounds/64 seeds",
-        "2025-b-5: independent solution and uniqueness at baseline/bounds/64 seeds"
+        "2025-b-5: independent solution and uniqueness at baseline/bounds/64 seeds",
+        "2025-b-6: independent solution and uniqueness at baseline/bounds/64 seeds"
       ],
       "sourceIds": [
         "2025-b-3",
         "2025-b-4",
-        "2025-b-5"
+        "2025-b-5",
+        "2025-b-6"
       ]
     },
     "tests/booklets/2025-b/bookmarks.test.ts": {
@@ -10556,14 +10558,15 @@
       }
     },
     "tests/booklets/2025-b/content-contract.test.ts": {
-      "count": 3,
+      "count": 4,
       "scopes": [
         "2025-b"
       ],
       "names": [
         "2025-b-3: baseline, source answer and 64 seeded parameter sets",
         "2025-b-4: baseline, source answer and 64 seeded parameter sets",
-        "2025-b-5: baseline, source answer and 64 seeded parameter sets"
+        "2025-b-5: baseline, source answer and 64 seeded parameter sets",
+        "2025-b-6: baseline, source answer and 64 seeded parameter sets"
       ],
       "sourceIds": [
         "2025-b-3",
@@ -10597,10 +10600,12 @@
           "question-ipa-2025-b-2",
           "question-ipa-2025-b-3",
           "question-ipa-2025-b-4",
-          "question-ipa-2025-b-5"
+          "question-ipa-2025-b-5",
+          "question-ipa-2025-b-6"
         ],
         "smallIds": [
-          "template-source-2025-b-4"
+          "template-source-2025-b-4",
+          "template-source-2025-b-6"
         ],
         "largeIds": [
           "template-coin-change",
@@ -10611,7 +10616,7 @@
         "notApplicable": []
       },
       "diagnostics": [
-        "2025-b: 1 domains, 36 valid inputs, 180 initial draws, 36 draws with complete prior history; current-format domains retain all five paths.",
+        "2025-b: 2 domains, 60 valid inputs, 300 initial draws, 60 draws with complete prior history; current-format domains retain all five paths.",
         "2025-b: 4 larger domains, 256 seeded inputs, 1280 initial draws on applicable issuance paths, 256 draws with prior history."
       ]
     },
@@ -20047,6 +20052,16 @@
         "2004-spring-pm"
       ],
       "count": 2
+    },
+    "tests/content/2025-b/recovery-edition.test.ts": {
+      "count": 2,
+      "scopes": [
+        "2025-b"
+      ],
+      "names": [
+        "2025-b-6: the 24 tape schedules and ten independent audit alternatives retain a unique answer",
+        "2025-b-6: annual practice, single-publication mixes and the current B pool admit the same edited family"
+      ]
     }
   }
 }

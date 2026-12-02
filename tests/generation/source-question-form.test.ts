@@ -1,6 +1,6 @@
 import stemReview from "../fixtures/reviewed-stem-cohort.json";
 import {reviewedStemForm} from "../fixtures/reviewed-stem-form";
-import { currentSourceTemplates } from "../fixtures/current-source-scope";
+import { currentPublishedCount, currentSourceTemplates } from "../fixtures/current-source-scope";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { fixture } from "../fixtures";
@@ -92,6 +92,7 @@ const originalIntents: Record<string, RegExp> = {
   "2025-b-3": /空欄.*a.*b.*組合せ/,
   "2025-b-4": /空欄.*真になる回数/,
   "2025-b-5": /空欄.*a.*b.*組合せ/,
+  "2025-b-6": /表2中の空欄a1〜a3.*字句の適切な組合せ/,
   "2026-b-1": /空欄.*答え/,
   "2026-b-2": /プログラム中の空欄に入れる正しい答え/,
   "2026-b-3": /プログラム中の空欄に入れる正しい答え/,
@@ -151,6 +152,8 @@ function assertSourceDirective(source: string, prompt: string, values: readonly 
     assert.match(prompt, /対策が必要であるとA社が評価した情報セキュリティリスクはどれか。解答群のうち、最も適切なものを選べ。/);
   } else if (source === "2024-b-6") {
     assert.match(prompt, /次の対策のうち、.*情報システム部に依頼することにしたものはどれか。解答群のうち、最も適切なものを選べ。/);
+  } else if (source === "2025-b-6") {
+    assert.match(prompt, /表2中の空欄a1〜a3に入れる字句の適切な組合せを、解答群から選べ。/);
   } else if (source === "2026-b-6") {
     assert.match(prompt, /表1中の運用のうち、図1のルール3に違反しているものの項番だけを全て挙げた組合せを、解答群の中から選べ。/);
   } else {
@@ -203,9 +206,9 @@ function assertRenderedNotation(source: string, q: Question, bundle: Bundle) {
   }
 }
 
-test("all 189 original question intents survive abstraction at baseline and changed inputs", async () => {
+test("all current original question intents survive abstraction at baseline and changed inputs", async () => {
   const b = fixture();
-  assert.equal(Object.keys(originalIntents).length + facts.length, 189);
+  assert.equal(Object.keys(originalIntents).length + facts.length, currentPublishedCount);
   for (const t of currentSourceTemplates(b)) {
     const base = b.questions.find(
       (q) => q.id === t.baseQuestionRef.questionId,

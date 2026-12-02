@@ -22,7 +22,7 @@ test("every included publication provides its actual finite mix count and indepe
     ["set-annual-2023-a", "A", 20, { technology: 12, management: 3, strategy: 5 }],
     ["set-sample-2022-dec-a", "A", 60, { technology: 41, management: 7, strategy: 12 }],
     ["set-annual-2026-b", "B", 6, { algorithm: 5, security: 1 }],
-    ["set-annual-2025-b", "B", 5, { algorithm: 5 }],
+    ["set-annual-2025-b", "B", 6, { algorithm: 5, security: 1 }],
     ["set-annual-2024-b", "B", 6, { algorithm: 5, security: 1 }],
     ["set-annual-2023-b", "B", 6, { algorithm: 5, security: 1 }],
     ["set-sample-2022-dec-b", "B", 20, { algorithm: 16, security: 4 }],
@@ -221,13 +221,18 @@ test("explicit collection mixes draw only from that publication and offer full B
     assert(out.questions.every(q => q.origin.derivedFrom.some(ref => owned.has(refKey(ref)))));
   }
   const s = { ...select("set-annual-2025-b", "B", "full"), mixScope: "collection" as const, mode: "practice" as const };
-  assert.equal(mixProfile(b, { ...s, size: "public" }).fullCount, undefined);
-  assert.throws(() => selectQuestions(b, s), { code: "PROFILE_SCOPE" });
-  const out = selectQuestions(b, { ...s, mixProfileCollectionId: "set-annual-2026-b" }, a => a);
-  assert.deepEqual(out.quota, { algorithm: 16, security: 4 });
-  assert.deepEqual(out.exam.quotas, { algorithm: 16, security: 4 });
-  assert.equal(out.exam.timeLimitSeconds, 6000);
-  assert(out.questions.every(q => q.origin.sourceRefs.some(ref => ref.locator.year === 2026)));
+  assert.equal(mixProfile(b, { ...s, size: "public" }).fullCount, 20);
+  for (const year of [2025, 2026]) {
+    const out = selectQuestions(b, { ...s, mixProfileCollectionId: `set-annual-${year}-b` }, a => a);
+    assert.deepEqual(out.quota, { algorithm: 16, security: 4 });
+    assert.deepEqual(out.exam.quotas, { algorithm: 16, security: 4 });
+    assert.equal(out.exam.timeLimitSeconds, 6000);
+    assert(out.questions.every(q => q.origin.sourceRefs.some(ref => ref.locator.year === year)));
+  }
+  const partial = addVariableBook(b, "B", ["algorithm", "algorithm"]);
+  const missingArea = { ...s, mixProfileCollectionId: partial.id };
+  assert.equal(mixProfile(b, { ...missingArea, size: "public" }).fullCount, undefined);
+  assert.throws(() => selectQuestions(b, missingArea), {code: "PROFILE_SCOPE"});
 });
 
 test("new year scopes preserve generated content, answers, deadlines and results through save/reopen with either time setting", async () => {

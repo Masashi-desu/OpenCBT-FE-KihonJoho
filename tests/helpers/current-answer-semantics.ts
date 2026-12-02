@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-// This independent oracle covers current/sample canonical176.
+// This independent oracle covers the current and sample canonical definitions.
 // AM467 is fully checked by stage1-am-meaning.test.ts.
 import { currentPublicDefinitions as additionalDefinitions } from "../../src/core/generators";
 import { assertReviewedStemMeaning } from "../fixtures/reviewed-stem-meanings";
@@ -10,6 +10,7 @@ import { fixture } from "../fixtures";
 import type { GeneratedBody } from "../../src/core/generators/definition";
 import type { Block } from "../../src/core/types";
 import facts from "../fixtures/knowledge-pairs.json";
+import { verifyRecoveryAudit } from "../fixtures/2025-b-6-recovery";
 import { aprilGeneratorOracle } from "../fixtures/april-generator-oracle";
 import { decemberGeneratorOracle } from "../fixtures/december-generator-oracle";
 import {decAGeneratorOracle} from "../fixtures/dec-a-generator-oracle";
@@ -659,6 +660,7 @@ function semantic(source: string, b: GeneratedBody, v: number[]) {
       unique(b, (c) => Number(c) === count);
       return;
     }
+    case "2025-b-6": verifyRecoveryAudit(b); return;
     case "2025-b-5": {
       assert.match(code(b), /整数型: row ← dataの行数/);
       assert.match(code(b), /整数型: col ← dataの列数/);

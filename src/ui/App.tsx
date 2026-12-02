@@ -1440,23 +1440,6 @@ export function App() {
                     </fieldset>
                   </div>
                 )}
-                {selection.kind === "annual" &&
-                  selection.subject === "B" &&
-                  (selection.sourceCollectionId ?? `set-annual-${selection.year}-b`) === "set-annual-2025-b" && (
-                    <div className="notice-inline">
-                      <AlertCircle size={17} />
-                      <p>
-                        問6はJIS文言の再配布条件を未確認のため除外しています。5問を収録。
-                        <a
-                          href="https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/2025r07.html"
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          公式原資料で確認 <ExternalLink size={13} />
-                        </a>
-                      </p>
-                    </div>
-                  )}
                 <div className="start-row">
                   <div className="set-summary">
                     {chosen ? (
@@ -2875,7 +2858,7 @@ function LicensePage({ bundle }: { bundle?: Bundle }) {
           2022年12月公表サンプルの利用条件<ExternalLink size={15} />
         </a></p>
         <p>
-          2025年度科目B問6はJIS文言の条件未確認のため配布していません。詳細解説は一部を除き未収録です。
+          2025年度科目B問6は、表1をA社の点検記録に置き換え、職務分担を補足した教材用の改変版です。詳細解説は一部を除き未収録です。
         </p>
         {bundle && (
           <details>

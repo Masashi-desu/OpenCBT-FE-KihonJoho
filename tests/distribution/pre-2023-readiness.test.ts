@@ -3,6 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { fixture } from "../fixtures";
+import historicalCohort from "../fixtures/generator-composition-existing.json";
 import { auditPre2023Readiness, pre2023Reviews, pre2023Scope, pre2023LegacyScope } from "../../scripts/audit-pre-2023-readiness";
 import reviewedSpring2016 from '../../scripts/source-evidence/stage3-s3-001-review.json';
 import reviewedAutumn2016 from '../../scripts/source-evidence/stage3-s3-002-review.json';
@@ -18,7 +19,13 @@ const through2018Collections = new Set(["2022-apr-sample-b", "2022-dec-sample-a"
 const historicalReviews = () => pre2023Reviews.filter(r => through2018Collections.has(r.collectionId));
 // Historical fixtures retain explicit positions rather than admitting every
 // future nonmorning booklet into an old control's fixed103/241 denominator.
-const currentPosition=(q:ReturnType<typeof fixture>['questions'][number])=>q.origin.sourceRefs.some(r=>!r.locator.timeSlot&&r.locator.year!==undefined&&r.locator.year>=2023&&r.locator.year<=2026);
+// These IDs identify the originals and bases in the snapshot being replayed.
+// A later edition of another problem in the same year belongs to the live audit.
+const historicalCurrentQuestionIds = new Set(historicalCohort.rows
+  .filter(row => row.originals.some(original => /^question-ipa-20\d{2}-[ab]-\d+$/.test(original.ref.questionId)))
+  .flatMap(row => [row.base.id, ...row.originals.map(original => original.ref.questionId)]));
+const currentPosition = (question: ReturnType<typeof fixture>["questions"][number]) =>
+  historicalCurrentQuestionIds.has(question.id);
 const historicalPosition=(q:ReturnType<typeof fixture>['questions'][number],lastYear:number)=>currentPosition(q)||q.origin.sourceRefs.some(r=>!r.locator.timeSlot&&/^2022年(?:4|12)月公表 サンプル問題$/.test(r.locator.period??'')||r.locator.timeSlot==='午後'&&r.locator.year!==undefined&&r.locator.year>=2017&&r.locator.year<=lastYear);
 const projectHistorical=(accept:(q:ReturnType<typeof fixture>['questions'][number])=>boolean)=>{
  const b=fixture();b.questions=b.questions.filter(accept);const ids=new Set(b.questions.map(q=>q.id));b.templates=b.templates.filter(t=>ids.has(t.baseQuestionRef.questionId));return b;

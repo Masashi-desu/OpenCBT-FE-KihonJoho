@@ -16,11 +16,6 @@ export const sourceScope = [2023, 2024, 2025, 2026].flatMap((year) =>
 ).concat(Array.from({ length: 6 }, (_, i) => `sample-2022-apr-b-${i + 1}`), Array.from({ length: 20 }, (_, i) => `sample-2022-dec-b-${i + 1}`),Array.from({length:60},(_,i)=>`sample-2022-dec-a-${i+1}`), Array.from({length:13},(_,i)=>`2017h29h-fe-pm-${i+1}`), Array.from({length:13},(_,i)=>`2017h29a-fe-pm-${i+1}`), Array.from({length:13},(_,i)=>`2018h30h-fe-pm-${i+1}`), Array.from({length:13},(_,i)=>`2018h30a-fe-pm-${i+1}`), Array.from({length:13},(_,i)=>`2019h31h-fe-pm-${i+1}`), Array.from({length:13},(_,i)=>`2019r01a-fe-pm-${i+1}`));
 sourceScope.push(...legacyMorningScope.flatMap(id => Array.from({length:80}, (_, i) => `${id}-${i+1}`)));
 export const sourceExclusions: Record<string, {reason:string;sourceId:string;checkedOn:string}> = {
-  "2025-b-6": {
-    reason: "JIS Q 27001:2023に依存する第三者部分の再配布・改変条件を未確認",
-    sourceId: "source-ipa-2025-b-qs",
-    checkedOn: "2026-10-07",
-  },
 };
 const additionalInventory = inventoryExtensionRecords(extensionDeclarations, sourceScope);
 sourceScope.push(...additionalInventory.sources);

@@ -1,4 +1,4 @@
-import { stage1MorningSources } from "../helpers/published-source-scope";
+import { publishedSourceScope, stage1MorningSources } from "../helpers/published-source-scope";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,8 +40,15 @@ test('even all enumerated questions ready cannot bypass pending discovery; futur
  const evidence=JSON.parse(fs.readFileSync('scripts/source-evidence/ipa-pre-2023.json','utf8'));
  const actual=auditPre2023Readiness(fixture(),evidence);
  const admitted = 164 + stage1MorningSources.length + reviewedAutumn2016.includedNumbers.length + reviewedSpring2016.includedNumbers.length + extensions.collections.reduce((n,c)=>n+inventoryCollectionIdentity(c.collectionId).count-c.excluded.length,0);
- assert.deepEqual(actual.summary,{collections:67,requestedUnits:3062,missingOriginals:3062-admitted,originalSemanticsReviewed:admitted,ready:admitted});
- assert.equal(actual.capacity.find(row=>row.kind==='questions')!.requiredAtLeast,6330);
+ const pre2023Units = 3062;
+ assert.deepEqual(actual.summary,{collections:67,requestedUnits:pre2023Units,missingOriginals:pre2023Units-admitted,originalSemanticsReviewed:admitted,ready:admitted});
+ // The live capacity includes all known pre-2023 units (including the 2022 samples)
+ // and published current-exam units from the source ledger, independently of the catalog.
+ const currentExamUnits = publishedSourceScope.eligibleSourceIds.filter(id => /^20\d{2}-[ab]-\d+$/.test(id)).length;
+ const expectedSeries = pre2023Units + currentExamUnits;
+ assert.deepEqual(actual.capacity.map(({kind, requiredAtLeast}) => [kind, requiredAtLeast]), [
+   ['questions', expectedSeries * 2], ['templates', expectedSeries],
+ ]);
  assert.equal(actual.collections.filter(c=>c.id.endsWith('-fe-am')&&[2017,2018,2019].some(y=>c.id.startsWith(String(y)))).reduce((n,c)=>n+c.count,0),480);
  assert.equal(actual.scopeDiscovery.ready,false);assert.equal(actual.scopeDiscovery.listedCollections,20);assert.equal(actual.status,'not_ready');
  assert.throws(()=>auditPre2023Readiness(fixture(),evidence,undefined,{}),invalid);

@@ -6,6 +6,7 @@ import {
   strings,
   variableNotes,
 } from "./definition";
+import { recoveryAudit2025 } from "./subject-b-2025-6";
 export const securityDefinitions: GenerationDefinition[] = [
   {
     source: "2023-b-6",
@@ -145,4 +146,5 @@ export const securityDefinitions: GenerationDefinition[] = [
       };
     },
   },
+  recoveryAudit2025,
 ];

@@ -23,11 +23,17 @@ test("all-year selection hides the collection and restores the remembered B-only
   const annual = patchMenuSelection(b, all, { kind: "annual" }, initial).selection;
   assert.equal(annual.mixScope, undefined); assert.equal(annual.sourceCollectionId, april.mixProfileCollectionId);
   const full = { ...all, size: "full" as const };
-  const limited = chooseMenuSourceGroup(groups, { ...full, mixScope: "collection" }, "set-annual-2025-b");
-  assert.equal(limited.size, "public"); assert.equal(selectQuestions(b, limited).questions.length, 5);
+  const selected2025 = chooseMenuSourceGroup(groups, { ...full, mixScope: "collection" }, "set-annual-2025-b");
   const reselected = patchMenuSelection(b, { ...full, mixProfileCollectionId: "set-annual-2025-b" },
     { mixScope: "collection" }, initial).selection;
-  assert.equal(reselected.size, "public"); assert.equal(selectQuestions(b, reselected).questions.length, 5);
+  for (const selection of [selected2025, reselected]) {
+    assert.equal(selection.mixProfileCollectionId, "set-annual-2025-b");
+    assert.equal(selection.size, "public");
+    assert.equal(selectQuestions(b, selection).questions.length, 6);
+    const fullLength = patchMenuSelection(b, selection, { size: "full" }, initial).selection;
+    assert.equal(fullLength.size, "full");
+    assert.equal(selectQuestions(b, fullLength).questions.length, 20);
+  }
 });
 
 test("time selection stays independent of year scope and restores after endless without leaking legacy major selections", () => {
@@ -53,8 +59,8 @@ test("the menu lists every publication before subject selection, including the B
   assert.equal(all.filter(s => groups.slice(0, 14).some(g => g.collections.includes(s))).length, 27);
   assert.deepEqual(groups.flatMap(g => g.collections.map(c => c.id)).sort(), all.map(c => c.id).sort());
   assert.equal(new Set(groups.flatMap(g => g.collections.map(c => c.id))).size, all.length);
-  const partial2025 = groups.find(g => g.collections.some(c => c.id === "set-annual-2025-b"))!;
-  assert.equal(partial2025.collections.length, 2, "the B exclusion note does not create another publication");
+  const year2025 = groups.find(g => g.collections.some(c => c.id === "set-annual-2025-b"))!;
+  assert.equal(year2025.collections.length, 2, "the two subjects belong to the same publication");
 });
 
 test("choosing a B-only publication changes subject atomically and issues that exact set in source order", async () => {

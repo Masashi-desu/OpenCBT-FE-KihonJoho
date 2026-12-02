@@ -1,0 +1,29 @@
+{
+  "source": "2025-b-6",
+  "checkedOn": "2026-12-02",
+  "paperPages": [
+    14,
+    15
+  ],
+  "paperSHA256": "18c43738820a136adf48a1990aaf571fa4203e1f1a162d51322d29d319da67d9",
+  "answerSHA256": "d2683dc460dffde9ca7817483edbd207c9696c061362281710ebc9d89ff6c2fe",
+  "officialAnswer": "ク",
+  "material": "問6の原ページ画像とJIS Q 27001:2023の規定文・表は配布しない。図1のファイルサーバ運用の七つの事実、RPO・RTO、二つの障害想定、三欄と全十択の対応を独自の本文・リスト・表で提示する。Bさんが確認した実施状況をA社の点検記録として独自に記述する。JIS名・年版は移行審査の出典情報。",
+  "role": "原問ではCISOが情報セキュリティ活動を統括し、担当者が運用し、内部監査室が質問する。経済産業省の管理基準5f-5.30.6 b)2)はICT継続計画の経営陣による承認を示す。A社の委譲・兼務は原文のみでは排除できないため、教材の明示的な補足条件として経営側のCISO、非委譲の決裁、運用と独立監査の分担を設定。規格がこの職名を指定したとは扱わない。",
+  "calculation": "金曜正午の72時間前は火曜正午。木曜正午までに直近の土曜のフルと火曜・木曜の増分2本がある。4時間＋15分＋15分＝4時間30分。設問の三条件が同時に成立するのはクのみ。",
+  "variants": "RPOを72又は96時間に、二つ目の障害曜日を火曜又は木曜に変更。原解答群に対応行がある三組だけを採用し、フルの復元時間3〜6時間・増分15分又は30分から計24条件を生成する。日付・時間・承認者の10択の順序は全条件で維持。",
+  "sources": {
+    "question": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_qs.pdf#page=14",
+    "answer": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_ans.pdf#page=1",
+    "management": "https://www.meti.go.jp/policy/netsecurity/is-kansa/IS_Management_Standard_R7.pdf#page=65",
+    "jis": "https://www.jisc.go.jp/qa/a2-1.html",
+    "usage": "https://www.ipa.go.jp/shiken/faq.html",
+    "managementDraft": "https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000286721#page=65",
+    "consultationResult": "https://public-comment.e-gov.go.jp/pcm/1040?CLASSNAME=PCM1040&Mode=1&id=595225004"
+  },
+  "managementEvidence": {
+    "finalGazette": "令和7年経済産業省告示第124号（2025年8月29日）",
+    "comparison": "公表版PDFを別経路で閲覧し、65ページ 5f-5.30.6 b)2) の本文にある経営陣による承認を確認した。同じ箇所をe-Govの改正案PDFでも照合した。Macから経済産業省PDFへの直接取得はHTTP 403となったため、公表版のファイルハッシュは記録していない。e-GovのPDFとそのSHA-256は改正案で、8月29日の結果公示及び公表版と区別する。",
+    "draftSHA256": "5311954cfdc2573e7815fea15aee15cfd9d0597df2f533a997fef7ecfc06b945"
+  }
+}

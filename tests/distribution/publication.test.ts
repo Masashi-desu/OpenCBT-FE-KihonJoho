@@ -1,3 +1,4 @@
+import { currentPublishedCount, originalAnswerSymbol } from "../fixtures/current-source-scope";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -52,15 +53,12 @@ test("current-subject original answers match independently extracted official an
           `question-${key.sourceId.replace("source-", "").replace("-ans", "")}-${i + 1}`,
       );
       assert(q, `${key.sourceId}:${i + 1}`);
-      const answer = q.choices.find((c) => c.id === q.correctAnswer.choiceId)!
-        .content.blocks[0];
-      assert(answer.type === "paragraph");
-      assert.equal(answer.text, label, q.id);
+      assert.equal(originalAnswerSymbol(q), label, q.id);
       assert.equal(q.correctAnswer.attribution.origin, "official");
       checked++;
     }
   }
-  assert.equal(checked, 189);
+  assert.equal(checked, currentPublishedCount);
 });
 test("license validation rejects notice damage, dependency changes and unlisted bundle packages", () => {
   const root = process.cwd(),

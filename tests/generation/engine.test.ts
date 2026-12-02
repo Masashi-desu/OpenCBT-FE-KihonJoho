@@ -1,6 +1,6 @@
 import { stage1MorningSources } from "../helpers/published-source-scope";
 import { isOfficialBookletQuestion } from "../../src/core/official-booklet";
-import { currentSourceOriginals } from "../fixtures/current-source-scope";
+import { currentSourceOriginals, originalAnswerSymbol } from "../fixtures/current-source-scope";
 import {assertPublishedSourceScope, isDeclaredExtensionAsset, publishedSourceScope} from '../helpers/published-source-scope';
 import reviewedSpring2016 from '../../scripts/source-evidence/stage3-s3-001-review.json';
 import reviewedAutumn2016 from '../../scripts/source-evidence/stage3-s3-002-review.json';
@@ -39,7 +39,7 @@ const legacyTemplate = () => ({
     fs.readFileSync("docs/public/data/questions/diagram-base.json", "utf8"),
   ),
 });
-test("distribution gate: real sources, official answer keys, JIS exclusion and Schema", async () => {
+test("distribution gate: real sources, official answer keys, adapted JIS-dependent source and Schema", async () => {
   const b = fixture();
   await validateBundle(b);
   assertPublishedSourceScope(b);
@@ -67,7 +67,7 @@ test("distribution gate: real sources, official answer keys, JIS exclusion and S
     ref.locator.timeSlot === "午前" && ref.locator.year !== undefined && q.learning.tags.includes(`legacy-${ref.locator.year}`))),
     "AM source classifications remain attached to the official year");
   assert.equal(b.questions.filter(q => isOfficialBookletQuestion(q) && q.origin.sourceRefs.some(ref => ref.locator.timeSlot === "午後")).length, publishedSourceScope.afternoonCount);
-  assert(!b.questions.some((q) => q.id === "question-ipa-2025-b-6"));
+  assert.deepEqual(b.questions.find(q => q.id === "question-ipa-2025-b-6")?.assetRefs, []);
   const keys = {
     2023: { A: "ウウエエイウイエウウエウエウエイウウエア", B: "アクエエエア" },
     2024: { A: "ウエイエウアウウウエウエウウエエアエエア", B: "イエエイオウ" },
@@ -79,15 +79,7 @@ test("distribution gate: real sources, official answer keys, JIS exclusion and S
       year = r.locator.year as keyof typeof keys,
       n = Number(r.locator.questionNumber);
     assert.equal(
-      q.choices.find((c) => c.id === q.correctAnswer.choiceId)!.content
-        .blocks[0].type,
-      "paragraph",
-    );
-    assert.equal(
-      (
-        q.choices.find((c) => c.id === q.correctAnswer.choiceId)!.content
-          .blocks[0] as { text: string }
-      ).text,
+      originalAnswerSymbol(q),
       year ? keys[year][q.subject][n - 1] : r.sourceId.includes("-dec-a-") ? "エエエアイエイウエウウイエエエアエエエエアイアイアエイエアアエアウウイアエイイイウエウエイエエイアアエアエエイエウイイウ"[n - 1] : r.sourceId.includes("-dec-") ? "カウカエオアカエウカアエウクアクカエエカ"[n - 1] : "カウアイウオ"[n - 1],
     );
   }

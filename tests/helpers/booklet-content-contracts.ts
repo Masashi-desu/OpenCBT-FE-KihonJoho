@@ -2,6 +2,7 @@
  * Existing callback bodies and64 seeded inputs are retained without weakening
  * the all-choice, finite-capacity or diagram assertions. Old multi-answer PM
  * definitions keep their separate independent per-major content tests. */
+import { labels } from "../../src/core/types";
 import { isOfficialBookletQuestion } from "../../src/core/official-booklet";
 import { bookletRows, partitionBookletRows } from "./generation-paths/scope";
 import { isAdditionalStage3MorningSource } from "../../src/core/generators/stage3-morning-booklet-extension-contract";
@@ -50,7 +51,7 @@ export async function registerBookletContentContractTests(scope: string) {
     assert(correctIndex >= 0);
     if (adaptedEdition) {
       assert.equal(original.choiceShuffleAllowed, false);
-      assert.equal("アイウエ"[correctIndex], d.sourceAnswer);
+      assert.equal(labels[correctIndex], d.sourceAnswer);
       assert.equal(base.choices.findIndex(choice => choice.id === base.correctAnswer.choiceId), correctIndex);
     } else {
       const correctOriginal = original.choices[correctIndex].content.blocks[0];

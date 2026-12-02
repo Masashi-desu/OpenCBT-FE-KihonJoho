@@ -1,5 +1,5 @@
 import {reviewedStemForm} from "../fixtures/reviewed-stem-form";
-import { currentSourceOriginals, currentSourceTemplates } from "../fixtures/current-source-scope";
+import { currentPublishedCount, currentSourceOriginals, currentSourceTemplates } from "../fixtures/current-source-scope";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
@@ -130,15 +130,15 @@ const sourceOf = (base: Question) =>
 test("every eligible original has a reviewed premise and notation record", () => {
   const b = fixture();
   const originals = currentSourceOriginals(b);
-  assert.equal(originals.length, 189);
+  assert.equal(originals.length, currentPublishedCount);
   assert.deepEqual(
     Object.keys(sourcePrerequisites).sort(),
     originals.map((q) => q.id.replace("question-ipa-", "")).sort(),
   );
-  assert(!("2025-b-6" in sourcePrerequisites));
+  assert("2025-b-6" in sourcePrerequisites);
 });
 
-test("all 189 sources display their required premises, notation, units and comments at baseline and changed inputs", async (ctx) => {
+test("all current sources display their required premises, notation, units and comments at baseline and changed inputs", async (ctx) => {
   const b = fixture();
   let checked = 0;
   for (const t of currentSourceTemplates(b)) {
@@ -207,7 +207,7 @@ test("all 189 sources display their required premises, notation, units and comme
   }
   assert(checked > 2000);
   ctx.diagnostic(
-    `189 baseline questions and ${checked} generated inputs checked in rendered question content.`,
+    `${currentPublishedCount} baseline questions and ${checked} generated inputs checked in rendered question content.`,
   );
 });
 

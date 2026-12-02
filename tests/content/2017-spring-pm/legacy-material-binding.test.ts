@@ -31,7 +31,7 @@ export const badMaterials:Record<string,(q:Question,t:Template)=>void>={
  version:(q,t)=>{t.generatorRef.version='3.1.0'},
  parent:q=>{q.origin.derivedFrom=[{questionId:'question-ipa-2023-a-1',revision:1}]},
 };
-const inject=async(fn:()=>Promise<void>)=>{const before=[...additionalDefinitions];assert(!before.some(d=>d.source===definition.source));(additionalDefinitions as import('../../../src/core/generators/definition').GenerationDefinition[]).push(definition);try{await fn()}finally{additionalDefinitions.splice(before.length);before.forEach((d,i)=>assert.equal(additionalDefinitions[i],d));assert.equal(additionalDefinitions.length,176)}};
+const inject=async(fn:()=>Promise<void>)=>{const before=[...additionalDefinitions];assert(!before.some(d=>d.source===definition.source));(additionalDefinitions as import('../../../src/core/generators/definition').GenerationDefinition[]).push(definition);try{await fn()}finally{additionalDefinitions.splice(before.length);before.forEach((d,i)=>assert.equal(additionalDefinitions[i],d));assert.equal(additionalDefinitions.length,before.length)}};
 test('reviewed p13 credit survives all four real binds and complete included carrier; source excluded bytes unchanged',async()=>{
  const source=(await legacy2017Pm3Records({collection:metadata.collection,rendered:metadata})).bundle,bytes=JSON.stringify(source);
  await inject(async()=>{const {bundle,base,template}=await legacy2017Pm3TestCarrier(source);await validateBundle(bundle);validateSourceFormat(base,template);
