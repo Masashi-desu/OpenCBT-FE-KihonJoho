@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3130件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2551問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3139件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2560問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -3434,6 +3434,7 @@
 | [旧午前問8 p.5](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=5) | generator-source-2004h16h-fe-am-8@3.7.0 | 比較関数の入れ子と必要十分条件。比較する二組の整数と求める返却値：0〜3（0） | 文章／4択 |
 | [旧午前問9 p.6](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=6) | generator-source-2004h16h-fe-am-9@3.7.0 | 二段の分岐と論理式。AとBの各真偽から到達する二つの出口：0〜3（0） | 文章・図／4択 |
 | [旧午前問10 p.6](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=6) | generator-source-2004h16h-fe-am-10@3.7.0 | 指定数の符号を作る最小桁数。作る符号の種類の数：0〜3（0） | 文章／4択 |
+| [旧午前問11 p.7](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=7) | generator-source-2004h16h-fe-am-11@3.7.0 | 探索方法と実行時間のオーダ。探すキーの位置と回数：0〜3（0） | 文章・表／4択 |
 | [旧午前問12 p.7](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=7) | generator-source-2004h16h-fe-am-12@3.7.0 | 一つのスタックで出力可能な順。4個のデータの到着順：0〜3（0） | 文章／4択 |
 | [旧午前問13 p.7](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=7) | generator-source-2004h16h-fe-am-13@3.7.0 | ハッシュ値が最初に衝突するデータ。剰余の除数と衝突する16進データ：0〜3（0） | 文章／4択 |
 | [旧午前問14 p.8](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=8) | generator-source-2004h16h-fe-am-14@3.7.0 | 相互再帰する二関数の戻り値。二つの関数を呼び出す起点の非負整数：0〜3（0） | 文章・コード／4択 |
@@ -3445,7 +3446,9 @@
 | [旧午前問20 p.10](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=10) | generator-source-2004h16h-fe-am-20@3.7.0 | 記憶階層で最短のアクセス時間。アクセス時間を比べる媒体の組合せ：0〜3（0） | 文章／4択 |
 | [旧午前問21 p.10](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=10) | generator-source-2004h16h-fe-am-21@3.7.0 | 磁気ディスクの平均待ち時間。磁気ディスクの回転数と平均位置決め時間：0〜3（0） | 文章／4択 |
 | [旧午前問22 p.10](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=10) | generator-source-2004h16h-fe-am-22@3.7.0 | ブロックを記録する磁気ディスクのシリンダ数。レコード長、件数、ブロック化、ディスクの仕様：0〜3（0） | 文章・表／4択 |
+| [旧午前問23 p.11](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=11) | generator-source-2004h16h-fe-am-23@3.7.0 | RAIDの並列転送と冗長化。説明の対象と比較条件：0〜3（0） | 文章／4択 |
 | [旧午前問24 p.11](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=11) | generator-source-2004h16h-fe-am-24@3.7.0 | 記憶媒体のフォーマット処理。物理レイアウト、区画、ファイルシステム、検査の範囲：0〜3（0） | 文章／4択 |
+| [旧午前問25 p.11](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=11) | generator-source-2004h16h-fe-am-25@3.7.0 | IEEE 1394とUSBの接続時の共通点。説明の対象と比較条件：0〜3（0） | 文章／4択 |
 | [旧午前問26 p.12](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=12) | generator-source-2004h16h-fe-am-26@3.7.0 | 画素の発光・透過で区別する表示装置。動作原理を説明する画面の方式：0〜3（0） | 文章／4択 |
 | [旧午前問27 p.12](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=12) | generator-source-2004h16h-fe-am-27@3.7.0 | ページプリンタの印刷イメージ。混在データの受渡しと印刷イメージを作る場所：0〜3（0） | 文章／4択 |
 | [旧午前問28 p.12](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=12) | generator-source-2004h16h-fe-am-28@3.7.0 | CADで使うポインティングデバイス。得る入力の種類と入力装置：0〜3（0） | 文章／4択 |
@@ -3459,18 +3462,23 @@
 | [旧午前問36 p.16](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=16) | generator-source-2004h16h-fe-am-36@3.7.0 | クライアントサーバシステムと専用化。専用サーバ・端末更新・分散防御・処理連鎖の条件：0〜3（0） | 文章／4択 |
 | [旧午前問37 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=17) | generator-source-2004h16h-fe-am-37@3.7.0 | 遊休時間から求めるCPUの平均使用率。各月の遊休時間と使用率の組：0〜3（0） | 文章・表／4択 |
 | [旧午前問38 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=17) | generator-source-2004h16h-fe-am-38@3.7.0 | 処理件数が増えるサーバのCPU処理時間。CPU命令・入出力時間・件数の増加率の組：0〜3（0） | 文章／4択 |
+| [旧午前問39 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=18) | generator-source-2004h16h-fe-am-39@3.7.0 | 迂回経路をもつルータ3台のLAN設備の稼働率。各ルータの故障率：0〜3（0） | 文章・図／4択 |
 | [旧午前問40 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=18) | generator-source-2004h16h-fe-am-40@3.7.0 | TCP/IPネットワークのDNSサーバ。TCP/IPネットワークで役割を担うサービス：0〜3（0） | 文章／4択 |
 | [旧午前問41 p.19](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=19) | generator-source-2004h16h-fe-am-41@3.7.0 | オーバレイ構造で参照できるモジュール。オーバレイ階層と参照元・参照先の組：0〜3（0） | 文章・図／4択 |
 | [旧午前問42 p.19](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=19) | generator-source-2004h16h-fe-am-42@3.7.0 | 複数プロセスから呼び出せるプログラム。プログラムの呼出し方と実行状態：0〜3（0） | 文章／4択 |
 | [旧午前問43 p.20](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=20) | generator-source-2004h16h-fe-am-43@3.7.0 | 木構造と他のデータ構造。データの構造と取り出し方：0〜3（0） | 文章／4択 |
 | [旧午前問44 p.20](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=20) | generator-source-2004h16h-fe-am-44@3.7.0 | 翻訳する処理系と逐次解釈する処理系。翻訳時と実行時に使える情報と対話機能：0〜3（0） | 文章／4択 |
 | [旧午前問45 p.20](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=20) | generator-source-2004h16h-fe-am-45@3.7.0 | モジュールを実行時に結合する方式。解釈、読込み、モジュール結合の時期：0〜3（0） | 文章／4択 |
+| [旧午前問46 p.21](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=21) | generator-source-2004h16h-fe-am-46@3.7.0 | Javaと同時代の言語を識別する特徴。説明の対象と比較条件：0〜3（0） | 文章／4択 |
 | [旧午前問47 p.21](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=21) | generator-source-2004h16h-fe-am-47@3.7.0 | XMLの要素とタグ。XMLの空要素・タグ・ルートの条件：0〜3（0） | 文章／4択 |
 | [旧午前問48 p.21](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=21) | generator-source-2004h16h-fe-am-48@3.7.0 | オブジェクト指向開発で使う表記法。開発対象に使う表記・統合・部品・業務管理：0〜3（0） | 文章／4択 |
+| [旧午前問49 p.22](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=22) | generator-source-2004h16h-fe-am-49@3.7.0 | 大規模開発で用いるモデルの識別。説明の対象と比較条件：0〜3（0） | 文章／4択 |
 | [旧午前問50 p.22](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=22) | generator-source-2004h16h-fe-am-50@3.7.0 | 図で用いられた表記法の識別。図で示すデータ・状態・処理・トークンの関係：0〜3（0） | 文章・図／4択 |
 | [旧午前問51 p.22](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=22) | generator-source-2004h16h-fe-am-51@3.7.0 | 業務システムのコード設計。業務コードの利用者と設計段階の課題：0〜3（0） | 文章／4択 |
 | [旧午前問52 p.23](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=23) | generator-source-2004h16h-fe-am-52@3.7.0 | ホワイトボックステストと結合テスト。テストの観点と結合する順序：0〜3（0） | 文章／4択 |
+| [旧午前問53 p.23](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=23) | generator-source-2004h16h-fe-am-53@3.7.0 | バグ管理図の終盤の推移から考えられる状況。右端における三つの系列の推移：0〜3（0） | 文章・図／4択 |
 | [旧午前問54 p.24](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=24) | generator-source-2004h16h-fe-am-54@3.7.0 | プロジェクトが完了する最短日数。対象・判断条件：0〜3（0） | 文章・図／4択 |
+| [旧午前問55 p.24](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=24) | generator-source-2004h16h-fe-am-55@3.7.0 | システム開発の工数見積り。説明の対象と比較条件：0〜3（0） | 文章／4択 |
 | [旧午前問56 p.25](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=25) | generator-source-2004h16h-fe-am-56@3.7.0 | 運用テストで見つかった誤りの修復。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問57 p.25](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=25) | generator-source-2004h16h-fe-am-57@3.7.0 | データのバックアップ方法。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問58 p.26](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=26) | generator-source-2004h16h-fe-am-58@3.7.0 | 重み付きの検査文字。対象・判断条件：0〜3（0） | 文章／4択 |
@@ -3488,6 +3496,7 @@
 | [旧午前問70 p.30](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=30) | generator-source-2004h16h-fe-am-70@3.7.0 | DBMSの機能。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問71 p.30](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=30) | generator-source-2004h16h-fe-am-71@3.7.0 | ディジタル署名で使うかぎ。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問72 p.30](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=30) | generator-source-2004h16h-fe-am-72@3.7.0 | データの不正な改ざんや破壊を防ぐ。対象・判断条件：0〜3（0） | 文章／4択 |
+| [旧午前問73 p.31](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=31) | generator-source-2004h16h-fe-am-73@3.7.0 | 文字コードと文字集合の特徴。説明の対象と比較条件：0〜3（0） | 文章／4択 |
 | [旧午前問74 p.31](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=31) | generator-source-2004h16h-fe-am-74@3.7.0 | SCMと経営管理の方式。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問75 p.32](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=32) | generator-source-2004h16h-fe-am-75@3.7.0 | 先入先出法による棚卸資産の評価。対象・判断条件：0〜3（0） | 文章・図／4択 |
 | [旧午前問76 p.32](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=32) | generator-source-2004h16h-fe-am-76@3.7.0 | 作業時間を見積もる方法。対象・判断条件：0〜3（0） | 文章／4択 |
@@ -4736,6 +4745,7 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | legacy-2004-spring-am-54-activities | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-spring-am-54-activities」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2004-spring-am-75-inventory | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-spring-am-75-inventory」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2004-spring-am-77-histogram | 0：0〜3、1：0〜3 | 問題集が所有する有限入力16組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-spring-am-77-histogram」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2004-spring-am-39-routers | 0：0〜0 | 問題集が所有する有限入力1組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-spring-am-39-routers」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2004-spring-pm-1-addition-example | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-spring-pm-1-addition-example」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2004-spring-pm-1-states | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-spring-pm-1-states」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2004-spring-pm-1-bit-array | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-spring-pm-1-bit-array」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
@@ -22808,6 +22818,16 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | `[3,1]` | 縦軸は度数，横軸はバグ摘出率。2区間目の直後に管理下限SL，13区間目の直後に管理上限SU。左からの棒の相対高さは0，0，1，2，4，6，8，10，8，6，4，2，1，0（目盛の数値は示さない）。 |
 | `[3,2]` | 縦軸は度数，横軸はバグ摘出率。2区間目の直後に管理下限SL，13区間目の直後に管理上限SU。左からの棒の相対高さは0，2，2，2，4，4，8，4，4，2，4，8，4，4，2，2，0（目盛の数値は示さない）。 |
 | `[3,3]` | 縦軸は度数，横軸はバグ摘出率。1区間目の直後に管理下限SL，12区間目の直後に管理上限SU。左からの棒の相対高さは0，8，10，10，8，7，5，4，3，2，1，1，0（目盛の数値は示さない）。 |
+
+</details>
+
+### legacy-2004-spring-am-39-routers
+
+<details><summary>許可する1組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | クライアントはLAN1、サーバはLAN3に接続。ルータ1がLAN1とLAN3、ルータ2がLAN1とLAN2、ルータ3がLAN2とLAN3を結ぶ。 |
 
 </details>
 

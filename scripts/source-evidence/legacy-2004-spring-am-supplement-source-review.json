@@ -1,0 +1,283 @@
+{
+  "collectionId": "2004h16h-fe-am",
+  "taskId": "S3-051",
+  "checkedOn": "2026-12-02",
+  "status": "official_source_and_adaptation_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2004h16h-fe-am-qs",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf",
+    "sha256": "062203efdf3f0b135ac0b39bd62cd7c3245dd41c718de46aa44b1d3bab7987f3"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2004h16h-fe-am-ans",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf",
+    "sha256": "e42398e25813b8e559642dfa7bbadb76387169536d457548cc51d63648f7cfa3"
+  },
+  "materialReview": {
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "classification": "official_adaptation",
+    "boundary": "事実・原条件と答えを確認し、教材で追加したモデル・版と用途を明示。第三者の図版・規格文を転載しない。"
+  },
+  "questions": [
+    {
+      "number": 11,
+      "physicalAndPrintedPage": 7,
+      "officialKey": "ア",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=7",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "原文が実行時間のオーダを定数倍で抑えられるという上界で定義する。通常の2分探索と線形探索はそれぞれlog₂nとnで抑えられるので、さらにn log₂nとn²でも抑えられる。ハッシュ探索の1は両肢で同じ。公式アとイがともに本文の条件を満たす。",
+      "addedConditions": "整列済み配列と構築済みハッシュ表で前処理を除き、指定した位置のキーを指定回数探す。実処理と同じ増加率を選び、ハッシュ値は定数時間で計算でき、負荷率一定で探索中に衝突しないとする。",
+      "independentCheck": "未存在・中央・先頭のキーで実際の比較回数を数え、緊密なオーダを独立判定する。原文が定める上界だけではアとイが共に成立する。",
+      "references": [
+        {
+          "key": "alg",
+          "publisher": "NIST",
+          "title": "Dictionary of Algorithms and Data Structures",
+          "section": "binary search",
+          "url": "https://www.nist.gov/dads/HTML/binarySearch.html",
+          "fact": "探索区間を半分に絞る。本文で操作位置・比較の尺度を定めて、より緩い上界との重複を避ける。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 23,
+      "physicalAndPrintedPage": 11,
+      "officialKey": "イ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=11",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "原題はアクセス動作をストライピングかミラーリングだけで判定する。1988年のRAID研究は、同じブロックを持つ複製ディスクから空いている側やシークの短い側を選んで読出し性能を改善する実装を記述する。原文は書込みや全ワークロード、主目的に限定していない。イに加え読出しについてエも成立し得る。",
+      "addedConditions": "各方式に同じ性能のディスクを使い、単一の長い連続データの転送を比較。ミラーは読出し分割・負荷分散なしとし、分割ストライプでは複数台を並列転送する。",
+      "independentCheck": "原図または方式記述から並列に転送するデータ量・コピーの区別を検算。ミラーの読出し最適化を許せば他肢も成立することを明記。",
+      "references": [
+        {
+          "key": "raid",
+          "publisher": "D. Patterson, G. Gibson, R. Katz, UC Berkeley",
+          "title": "A Case for Redundant Arrays of Inexpensive Disks",
+          "section": "Striping and mirrored disks",
+          "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/1988/Archive/CSD-88-479.pdf",
+          "fact": "ストライプは並列転送ができ、ミラーにも複数装置で読出しを処理する実装がある。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 25,
+      "physicalAndPrintedPage": 11,
+      "officialKey": "ア",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=11",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "ウは重複しないIDを設定する主体を利用者に限定していない。USB 2.0はホストが機器へ未使用の一意アドレスを設定し、IEEE 1394は自己識別時に同一バスのノードへ一意の物理IDを動的に設定する。利用者の手動設定なら不要だが、原文の一般的な通信上の設定として問う場合はアとウが成立する。",
+      "addedConditions": "選択肢のID設定は接続前に利用者が各機器へ手で付けるIDと定義する。USBやIEEE 1394の自動割当てと明確に区別する。",
+      "independentCheck": "USBのホスト割当て、1394の自己識別、原肢の共通特徴を照合し4肢の真偽を決める。",
+      "references": [
+        {
+          "key": "usb",
+          "publisher": "USB-IF",
+          "title": "Universal Serial Bus Specification Revision 2.0",
+          "section": "Chapters 4 and 9",
+          "url": "https://www.usb.org/document-library/usb-20-specification",
+          "fact": "ホットプラグとシリアル転送、機器の列挙とホストによるアドレス割当て。"
+        },
+        {
+          "key": "1394",
+          "publisher": "IETF",
+          "title": "RFC 2734 IPv4 over IEEE 1394",
+          "section": "Node IDs",
+          "url": "https://www.rfc-editor.org/rfc/rfc2734",
+          "fact": "トポロジ変更でノードIDは動的に再割当てされる。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 39,
+      "physicalAndPrintedPage": 18,
+      "officialKey": "イ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=18",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "故障率0.1と切替時間を指定するが、ルータ間の独立性を定めていない。3台が同時故障・同時復旧する場合は全体の稼働率が0.9、独立なら0.981。原題の条件で公式の0.981を一意に導けない。",
+      "addedConditions": "3台のルータの故障/稼働状態を同一時点で相互に独立とし、原条件の無瞬断切替を維持する。",
+      "independentCheck": "千の等確率状態を経路の成否で列挙し0.981。全ルータが同時停止する別モデルでは0.9。",
+      "references": [
+        {
+          "key": "nist",
+          "publisher": "NIST/SEMATECH",
+          "title": "e-Handbook of Statistical Methods",
+          "section": "8.1.8.3",
+          "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm",
+          "fact": "独立した並列経路の稼働を同時停止の補事象として求められる。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 46,
+      "physicalAndPrintedPage": 21,
+      "officialKey": "ア",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=21",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "p.21の公式アはJavaで成立する。ウも出題前のJavaの標準機能で実現できる。J2SE 1.4.0のBufferedReaderは、文字・行をバッファリングするテキスト処理向けAPIである。ListResourceBundleでパッケージのクラスに文字列キーと値の対応を定義し、パッケージ修飾名を指定して選べる。テキスト入力を行うJava例を独立実行して確認した。原紙の「結び付けることが可能」を特定の言語構文に限定する記述はない。",
+      "addedConditions": "連想配列をパッケージへ結び付けるとは、言語組込み機能で、以後の配列の参照・更新を指定パッケージのメソッドへ委譲することを指す。汎用ライブラリで連想表を保持できることはこの定義に含めない。「自然言語に近い」は英語に近い定形文とデータ部・手続き部で記述する言語の説明として扱う。",
+      "independentCheck": "当時のPerlの組込みtie（https://perldoc.perl.org/5.8.3/functions/tie）とJava言語仕様・ResourceBundle APIを区別する。Javaのネットワーク利用とオブジェクト指向、COBOLの定形文、Perlのtie、HTMLのリンクの4役割を固定し、各肢を検査する。",
+      "references": [
+        {
+          "key": "perl",
+          "publisher": "Perl",
+          "title": "Perl 5.8.3 documentation",
+          "section": "tie",
+          "url": "https://perldoc.perl.org/5.8.3/functions/tie",
+          "fact": "組込みのtieで変数の実装を指定したパッケージに委譲できる。"
+        },
+        {
+          "key": "java",
+          "publisher": "Sun Microsystems",
+          "title": "J2SE 1.4 API",
+          "section": "ResourceBundle",
+          "url": "https://docs.oracle.com/javase/jp/1.4/api/java/util/ResourceBundle.html",
+          "fact": "JavaのResourceBundleでキーと値を扱うライブラリ用途と、変数操作を委譲する言語機能は区別できる。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 49,
+      "physicalAndPrintedPage": 22,
+      "officialKey": "ウ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=22",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "p.22は独立性の高い部分を単位に設計・プログラミング・テストを反復する条件を示す。公式ウのスパイラルはBoehmの原論文でリスク評価を反復の識別要素とし、この条件だけで方式を識別できない。エの進化的プロトタイプモデルは、最初の計画で一部だけを実用評価できる小規模モデルへ育て、独立した機能を設計・実装・試験して段階的に追加・修正し、運用版へ拡張することができる。原文にはリスク評価や、試作は使い捨てという限定がない。",
+      "addedConditions": "各反復で目標・代替案・制約とリスクを分析し、その結果から次に設計・試験する範囲を決めると明示。",
+      "independentCheck": "Boehmのリスク駆動の反復と進化的プロトタイプを比較し、複合的な手法を例外として分ける。",
+      "references": [
+        {
+          "key": "spiral",
+          "publisher": "Barry W. Boehm",
+          "title": "A Spiral Model of Software Development and Enhancement",
+          "section": "Risk-driven iterative process",
+          "url": "https://doi.org/10.1109/2.59",
+          "fact": "リスク分析で各反復の活動を決める。進化的試作とも単に工程が反復する点では重なる。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 53,
+      "physicalAndPrintedPage": 23,
+      "officialKey": "ア",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=23",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "p.23では末尾に未消化テストと未解決バグが残り、累計摘出数を含む全系列が横ばいである。最後の増加直後に1件の難しいバグで試験が止まる公式アと、多数の摘出を整理するため試験が止まるイは、同じ曲線を作る。縦軸に数量がなく、摘出原因や停止のきっかけを示す付帯条件もない。横ばいに至ってからの新規摘出はゼロだが、時点4までに多数を摘出できるのでイの因果関係を排除できない。",
+      "addedConditions": "全肢を図の右端の観察区間について比較する。期間内にテスト項目の追加・除外はなく、未消化項目は実施した件数だけ減る。摘出は累計、同数は正の実績同士、収束は未消化・未解決がともに0へ近づくこととする。停止の原因を断定せず、各選択肢と推移が両立するかを問う。",
+      "independentCheck": "問題紙p.23と公式アを照合。4種の実描画の右端2区間から各系列の増減と終点を読み、表示する16肢の全文と独立した判定条件を対応させる。左右軸に数値の目盛がないため異なる軸の高さを比較せず、同数を主張する候補は片方の正の実績が欠けることで棄却する。右端の原因は可能性にとどめる。2007秋問47は描画の参考であり公式訂正ではない。",
+      "references": [],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 55,
+      "physicalAndPrintedPage": 24,
+      "officialKey": "ア",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=24",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "公式アは自社の生産性データを必須とする。Boehmの基本COCOMOは開発モード・コード規模と公表係数から工数を見積もり、自社実績での再調整がなくても利用できる。自社補正を必須とする前提は原文にない。",
+      "addedConditions": "基本COCOMOの開発モード・指数を固定して対象組織の乗数を推定する。同じ補足の中に校正で集める項目を列挙しない。ほかのケースはチームの差、開発工程の範囲、実装言語の確定状況を示す。",
+      "independentCheck": "基本モデルの公表係数と局所校正の反例、類推見積り、レビュー・テストの要員見積り、機能規模の測定を参照し、表示した4条件・全16肢を一意に判定する。",
+      "references": [
+        {
+          "key": "cocomo",
+          "publisher": "Barry W. Boehm",
+          "title": "Software Engineering Economics",
+          "section": "Basic COCOMO and calibration",
+          "url": "https://staff.emu.edu.tr/alexanderchefranov/Documents/CMPE412/Boehm1981%20COCOMO.pdf",
+          "fact": "基本モデルの公表係数は組織独自の校正を前提にしない。自社実績を用いた校正工程の場合には実績が必要である。"
+        },
+        {
+          "key": "calibration",
+          "publisher": "University of Southern California",
+          "title": "USC COCOMO II.1997 Reference Manual",
+          "section": "Calibrating the Model, reference to COCOMO 81",
+          "url": "https://www.cs.montana.edu/courses/spring2004/352/public/cocomo/referman.pdf",
+          "fact": "旧COCOMOにおける既知の指数の係数校正は、プロジェクトの規模と工数実績を対応させて行う。"
+        },
+        {
+          "key": "ifpug",
+          "publisher": "IEC / ISO",
+          "title": "ISO/IEC 20926:2003",
+          "section": "IFPUG 4.1 functional size measurement method",
+          "url": "https://webstore.iec.ch/en/publication/21395",
+          "fact": "機能規模は利用者の要求機能を対象とする。測定に成果物のソース行数は要しない。"
+        },
+        {
+          "key": "verification",
+          "publisher": "NIST / IEEE",
+          "title": "FIPS PUB 132: IEEE Standard for Software Verification and Validation Plans",
+          "section": "3.4 Management of Software V&V",
+          "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/FIPS/fipspub132.pdf",
+          "fact": "検証計画にはスケジュール及び必要な人員・設備等の資源の計画が含まれる。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 73,
+      "physicalAndPrintedPage": 31,
+      "officialKey": "エ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_qs.pdf#page=31",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "公式エはUnicodeを2バイトの文字コードとして説明する。出題前に公開されたUnicode 3.1はU+20000などの補助漢字面を収録し、この符号位置はUTF-16でも4バイトを要する。原題はBMPや初版に限定していない。",
+      "addedConditions": "Unicode 4.0のUTF-16と基本多言語面のUnicodeスカラー値1個を前提とし、バイト順マークを除く。漢字の統合や必要バイト数は解答後に説明する。ASCIIはパリティを除外し、JISと日本語EUCは出題当時の規格に限る。",
+      "independentCheck": "原冊子と公式エを含む4条件・全16肢を、規格別の査読記録と実符号で照合する。UTF-16のBMP・補助平面の境界、ASCII、JISの二つの文字集合、EUC-JPの一般漢字とSS2・SS3を区別する。",
+      "references": [
+        {
+          "key": "unicode",
+          "publisher": "The Unicode Consortium",
+          "title": "The Unicode Standard, Version 4.0",
+          "section": "Chapter 3.9, Unicode Encoding Forms; Chapter 11.1 / Appendix A",
+          "url": "https://www.unicode.org/versions/Unicode4.0.0/",
+          "fact": "BMPのスカラー値はUTF-16の1符号単位に収まる。補助平面と漢字統合の適用条件を区別する。"
+        },
+        {
+          "key": "han",
+          "publisher": "The Unicode Consortium",
+          "title": "The Unicode Standard, Version 4.0",
+          "section": "Chapter 11.1, Han",
+          "url": "https://www.unicode.org/versions/Unicode4.0.0/ch11.pdf",
+          "fact": "漢字統合には原規格分離や抽象字形などの原則がある。単に似ている字をすべて統合しない。"
+        },
+        {
+          "key": "ascii",
+          "publisher": "IETF / Vinton Cerf",
+          "title": "RFC 20: ASCII format for network interchange",
+          "section": "Character representation and code table",
+          "url": "https://datatracker.ietf.org/doc/html/rfc20",
+          "fact": "ASCIIの符号は7ビットで、英数字・記号・制御文字を含む。"
+        },
+        {
+          "key": "jis-kana",
+          "publisher": "IPSJ/ITSCJ International Registration Authority",
+          "title": "ISO-IR 13, Japanese Katakana",
+          "section": "ISO registered set 13",
+          "url": "https://itscj.ipsj.or.jp/ir/013.pdf",
+          "fact": "JIS X 0201の片仮名集合。ローマ字用集合に対応する別の集合として登録されている。"
+        },
+        {
+          "key": "jis-graphic",
+          "publisher": "IPSJ/ITSCJ International Registration Authority",
+          "title": "ISO-IR 87, Japanese Graphic Character Set for Information Interchange",
+          "section": "JIS C 6226-1983 (subsequently JIS X 0208)",
+          "url": "https://itscj.ipsj.or.jp/ir/087.pdf",
+          "fact": "漢字などを区点位置で表す日本の文字集合。"
+        },
+        {
+          "key": "euc",
+          "publisher": "IANA",
+          "title": "Character Sets",
+          "section": "EUC-JP (MIBenum 18)",
+          "url": "https://www.iana.org/assignments/character-sets/character-sets.xhtml",
+          "fact": "JIS X 0201の片仮名にはSS2、JIS X 0212の文字にはSS3を前置し、各集合の後続バイト数が異なる。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    }
+  ]
+}
