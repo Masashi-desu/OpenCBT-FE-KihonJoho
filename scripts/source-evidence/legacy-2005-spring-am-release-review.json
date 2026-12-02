@@ -3,7 +3,7 @@
   "taskId": "S3-047",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -39,8 +39,11 @@
     31,
     32,
     33,
+    34,
     35,
     36,
+    37,
+    38,
     39,
     40,
     41,
@@ -66,12 +69,15 @@
     61,
     62,
     63,
+    64,
     65,
     66,
     67,
+    68,
     69,
     70,
     71,
+    72,
     73,
     74,
     75,
@@ -81,67 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 34,
-      "reason": "p.16の各装置の稼働率Aと直列・並列の稼働条件は、同時に稼働する確率を定めない。A＝1/2で完全相関なら4構成すべて1/2になり、指定式の9/16を満たす構成がない。各装置が16等確率状態の8個ずつで稼働し、二つの直列枝が稼働する状態を各6個、重複3個にすると、ウだけが指定式の9/16を満たす。独立時には公式エが成立する。原文に独立性の指定がないため保留する。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 37,
-      "reason": "公式エは「仮想マシンを実装した環境上であれば，どこでも」アプレットを実行できると述べる。JDK 1.4.2当時も対応プラグイン・ブラウザや表示環境が必要。JVMは動作する一方、ヘッドレス時にAppletコンストラクタが例外になることを独立再現した。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 38,
-      "reason": "公式ウはSGML。イのHTMLもISO/IEC 15445:2000の国際規格で、タグと属性で文書構造を述べる。原題の記載に、別の文書型を定義できる一般化構文などSGMLに限定する条件がない。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 64,
-      "reason": "原紙p.28の公式イには秘密鍵での暗号化と公開鍵での復号だけがあり，署名の符号化・受信メッセージの照合・検証が書かれていない。2003年のRFC 3447は暗号化方式と署名方式を区別する。送信者の真正な公開鍵を受信者が持つ場合でも，例の素のRSAでは第三者がs=2を選び，公開鍵n=55・e=3からm=8を算出できる。mの秘密演算でもs=2になるため，復号だけで送信者本人と判定できない。原題の範囲では本人であることを一意に保証できない。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 68,
-      "reason": "インターネットVPNにて個人識別ができないとする公式エを、出題4年前のRFC 3193 §5.1.1にある利用者単位認証の構成が反証する。原題の問いは拠点間の機器認証だけに限定されていない。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 72,
-      "reason": "公式イは製品1個当たりの変動費を比較するが、原図の横軸が売上高のため図から比較できるのは変動費率。単価が異なる場合、原図の固定費・損益分岐点・両社の利益関係を満たしながらA社の単位変動費がB社より高くなる。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "9650e8342df75dda4dc2100cc67749f6e7386044ed8e2578ebac5a3686207a18",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-047-2005-spring-am/PREFLIGHT-REVIEW.json",
-      "sha256": "1bfc4a10841ec149194564b570c7f6399f9e9445ac563e49bcf8d303edf456da",
-      "byteLength": 7263
+      "path": "scripts/source-evidence/legacy-2005-spring-am-supplement-source-review.json",
+      "sha256": "235cf702a2d9a3e9abce0c2f4d0fe8b25dbcd14c5a62fcd258a76d6b3f679223",
+      "byteLength": 12106
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-047-2005-spring-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "76ddfc1ad87c670568a9e3014846e95ff4e7c55927307f410677aeec1b3ebf57",
-      "byteLength": 2959
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2005-spring-am/independent.log",
+      "sha256": "495ae3a59ddaa2ba36fdb368f448a78bb5608c1885ebeac717dd22fb36b71244",
+      "byteLength": 898
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-047/local.json",
-      "sha256": "ee0d3aa132af0c2a57d8fb9290d4c41b76eae4b6672d693a221372b7ca120e94",
-      "byteLength": 2256
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2005-spring-am/local-app.json",
+      "sha256": "29eb03554e5b5c5815eef49969ac150624617ee63b69defa9b9e5427e02617d5",
+      "byteLength": 461
     }
   },
   "questions": [
@@ -641,6 +610,21 @@
       ]
     },
     {
+      "number": 34,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-spring-am/legacy-2005-spring-am-supplement.test.ts",
+        "tests/content/2005-spring-am/legacy-2005-spring-am-integration.test.ts",
+        "tests/booklets/2005-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 35,
       "checks": {
         "transcription": "pass",
@@ -666,6 +650,36 @@
       },
       "testFiles": [
         "tests/content/2005-spring-am/legacy-2005-spring-am-27-53.test.ts",
+        "tests/content/2005-spring-am/legacy-2005-spring-am-integration.test.ts",
+        "tests/booklets/2005-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 37,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-spring-am/legacy-2005-spring-am-supplement.test.ts",
+        "tests/content/2005-spring-am/legacy-2005-spring-am-integration.test.ts",
+        "tests/booklets/2005-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 38,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-spring-am/legacy-2005-spring-am-supplement.test.ts",
         "tests/content/2005-spring-am/legacy-2005-spring-am-integration.test.ts",
         "tests/booklets/2005-spring-am/content-contract.test.ts"
       ]
@@ -1046,6 +1060,21 @@
       ]
     },
     {
+      "number": 64,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-spring-am/legacy-2005-spring-am-supplement.test.ts",
+        "tests/content/2005-spring-am/legacy-2005-spring-am-integration.test.ts",
+        "tests/booklets/2005-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 65,
       "checks": {
         "transcription": "pass",
@@ -1091,6 +1120,21 @@
       ]
     },
     {
+      "number": 68,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-spring-am/legacy-2005-spring-am-supplement.test.ts",
+        "tests/content/2005-spring-am/legacy-2005-spring-am-integration.test.ts",
+        "tests/booklets/2005-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 69,
       "checks": {
         "transcription": "pass",
@@ -1131,6 +1175,21 @@
       },
       "testFiles": [
         "tests/content/2005-spring-am/legacy-2005-spring-am-54-80.test.ts",
+        "tests/content/2005-spring-am/legacy-2005-spring-am-integration.test.ts",
+        "tests/booklets/2005-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 72,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-spring-am/legacy-2005-spring-am-supplement.test.ts",
         "tests/content/2005-spring-am/legacy-2005-spring-am-integration.test.ts",
         "tests/booklets/2005-spring-am/content-contract.test.ts"
       ]
@@ -1254,6 +1313,29 @@
         "tests/content/2005-spring-am/legacy-2005-spring-am-integration.test.ts",
         "tests/booklets/2005-spring-am/content-contract.test.ts"
       ]
+    }
+  ],
+  "supplements": [
+    {
+      "previouslyHeld": [
+        34,
+        37,
+        38,
+        64,
+        68,
+        72
+      ],
+      "includedNumbers": [
+        34,
+        37,
+        38,
+        64,
+        68,
+        72
+      ],
+      "officialQuestionPaperSHA256": "9650e8342df75dda4dc2100cc67749f6e7386044ed8e2578ebac5a3686207a18",
+      "candidateCatalogSHA256": "00eda6fa32dc7116c3f9fb6a6b6b12da31f1a213cd123c6765a719595ae6ebec",
+      "verificationDate": "2026-12-02"
     }
   ]
 }

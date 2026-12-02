@@ -18303,8 +18303,11 @@
           "question-ipa-2005h17h-fe-am-31",
           "question-ipa-2005h17h-fe-am-32",
           "question-ipa-2005h17h-fe-am-33",
+          "question-ipa-2005h17h-fe-am-34",
           "question-ipa-2005h17h-fe-am-35",
           "question-ipa-2005h17h-fe-am-36",
+          "question-ipa-2005h17h-fe-am-37",
+          "question-ipa-2005h17h-fe-am-38",
           "question-ipa-2005h17h-fe-am-39",
           "question-ipa-2005h17h-fe-am-4",
           "question-ipa-2005h17h-fe-am-40",
@@ -18333,13 +18336,16 @@
           "question-ipa-2005h17h-fe-am-61",
           "question-ipa-2005h17h-fe-am-62",
           "question-ipa-2005h17h-fe-am-63",
+          "question-ipa-2005h17h-fe-am-64",
           "question-ipa-2005h17h-fe-am-65",
           "question-ipa-2005h17h-fe-am-66",
           "question-ipa-2005h17h-fe-am-67",
+          "question-ipa-2005h17h-fe-am-68",
           "question-ipa-2005h17h-fe-am-69",
           "question-ipa-2005h17h-fe-am-7",
           "question-ipa-2005h17h-fe-am-70",
           "question-ipa-2005h17h-fe-am-71",
+          "question-ipa-2005h17h-fe-am-72",
           "question-ipa-2005h17h-fe-am-73",
           "question-ipa-2005h17h-fe-am-74",
           "question-ipa-2005h17h-fe-am-75",
@@ -18379,8 +18385,11 @@
           "template-source-2005h17h-fe-am-31",
           "template-source-2005h17h-fe-am-32",
           "template-source-2005h17h-fe-am-33",
+          "template-source-2005h17h-fe-am-34",
           "template-source-2005h17h-fe-am-35",
           "template-source-2005h17h-fe-am-36",
+          "template-source-2005h17h-fe-am-37",
+          "template-source-2005h17h-fe-am-38",
           "template-source-2005h17h-fe-am-39",
           "template-source-2005h17h-fe-am-4",
           "template-source-2005h17h-fe-am-40",
@@ -18409,13 +18418,16 @@
           "template-source-2005h17h-fe-am-61",
           "template-source-2005h17h-fe-am-62",
           "template-source-2005h17h-fe-am-63",
+          "template-source-2005h17h-fe-am-64",
           "template-source-2005h17h-fe-am-65",
           "template-source-2005h17h-fe-am-66",
           "template-source-2005h17h-fe-am-67",
+          "template-source-2005h17h-fe-am-68",
           "template-source-2005h17h-fe-am-69",
           "template-source-2005h17h-fe-am-7",
           "template-source-2005h17h-fe-am-70",
           "template-source-2005h17h-fe-am-71",
+          "template-source-2005h17h-fe-am-72",
           "template-source-2005h17h-fe-am-73",
           "template-source-2005h17h-fe-am-74",
           "template-source-2005h17h-fe-am-75",
@@ -18433,7 +18445,7 @@
         ]
       },
       "diagnostics": [
-        "2005-spring-am: 74 domains, 296 valid inputs, 1480 initial draws, 296 draws with complete prior history; current-format domains retain all five paths."
+        "2005-spring-am: 80 domains, 320 valid inputs, 1600 initial draws, 320 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2005-spring-am/bookmarks.test.ts": {
@@ -18459,7 +18471,7 @@
       ]
     },
     "tests/booklets/2005-spring-am/content-contract.test.ts": {
-      "count": 74,
+      "count": 80,
       "scopes": [
         "2005-spring-am"
       ],
@@ -18537,7 +18549,13 @@
         "2005h17h-fe-am-77: baseline, source answer and 64 seeded parameter sets",
         "2005h17h-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2005h17h-fe-am-79: baseline, source answer and 64 seeded parameter sets",
-        "2005h17h-fe-am-80: baseline, source answer and 64 seeded parameter sets"
+        "2005h17h-fe-am-80: baseline, source answer and 64 seeded parameter sets",
+        "2005h17h-fe-am-34: baseline, source answer and 64 seeded parameter sets",
+        "2005h17h-fe-am-37: baseline, source answer and 64 seeded parameter sets",
+        "2005h17h-fe-am-38: baseline, source answer and 64 seeded parameter sets",
+        "2005h17h-fe-am-64: baseline, source answer and 64 seeded parameter sets",
+        "2005h17h-fe-am-68: baseline, source answer and 64 seeded parameter sets",
+        "2005h17h-fe-am-72: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -19782,6 +19800,12 @@
         "2005-autumn-am"
       ],
       "count": 4
+    },
+    "tests/content/2005-spring-am/legacy-2005-spring-am-supplement.test.ts": {
+      "scopes": [
+        "2005-spring-am"
+      ],
+      "count": 6
     }
   }
 }

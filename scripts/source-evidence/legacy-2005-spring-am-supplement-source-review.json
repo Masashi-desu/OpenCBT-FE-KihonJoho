@@ -1,0 +1,173 @@
+{
+  "collectionId": "2005h17h-fe-am",
+  "taskId": "S3-047",
+  "checkedOn": "2026-12-02",
+  "status": "official_source_and_adaptation_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2005h17h-fe-am-qs",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf",
+    "sha256": "9650e8342df75dda4dc2100cc67749f6e7386044ed8e2578ebac5a3686207a18"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2005h17h-fe-am-ans",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_ans.pdf",
+    "sha256": "e20aca37545024a7a3bde83c8ea1ff9e3b3b3b0203bdaa44be03742acd0a0e30"
+  },
+  "materialReview": {
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "classification": "official_adaptation",
+    "boundary": "事実・原条件と答えを確認し、教材で追加したモデル・版と用途を明示。第三者の図版・規格文を転載しない。"
+  },
+  "questions": [
+    {
+      "number": 34,
+      "physicalAndPrintedPage": 16,
+      "officialKey": "エ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=16",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "p.16の各装置の稼働率Aと直列・並列の稼働条件は、同時に稼働する確率を定めない。A＝1/2で完全相関なら4構成すべて1/2になり、指定式の9/16を満たす構成がない。各装置が16等確率状態の8個ずつで稼働し、二つの直列枝が稼働する状態を各6個、重複3個にすると、ウだけが指定式の9/16を満たす。独立時には公式エが成立する。原文に独立性の指定がないため保留する。",
+      "addedConditions": "各装置は同一稼働率で同時点の状態が相互に独立、切替・配線は完全とする。",
+      "independentCheck": "16通りの稼働/停止の状態から各構成を計数。A=1/2で目標は9/16、曲線の一致はAを動かして確認する。",
+      "references": [
+        {
+          "key": "nist-parallel",
+          "publisher": "NIST/SEMATECH",
+          "title": "e-Handbook of Statistical Methods",
+          "section": "8.1.8.3 Parallel model",
+          "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr183.htm",
+          "fact": "独立した並列要素は全台停止の補事象として評価する。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 37,
+      "physicalAndPrintedPage": 17,
+      "officialKey": "エ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=17",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "公式エは「仮想マシンを実装した環境上であれば，どこでも」アプレットを実行できると述べる。JDK 1.4.2当時も対応プラグイン・ブラウザや表示環境が必要。JVMは動作する一方、ヘッドレス時にAppletコンストラクタが例外になることを独立再現した。",
+      "addedConditions": "出題当時の互換Java環境を対象とし、アプレットホスト・対応VM・画面環境と必要な権限が揃う場合と明示する。",
+      "independentCheck": "仮想マシンだけで動くとの一般化はヘッドレス等の反例がある。原肢の「どこでも」が及ぶ範囲を明示し、アプレットの移植性と前提を分ける。",
+      "references": [
+        {
+          "key": "sun-plugin",
+          "publisher": "Sun Microsystems",
+          "title": "Java Plug-in Developer Guide",
+          "section": "J2SE 1.4.2",
+          "url": "https://www.oracle.com/technetwork/java/javase/plugin-dev-guide-1-159174.pdf",
+          "fact": "ブラウザのアプレット実行には対応するプラグイン等が必要。"
+        },
+        {
+          "key": "awt",
+          "publisher": "Sun/Oracle",
+          "title": "J2SE 1.4 AWT Enhancements",
+          "section": "Headless support",
+          "url": "https://docs.oracle.com/javase/8/docs/technotes/guides/awt/1.4/AWTChanges.html#headless",
+          "fact": "画面等を備えない環境があり、VM実装の存在だけではGUIプログラムの動作を保証しない。"
+        },
+        {
+          "key": "cpp-history",
+          "publisher": "Bjarne Stroustrup",
+          "title": "A History of C++: 1979–1991",
+          "section": "C with Classes",
+          "url": "https://www.stroustrup.com/hopl2.pdf",
+          "fact": "言語の設計者が初期のC with ClassesとC++の設計を記録している。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 38,
+      "physicalAndPrintedPage": 17,
+      "officialKey": "ウ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=17",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "公式ウはSGML。イのHTMLもISO/IEC 15445:2000の国際規格で、タグと属性で文書構造を述べる。原題の記載に、別の文書型を定義できる一般化構文などSGMLに限定する条件がない。",
+      "addedConditions": "個別文書のマークアップに加え、別の文書型やそのタグ体系を定義するメタ言語を問うと明示する。",
+      "independentCheck": "ISO 8879（SGML）とISO/IEC 15445（HTML）を比較。標準であることだけでは両者が成立する。",
+      "references": [
+        {
+          "key": "sgml",
+          "publisher": "ISO",
+          "title": "ISO 8879:1986",
+          "section": "Standard Generalized Markup Language",
+          "url": "https://www.iso.org/standard/16387.html",
+          "fact": "文書型を記述できるSGMLを、個別の文書型であるHTMLと区別する。"
+        },
+        {
+          "key": "html",
+          "publisher": "W3C",
+          "title": "HTML 4.01",
+          "section": "Introduction to HTML 4",
+          "url": "https://www.w3.org/TR/html401/intro/intro.html",
+          "fact": "HTML 4はSGMLアプリケーション。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 64,
+      "physicalAndPrintedPage": 28,
+      "officialKey": "イ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=28",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "公式イは鍵の演算の方向だけを示す。署名符号化・受信内容との照合・公開鍵の真正性が原条件で規定されていない。",
+      "addedConditions": "RSA署名としてメッセージのハッシュと規定の符号化を扱い、認証済みの送信者公開鍵で受信内容と照合する旨を示す。原肢の秘密鍵処理・公開鍵処理も署名生成・検証として正確に表現する。",
+      "independentCheck": "RFC 3447 §8に従い暗号化と署名を区別。元の「暗号化と復号」だけでは本人や内容の真正性を証明できない。4肢の役割を維持してから採用。",
+      "references": [
+        {
+          "key": "rsa",
+          "publisher": "IETF",
+          "title": "RFC 3447 PKCS #1",
+          "section": "§8 Signature Schemes",
+          "url": "https://www.rfc-editor.org/rfc/rfc3447#section-8",
+          "fact": "メッセージの署名生成・署名検証と暗号化方式の違い。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 68,
+      "physicalAndPrintedPage": 30,
+      "officialKey": "エ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=30",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "インターネットVPNにて個人識別ができないとする公式エを、出題4年前のRFC 3193 §5.1.1にある利用者単位認証の構成が反証する。原題の問いは拠点間の機器認証だけに限定されていない。",
+      "addedConditions": "拠点間VPNは両拠点のゲートウェイ同士だけを認証し、個別利用者の認証・識別機能を組み込まない構成に限定する。",
+      "independentCheck": "4方式で認証主体を一覧化する。RFC 3193 §5.1.1の利用者認証例はVPN一般への言及と区別する。",
+      "references": [
+        {
+          "key": "vpn",
+          "publisher": "IETF",
+          "title": "RFC 3193 Securing L2TP using IPsec",
+          "section": "§5.1.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc3193#section-5.1.1",
+          "fact": "利用者認証を付加した方式もある。トンネル端点だけを認証する構成とは区別する。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 72,
+      "physicalAndPrintedPage": 33,
+      "officialKey": "イ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=33",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "公式イは製品1個当たりの変動費を比較するが、原図の横軸が売上高のため図から比較できるのは変動費率。単価が異なる場合、原図の固定費・損益分岐点・両社の利益関係を満たしながらA社の単位変動費がB社より高くなる。",
+      "addedConditions": "両社は単一製品を同じ一定単価で販売する。横軸は販売数量でなく原図どおり売上高とする。",
+      "independentCheck": "固定費70/30と損益分岐売上高100から変動費率0.3/0.7。各率に共通の販売単価を掛けて単位変動費を比較し、異なる単価の場合の逆転も保存。",
+      "references": [
+        {
+          "key": "bep",
+          "publisher": "内閣府",
+          "title": "平成16年度年次経済財政報告",
+          "section": "付注4-6",
+          "url": "https://www5.cao.go.jp/j-j/wp/wp-je04/pdf/04-006001.pdf",
+          "fact": "売上高と変動費率の関係。教材では単位変動費を比較するため同一の販売単価を補う。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    }
+  ]
+}

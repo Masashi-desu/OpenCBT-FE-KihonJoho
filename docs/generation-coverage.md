@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3124件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2545問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3130件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2551問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -3260,8 +3260,11 @@
 | [旧午前問31 p.15](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=15) | generator-source-2005h17h-fe-am-31@3.7.0 | データベースサーバの機能。データベースサーバで満たす処理要件：0〜3（0） | 文章／4択 |
 | [旧午前問32 p.15](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=15) | generator-source-2005h17h-fe-am-32@3.7.0 | コンピュータの運転構成。常用・予備と同時運転の方式：0〜3（0） | 文章／4択 |
 | [旧午前問33 p.15](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=15) | generator-source-2005h17h-fe-am-33@3.7.0 | システムの性能評価。性能評価で再現する業務負荷：0〜3（0） | 文章／4択 |
+| [旧午前問34 p.16](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=16) | generator-source-2005h17h-fe-am-34@3.7.0 | 稼働率の式に対応する装置の構成図。システム全体の稼働率の式：0〜3（0） | 文章・図／4択 |
 | [旧午前問35 p.16](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=16) | generator-source-2005h17h-fe-am-35@3.7.0 | サブネットマスクと使用可能なホスト。サブネットマスクのホスト部の長さ：0〜3（0） | 文章／4択 |
 | [旧午前問36 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=17) | generator-source-2005h17h-fe-am-36@3.7.0 | プログラムの再入可能性。再帰・再使用・再入・再配置の必要条件：0〜3（0） | 文章／4択 |
+| [旧午前問37 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=17) | generator-source-2005h17h-fe-am-37@3.7.0 | Javaと当時のアプレットの実行条件。説明の対象と前提：0〜3（0） | 文章／4択 |
+| [旧午前問38 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=17) | generator-source-2005h17h-fe-am-38@3.7.0 | 文書型を定義する仕組みと個別のマークアップ言語。説明の対象と前提：0〜3（0） | 文章／4択 |
 | [旧午前問39 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=18) | generator-source-2005h17h-fe-am-39@3.7.0 | 表計算で求める標準作業時間。三つの作業時間の重みと測定値：0〜3（0） | 文章・表／4択 |
 | [旧午前問40 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=18) | generator-source-2005h17h-fe-am-40@3.7.0 | 開発モデルの特徴。特徴を問う開発モデル：0〜3（0） | 文章／4択 |
 | [旧午前問41 p.19](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=19) | generator-source-2005h17h-fe-am-41@3.7.0 | E-R図の多重度と業務上の対応。商品の仕入れと発注・納品における関係の多重度：0〜3（0） | 文章・図／4択 |
@@ -3287,12 +3290,15 @@
 | [旧午前問61 p.27](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=27) | generator-source-2005h17h-fe-am-61@3.7.0 | 埋込型SQLにおける導出表の定義。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問62 p.28](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=28) | generator-source-2005h17h-fe-am-62@3.7.0 | データベースの再始動と回復処理。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問63 p.28](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=28) | generator-source-2005h17h-fe-am-63@3.7.0 | データベース管理者の職務。対象・判断条件：0〜3（0） | 文章／4択 |
+| [旧午前問64 p.28](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=28) | generator-source-2005h17h-fe-am-64@3.7.0 | 送信者の署名を検証する鍵と機密性を守る鍵。説明の対象と前提：0〜3（0） | 文章／4択 |
 | [旧午前問65 p.29](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=29) | generator-source-2005h17h-fe-am-65@3.7.0 | 認証局が作成する電子証明書。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問66 p.29](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=29) | generator-source-2005h17h-fe-am-66@3.7.0 | ウイルス定義ファイルの役割。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問67 p.30](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=30) | generator-source-2005h17h-fe-am-67@3.7.0 | 八進数で表したディレクトリのアクセス権。対象・判断条件：0〜3（0） | 文章／4択 |
+| [旧午前問68 p.30](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=30) | generator-source-2005h17h-fe-am-68@3.7.0 | 拠点間VPNの通信保護と認証主体。説明の対象と前提：0〜3（0） | 文章／4択 |
 | [旧午前問69 p.31](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=31) | generator-source-2005h17h-fe-am-69@3.7.0 | リスク分析での優先順位。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問70 p.31](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=31) | generator-source-2005h17h-fe-am-70@3.7.0 | ソフトウェア取引における購入者の責任。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問71 p.32](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=32) | generator-source-2005h17h-fe-am-71@3.7.0 | CRMの説明。対象・判断条件：0〜3（0） | 文章／4択 |
+| [旧午前問72 p.33](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=33) | generator-source-2005h17h-fe-am-72@3.7.0 | 損益分岐点のグラフから単位変動費と利益を比較する。A社・B社の費用線の切片：0〜3（0） | 文章・図／4択 |
 | [旧午前問73 p.33](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=33) | generator-source-2005h17h-fe-am-73@3.7.0 | 標準原価計算の説明。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問74 p.34](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=34) | generator-source-2005h17h-fe-am-74@3.7.0 | 系統図法の説明。対象・判断条件：0〜3（0） | 文章／4択 |
 | [旧午前問75 p.34](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_am_qs.pdf#page=34) | generator-source-2005h17h-fe-am-75@3.7.0 | 特性要因図の説明。対象・判断条件：0〜3（0） | 文章／4択 |
@@ -4678,6 +4684,8 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | legacy-2005-spring-am-26-computer | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-am-26-computer」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-am-41-entity-relationships | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-am-41-entity-relationships」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-am-45-defect-progress | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-am-45-defect-progress」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2005-spring-am-34-availability | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-am-34-availability」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2005-spring-am-72-profit | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-am-72-profit」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-1-list-shape | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-1-list-shape」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-1-list-memory | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-1-list-memory」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-2-replace-arrays | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-2-replace-arrays」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
@@ -22131,6 +22139,32 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | `[1]` | 横軸は時間。縦軸はテスト項目数とバグ数。上昇するバグ検出数の線と下降する未消化テスト項目数の線が途中で交差する。未解決バグ数の線は前半で増えた後に減る。後半、バグ検出数は横ばい。未消化テスト項目数と未解決バグ数はともに減少して、0に達する。 |
 | `[2]` | 横軸は時間。縦軸はテスト項目数とバグ数。上昇するバグ検出数の線と下降する未消化テスト項目数の線が途中で交差する。未解決バグ数の線は前半で増えた後に減る。後半、バグ検出数は増加し、未消化テスト項目数は横ばい、未解決バグ数は増加する。 |
 | `[3]` | 横軸は時間。縦軸はテスト項目数とバグ数。上昇するバグ検出数の線と下降する未消化テスト項目数の線が途中で交差する。未解決バグ数の線は前半で増えた後に減る。後半、バグ検出数は増加し、未消化テスト項目数はそれと同じ傾きの大きさで減少する。未解決バグ数は0に達する。 |
+
+</details>
+
+### legacy-2005-spring-am-34-availability
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 2台のXを並列に接続する。 |
+| `[1]` | 2台のXの並列群を二つ用意し、それらも並列に接続する。 |
+| `[2]` | 2台のXを直列につないだ枝を二つ用意し、それらを並列に接続する。 |
+| `[3]` | 2台のXを並列につないだ部分を二つ用意し、それらを直列に接続する。 |
+
+</details>
+
+### legacy-2005-spring-am-72-profit
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 左にA社、右にB社。各図の横軸は売上高、縦軸は収益・費用。原点から伸びる売上線と、A社では固定費70、B社では固定費30から伸びる費用線が、それぞれ売上高100の点で交わる。 |
+| `[1]` | 左にA社、右にB社。各図の横軸は売上高、縦軸は収益・費用。原点から伸びる売上線と、A社では固定費30、B社では固定費70から伸びる費用線が、それぞれ売上高100の点で交わる。 |
+| `[2]` | 左にA社、右にB社。各図の横軸は売上高、縦軸は収益・費用。原点から伸びる売上線と、A社では固定費60、B社では固定費40から伸びる費用線が、それぞれ売上高100の点で交わる。 |
+| `[3]` | 左にA社、右にB社。各図の横軸は売上高、縦軸は収益・費用。原点から伸びる売上線と、A社では固定費40、B社では固定費80から伸びる費用線が、それぞれ売上高100の点で交わる。 |
 
 </details>
 
