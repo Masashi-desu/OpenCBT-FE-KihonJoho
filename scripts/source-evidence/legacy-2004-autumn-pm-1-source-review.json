@@ -1,0 +1,32 @@
+{
+  "number": 1,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "paperSHA256": "6413e1304d250ae07dbfb170d5e48d4d42cf75bf97319bd3466c7d0caf8e57c6",
+  "answersSHA256": "67235608607b1e680c8512d9406a6b7d4857bdb3b7c140fd630fa12f68c6a80c",
+  "officialAnswer": "オオエク",
+  "rightsBoundary": "IPAの設問・解答の出典と教材側の改変を表示する。原紙の紙面画像は使用しない。階層図とDCT・FATの管理表を再作図した。",
+  "reviewNotes": "ディレクトリ木・管理表の未使用、後続、末尾の3状態、移動処理の上書き有無を4条件で検算する。",
+  "originalLimit": "p5は同じディレクトリ直下のファイルとディレクトリに共通の名前の重複禁止条件を定める。図2の初期状態ではdir2直下にfile1というディレクトリを作成できる。その後でdir1/file1をdir2へ移動すると、同名のファイルの有無だけを確認する公式の分岐を通り、DCTの上位ディレクトリを変更して重複を作る。設問1のFAT操作は公式解答と一致したが、設問2に同名ディレクトリも調べる選択肢がない。",
+  "editorialCondition": "移動処理の対象について、移動先には当該ファイルと同名のサブディレクトリがないという前提を補う。掃引対象の同名ファイルは従来どおり判定する。",
+  "primaryBasis": "問題p.5、図2とFAT/DCT仕様",
+  "sources": {
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/http://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_pm_ans.pdf"
+  },
+  "independentTest": "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-1.test.ts",
+  "answerBankAudit": [
+    "設問1のア・イは使用中の3、ウ・エは既存の6のリンクを書き換える。オは1→2→9を確保して既存の2チェーンを保つ。カは9→10まで確保して4セクタとなる。",
+    "設問2のア・ウはディレクトリ、イは移動先で上書き時のみ存在する。親を変えるのは移動元ファイルのエ。重複を調べるのはオ、既存のファイルを削除するのはク。カ・キ・ケはディレクトリや新規ファイルの操作である。"
+  ]
+}

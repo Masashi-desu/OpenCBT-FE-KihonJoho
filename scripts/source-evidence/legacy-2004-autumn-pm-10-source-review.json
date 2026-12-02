@@ -1,0 +1,41 @@
+{
+  "number": 10,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40
+  ],
+  "paperSHA256": "6413e1304d250ae07dbfb170d5e48d4d42cf75bf97319bd3466c7d0caf8e57c6",
+  "answersSHA256": "67235608607b1e680c8512d9406a6b7d4857bdb3b7c140fd630fa12f68c6a80c",
+  "officialAnswer": "アウアクオカウ",
+  "rightsBoundary": "IPAの設問・解答の出典と教材側の改変を表示する。原紙の紙面画像は使用しない。座標系・方向と入れ子の繰返しによる図形を独自に描き直した。",
+  "reviewNotes": "表示されたC文を全欄補完し、再帰的に展開した命令列の始点・終点・方向と照合する。",
+  "originalLimit": "p.36の回転値valには非負整数以外の上限が示されていない。p.37以降の原プログラムの空欄bを公式ウで補完すると、初期方向1に許されるINT_MAXを足してから4で割った余りを求める。32ビットintの加算があふれるため、数学上の方向0を保証できない。",
+  "editorialCondition": "0～3の方向に回転値を加える演算がintに収まるよう、非負の回転値をINT_MAX−3以下と教材側で明示する。",
+  "primaryBasis": "C99 6.5、6.5.5及び元の方向表",
+  "sources": {
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/http://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_pm_ans.pdf"
+  },
+  "independentTest": "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-10.test.ts",
+  "answerBankAudit": [
+    "aは先にスタックの段を増やすア。イは逆向き、ウ・エ・オは増減前の位置。bは全方向で和を4で割るウ。ア・イは周期が違い、エは折り返さず、オ・カ・キは回転値だけに剰余を適用する。",
+    "c,dでは水平の係数は偶数方向で(1−dir)、垂直は奇数方向で(dir−2)となる。ア・クだけが右/上/左/下の全4方向で成分と符号を満たす。残るイ～キ・ケ・コはゼロ側・符号・倍率のいずれかが違う。",
+    "eは残数が1より大きいとき戻るオ。エは余分に戻り、ア・イ・ウは正の残数で戻れない。fは一段外すカ、gは次命令ウ。ア・イは方向、エは前命令、オは使用外のスタック段。"
+  ],
+  "technicalReferences": [
+    {
+      "title": "WG14 N1256（C99訂正統合案）6.5第5段落、6.5.5",
+      "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf#page=79",
+      "use": "符号付き式の評価途中も表現可能範囲内である必要がある。教材の上限設定の根拠。原試験の訂正文書ではない。"
+    }
+  ]
+}

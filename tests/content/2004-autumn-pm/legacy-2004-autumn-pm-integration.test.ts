@@ -23,7 +23,13 @@ import { Content } from '../../../src/ui/Content';
 const bundle = readDistributionBundle();
 const collection = review.collectionId;
 const setId = 'set-annual-2004-autumn-pm';
-const held = review.held.map((row: { number: number }) => row.number);
+const editedQuestionPages = new Map<number, number[]>([
+  [1, [3, 4, 5, 6, 7]],
+  [6, [23, 24, 25]],
+  [10, [35, 36, 37, 38, 39, 40]],
+  [12, [47, 48, 49, 50, 51, 52]],
+]);
+const held = review.held.map(row => row.number).filter(number => !editedQuestionPages.has(number));
 const published = review.questions.filter(row => !held.includes(row.number));
 const totalFields = published.reduce((count, row) => count + row.answerSlots, 0);
 const totalMarks = published.reduce((count, row) => count + row.selectionMarks, 0);
@@ -70,9 +76,11 @@ test('S3-050 keeps the 13 official majors, matches official and admitted answer 
   assert(mix && mix.generationBindings.length === published.length);
   for (const [index, row] of published.entries()) {
     const question = original(row.number);
-    assert.equal(question.origin.kind, 'official_reprint');
-    assert.equal(question.origin.isModified, false);
-    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), row.pages);
+    const pages = editedQuestionPages.get(row.number);
+    assert.equal(question.origin.kind, pages ? 'official_adaptation' : 'official_reprint');
+    assert.equal(question.origin.isModified, Boolean(pages));
+    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), pages ? [pages[0]] : row.pages);
+    if (pages) assert.deepEqual(question.prompt.attribution.sourceRefs.map(source => source.locator.page), pages);
     assert(question.origin.sourceRefs.every(source => source.locator.year === 2004
       && source.locator.period === '秋期' && source.locator.timeSlot === '午後'));
     assert.equal(question.correctAnswer.attribution.sourceRefs[0].locator.page, 1);
@@ -118,7 +126,7 @@ test('S3-050 matches the source images and routes only the required language or 
   const hashes: Record<string, string> = review.assetSHA256ByPage;
   const assets = bundle.assets.filter(asset => asset.id.startsWith(`asset-ipa-${collection}-`));
   assert.deepEqual(assets.map(asset => asset.attribution.sourceRefs[0].locator.page).sort((a, b) => a! - b!), Object.keys(hashes).map(Number));
-  for (const page of [1, 64, ...review.questions.filter(row => held.includes(row.number)).flatMap(row => row.pages)])
+  for (const page of [1, 64, ...Array.from(editedQuestionPages.values()).flat(), ...review.questions.filter(row => held.includes(row.number)).flatMap(row => row.pages)])
     assert(!assets.some(asset => asset.attribution.sourceRefs[0].locator.page === page));
   for (const asset of assets) {
     const page = asset.attribution.sourceRefs[0].locator.page!;

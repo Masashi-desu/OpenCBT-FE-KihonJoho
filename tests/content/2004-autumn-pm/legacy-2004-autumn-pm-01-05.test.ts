@@ -6,8 +6,8 @@ import type { Block, Question } from '../../../src/core/types';
 import { displayedAnswerParts, gradeAnswer } from '../../../src/core/answers';
 import type { GeneratedBody } from '../../../src/core/generators/definition';
 import { legacy2004AutumnPm01To05Definitions as definitions } from '../../../src/core/generators/legacy-2004-autumn-pm-01-05';
-import { legacy2004AutumnPm0105Figures as figures } from '../../../src/core/generators/legacy-2004-autumn-pm-01-05-figures';
-import { legacy2004AutumnPm0105FigureRenderers as renderers } from '../../../src/ui/Legacy2004AutumnPm0105Figures';
+import { autumn2004PmFigures as figures } from '../../../src/core/generators/legacy-2004-autumn-pm-figures';
+import { autumn2004PmFigureRenderers as renderers } from '../../../src/ui/Legacy2004AutumnPmFigures';
 import { autumn2004Pm01To05Specs as specs } from '../../../scripts/legacy-2004-autumn-pm-01-05-specs';
 
 const indices=[0,1,2,3], marks='アイウエオカキクケコ';
@@ -310,5 +310,6 @@ test('入力条件と解答図の全図種をSVGの見出しと説明に対応�
       seen.add(profile+'-'+values.join('-'));
     }
   }
-  assert.equal(seen.size,29);
+  assert(seen.has('legacy-2004-autumn-pm-1-directory-0'));
+  assert.equal(seen.size,30);
 });

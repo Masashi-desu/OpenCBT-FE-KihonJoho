@@ -1,0 +1,30 @@
+{
+  "number": 6,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    23,
+    24,
+    25
+  ],
+  "paperSHA256": "6413e1304d250ae07dbfb170d5e48d4d42cf75bf97319bd3466c7d0caf8e57c6",
+  "answersSHA256": "67235608607b1e680c8512d9406a6b7d4857bdb3b7c140fd630fa12f68c6a80c",
+  "officialAnswer": "カイウク",
+  "rightsBoundary": "IPAの設問・解答の出典と教材側の改変を表示する。原紙の紙面画像は使用しない。設問にある4区分のうち必要なコード値と変換例を記載し、例示したバイトが出力へ対応する位置を表にした。JIS規格の表は転載しない。",
+  "reviewNotes": "解答の4式をCでコンパイルし、ASCII・片仮名の許容値および終端を算術参照解と比較する。",
+  "originalLimit": "原紙には出力容量の指定があるが、入出力領域が重ならない旨の指定がない。両者が重なる場合には未読の入力を上書きし得るため、公式解答を適用する条件を教材に明記する。",
+  "editorialCondition": "inputとoutputは重ならない独立した領域と明示し、終端を含め必要な出力容量を確保する。",
+  "primaryBasis": "問題のコード区分・数例・容量条件",
+  "sources": {
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/http://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_pm_ans.pdf"
+  },
+  "independentTest": "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-6.test.ts",
+  "answerBankAudit": [
+    "a,dはカの文字値とクのポインタ前進。ア・キは文字値を渡さず、イは更新不可、ウは文字自体を変更し、エ・オは文字の再間接参照を要求する。",
+    "b,cのイは上位4ビットを下位へ、ウは下位4ビットのみを残す。ア・エは上位桁を0～15に寄せず、XORのオ・カとORのキ・クは不要なビットを捨てない。低位の出力場所を先に書く条件では順序が逆になる。"
+  ]
+}

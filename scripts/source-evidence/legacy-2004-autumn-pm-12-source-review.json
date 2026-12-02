@@ -1,0 +1,47 @@
+{
+  "number": 12,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    47,
+    48,
+    49,
+    50,
+    51,
+    52
+  ],
+  "paperSHA256": "6413e1304d250ae07dbfb170d5e48d4d42cf75bf97319bd3466c7d0caf8e57c6",
+  "answersSHA256": "67235608607b1e680c8512d9406a6b7d4857bdb3b7c140fd630fa12f68c6a80c",
+  "officialAnswer": "ウエイエウアウ",
+  "rightsBoundary": "IPAの設問・解答の出典と教材側の改変を表示する。原紙の紙面画像は使用しない。時刻・通話時間から通話例の時間図を描き直し、使用するメソッドの動作を設問に必要な範囲で要約した。外部API文書の文章は転載しない。",
+  "reviewNotes": "着信・終了を時刻順に並べる独立解法で待ち時間と同時通話数を検算し、時刻差・排他対象・待機条件・取得ループ・四捨五入の選択を検査する。",
+  "originalLimit": "p.52が実時間8秒と明記する一方、公式補完したJavaは通話や次の着信をThread.sleepとSystem.currentTimeMillisで扱い、8秒時点のスケジューリングを固定しない。公式ウの2人は、第1通話が7秒で終わる理想時刻で成立する。0秒、3秒、6秒に割り当てた後、第1通話のスレッドだけでも再開が8.5秒まで遅れると、8秒時点で3人が通話処理中となる。原紙に実行遅延を無視する前提はない。",
+  "editorialCondition": "着信・割当・スレッドの処理自体の時間を0、待機終了を指定時刻ちょうどとする理想時刻シミュレーションを解答前に明示する。",
+  "primaryBasis": "Oracle Thread.sleep(long)・図示されたタイムライン",
+  "sources": {
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/http://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_2/2004h16a_fe_pm_ans.pdf"
+  },
+  "independentTest": "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-12.test.ts",
+  "answerBankAudit": [
+    "aは予定絶対時刻から現在時刻を引くウ。アは絶対値、イは通話時間との差、エは逆符号。bのエはwaitingListのモニタを所有する。アの反復、イのnull条件、ウのthisモニタではその所有条件を満たさない。",
+    "cは空かつ生成中の時だけ真になるイ。アは生成中を否定、ウは空と停止の同値、エは空か生成中かの論理和。dはwaitingListでのwaitのエ。ア・イの対象はthis、ウは通知操作で待機しない。",
+    "eは受信Callを代入しnullまで繰り返すウ。アは1回、イ・エはcallへの代入がない。fは+50を100で割るア。イは5秒加算、ウは−50で境界がずれ、エは5秒減算。",
+    "設問2は8秒相当の80秒時点に呼出し2・3の二人が通話中でウ。ア・イは進行中の通話を落とし、エは終了済みの1番を含む。生成条件を変えると0・1・3人も成立する。"
+  ],
+  "technicalReferences": [
+    {
+      "title": "Oracle Java SE 8 Thread.sleep(long)",
+      "url": "https://docs.oracle.com/javase/8/docs/api/java/lang/Thread.html#sleep-long-",
+      "use": "待機からの復帰はタイマとスケジューラの精度に依存する。設問2の正答には理想時刻の教材条件を用いる。"
+    },
+    {
+      "title": "Java言語仕様 17.2, 17.3",
+      "url": "https://docs.oracle.com/javase/specs/jls/se8/html/jls-17.html#jls-17.2",
+      "use": "同一モニタの待ち集合、通知後の再取得、待機条件の再確認を照合した。試験実施後の公開仕様をJavaの動作確認として参照した。"
+    }
+  ]
+}

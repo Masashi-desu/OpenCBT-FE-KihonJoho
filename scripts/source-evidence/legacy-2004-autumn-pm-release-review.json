@@ -3,45 +3,24 @@
   "taskId": "S3-050",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 13,
   "includedNumbers": [
+    1,
     2,
     3,
     4,
     5,
+    6,
     7,
     8,
     9,
+    10,
     11,
+    12,
     13
   ],
-  "held": [
-    {
-      "number": 1,
-      "status": "original_answer_ambiguous",
-      "reason": "p5は同じディレクトリ直下のファイルとディレクトリに共通の名前の重複禁止条件を定める。図2の初期状態ではdir2直下にfile1というディレクトリを作成できる。その後でdir1/file1をdir2へ移動すると、同名のファイルの有無だけを確認する公式の分岐を通り、DCTの上位ディレクトリを変更して重複を作る。設問1のFAT操作は公式解答と一致したが、設問2に同名ディレクトリも調べる選択肢がない。",
-      "bodyPublished": false
-    },
-    {
-      "number": 6,
-      "status": "original_answer_ambiguous",
-      "reason": "原紙p.23の変換規則はJIS X 0201の名称・コード範囲・数個の文字を列挙するが規格表の転載はない。inputは変換前、outputは変換後の文字型配列へのポインタで、出力容量以外の重なりの条件は示されていない。0x21の文字と終端を保持した4バイトの同一配列を両引数に渡すと、最初に“%”を書いた段階で変換前の0x21が0x25になる。公式鍵では%21ではなく%25を記録し、さらに自身が書いた数字を読んで領域外に書く。別領域では%21となる。原紙に別領域を要求する条件がないため保留する。C17で実行しAddressSanitizerでも確認。",
-      "bodyPublished": false
-    },
-    {
-      "number": 10,
-      "status": "original_answer_ambiguous",
-      "reason": "p.36の回転値valには非負整数以外の上限が示されていない。p.37以降の原プログラムの空欄bを公式ウで補完すると、初期方向1に許されるINT_MAXを足してから4で割った余りを求める。32ビットintの加算があふれるため、数学上の方向0を保証できない。",
-      "bodyPublished": false
-    },
-    {
-      "number": 12,
-      "status": "original_answer_ambiguous",
-      "reason": "p.52が実時間8秒と明記する一方、公式補完したJavaは通話や次の着信をThread.sleepとSystem.currentTimeMillisで扱い、8秒時点のスケジューリングを固定しない。公式ウの2人は、第1通話が7秒で終わる理想時刻で成立する。0秒、3秒、6秒に割り当てた後、第1通話のスレッドだけでも再開が8.5秒まで遅れると、8秒時点で3人が通話処理中となる。原紙に実行遅延を無視する前提はない。",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "6413e1304d250ae07dbfb170d5e48d4d42cf75bf97319bd3466c7d0caf8e57c6",
   "rootSourceReview": {
     "status": "pass",
@@ -54,20 +33,37 @@
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-050-2004-autumn-pm/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "8714fe6c0f9448ed908b31f658c91f7512afcadc69ce98f6af52dceb32606b9c",
-      "byteLength": 3057
+      "path": "output/source-review/holds-92-next/recheck-pm-dec/2004-autumn-pm-combined/independent.json",
+      "sha256": "bbce4e593f8e70d652cc302c6ae4536fb3905027a47ceecda6f88f7a2a8d3f87",
+      "byteLength": 2100
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-050/local.json",
-      "sha256": "4b9cc2d33c5b7d861f8dd05136c3c8197f4f1d112f3035cfac12912e4c9776b2",
-      "byteLength": 2505
+      "path": "output/source-review/holds-92-next/recheck-pm-dec/2004-autumn-pm-combined/local-app.json",
+      "sha256": "9c506585ab2a84823b4baf87f69bf436e4873628ebd0cf1f2de6e35d44a19f25",
+      "byteLength": 22820
     }
   },
   "questions": [
+    {
+      "number": 1,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2004-autumn-pm-1-source-review.json",
+      "testFiles": [
+        "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-1.test.ts",
+        "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-integration.test.ts",
+        "tests/booklets/2004-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
     {
       "number": 2,
       "checks": {
@@ -129,6 +125,23 @@
       ]
     },
     {
+      "number": 6,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2004-autumn-pm-6-source-review.json",
+      "testFiles": [
+        "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-6.test.ts",
+        "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-integration.test.ts",
+        "tests/booklets/2004-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 7,
       "checks": {
         "transcription": "pass",
@@ -174,6 +187,23 @@
       ]
     },
     {
+      "number": 10,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2004-autumn-pm-10-source-review.json",
+      "testFiles": [
+        "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-10.test.ts",
+        "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-integration.test.ts",
+        "tests/booklets/2004-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 11,
       "checks": {
         "transcription": "pass",
@@ -187,6 +217,23 @@
         "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-integration.test.ts",
         "tests/booklets/2004-autumn-pm/random-bindings.test.ts"
       ]
+    },
+    {
+      "number": 12,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2004-autumn-pm-12-source-review.json",
+      "testFiles": [
+        "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-12.test.ts",
+        "tests/content/2004-autumn-pm/legacy-2004-autumn-pm-integration.test.ts",
+        "tests/booklets/2004-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
     },
     {
       "number": 13,
@@ -203,5 +250,76 @@
         "tests/booklets/2004-autumn-pm/random-bindings.test.ts"
       ]
     }
-  ]
+  ],
+  "supplements": [
+    {
+      "number": 1,
+      "sourceReview": "scripts/source-evidence/legacy-2004-autumn-pm-1-source-review.json",
+      "scope": "移動処理の対象について、移動先には当該ファイルと同名のサブディレクトリがないという前提を補う。掃引対象の同名ファイルは従来どおり判定する。"
+    },
+    {
+      "number": 6,
+      "sourceReview": "scripts/source-evidence/legacy-2004-autumn-pm-6-source-review.json",
+      "scope": "inputとoutputは重ならない独立した領域と明示し、終端を含め必要な出力容量を確保する。"
+    },
+    {
+      "number": 10,
+      "sourceReview": "scripts/source-evidence/legacy-2004-autumn-pm-10-source-review.json",
+      "scope": "0～3の方向に回転値を加える演算がintに収まるよう、非負の回転値をINT_MAX−3以下と教材側で明示する。"
+    },
+    {
+      "number": 12,
+      "sourceReview": "scripts/source-evidence/legacy-2004-autumn-pm-12-source-review.json",
+      "scope": "着信・割当・スレッドの処理自体の時間を0、待機終了を指定時刻ちょうどとする理想時刻シミュレーションを解答前に明示する。"
+    }
+  ],
+  "previousEditionEvidence": {
+    "rootSourceReview": {
+      "status": "pass",
+      "evidence": {
+        "path": "output/source-review/s3-050-2004-autumn-pm/ROOT-SOURCE-ACCEPTANCE.json",
+        "sha256": "00f441ced2e7f7b2ea2c19c8c490596938e7166f780da8df5d2a33367a75b654",
+        "byteLength": 4557
+      }
+    },
+    "normalApp": {
+      "status": "pass",
+      "evidence": {
+        "path": "output/playwright/s3-050/local.json",
+        "sha256": "4b9cc2d33c5b7d861f8dd05136c3c8197f4f1d112f3035cfac12912e4c9776b2",
+        "byteLength": 2505
+      }
+    },
+    "independent": {
+      "status": "pass",
+      "evidence": {
+        "path": "output/source-review/s3-050-2004-autumn-pm/ROOT-INDEPENDENT-ACCEPTANCE.json",
+        "sha256": "8714fe6c0f9448ed908b31f658c91f7512afcadc69ce98f6af52dceb32606b9c",
+        "byteLength": 3057
+      }
+    }
+  },
+  "supplementReview": {
+    "catalogSHA256": "ff156e9a530425c2720a3040f02826f359ae5593a2d15af60ad4d1e49d95e520",
+    "includedNumbers": [
+      1,
+      6,
+      10,
+      12
+    ],
+    "officialFields": 64,
+    "addedFields": 22,
+    "previouslyPublished": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      11,
+      13
+    ],
+    "date": "2026-12-02"
+  }
 }
