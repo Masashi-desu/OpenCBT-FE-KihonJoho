@@ -378,5 +378,5 @@ test('生成図の全条件でSVGの識別子、可視見出し、読み上げ�
     assert(markup.includes(block.alt));
     seen.add(profile+'-'+values.join('-'));
   }
-  assert.equal(seen.size,27);
+  assert.equal(seen.size,28);
 });

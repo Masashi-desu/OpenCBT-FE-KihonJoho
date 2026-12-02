@@ -1,7 +1,55 @@
 import { Fragment, useId } from 'react';
 import type { BookletFigureProps, BookletFigureRenderer } from './booklet-figure-renderer-contract';
-import { description, formatCells, names, profile, stockCells, stockConditions, surveyConditions } from '../core/generators/legacy-2005-spring-pm-06-09-figures';
+import { description, formatCells, names, wordExamples, profile, stockCells, stockConditions, surveyConditions } from '../core/generators/legacy-2005-spring-pm-06-09-figures';
 import { selectCase } from '../core/generators/legacy-2016-autumn-pm-09-13-support';
+
+function Reflection({caption,values,name}:BookletFigureProps & {name:'8-example'|'8-directions'}) {
+  const id=useId(), i=selectCase(values,4), example=name==='8-example';
+  const x=example?147:207, y=example?82:77;
+  const paths=example?['M147 82l58 58 79-79']:['M207 77l-53-53-31 31','M207 77l53-53 31 31','M207 77l-63 63-31-31','M207 77l63 63 31-31'];
+  return <figure className="source-figure"><div className="diagram-scroll" tabIndex={0} aria-label={caption}>
+    <svg viewBox="0 0 414 176" role="img" aria-labelledby={id+'-title'} aria-describedby={id+'-desc'}
+      style={{color:'var(--diagram-ink)',width:'calc(414px * var(--image-scale, 1))',height:'auto'}}>
+      <title id={id+'-title'}>{caption}</title><desc id={id+'-desc'}>{description(name,i)}</desc>
+      <defs><marker id={id+'-tip'} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={7} markerHeight={7} orient="auto">
+        <path d="M1 1l7 4-7 4" fill="none" stroke="currentColor"/></marker></defs>
+      <g stroke="currentColor" strokeWidth={1.4} fill="none">
+        <rect x={77} y={24} width={260} height={116}/>
+        {['M77 140V8','M77 140H365',...paths].map(d=><path key={d} d={d} markerEnd={'url(#'+id+'-tip)'}/>)}
+        <circle cx={x} cy={y} r={3.5} fill="currentColor"/>
+      </g>
+      <g fill="currentColor" textAnchor="middle" fontSize={15}>
+        <text x={68} y={12}>y</text><text x={365} y={160}>x</text><text x={49} y={157}>（0，0）</text>
+        <text x={x+(example?-7:0)} y={y+(example?-12:21)}>{example?'点':'P'}</text>
+        {!example&&['①','②','③','④'].map((label,k)=><text key={label} x={[113,301,123,281][k]} y={[46,46,113,113][k]}>{label}</text>)}
+      </g>
+    </svg></div></figure>;
+}
+
+function Words({caption,values}:BookletFigureProps) {
+  const id=useId(), i=selectCase(values,4), words=wordExamples[i];
+  let position=15;
+  return <figure className="source-figure">
+    <div className="diagram-scroll" tabIndex={0} aria-label={caption}>
+      <svg viewBox="0 0 400 98" role="img" aria-labelledby={id+'-title'} aria-describedby={id+'-desc'}
+        style={{color:'var(--diagram-ink)',width:'calc(400px * var(--image-scale, 1))',height:'auto'}}>
+        <title id={id+'-title'}>{caption}</title><desc id={id+'-desc'}>{description('6-words',i)}</desc>
+        <g fill="currentColor" stroke="none" aria-hidden="true">
+          {words.map((word,k)=>{
+            const x=position,w=word.length*12;
+            position+=w+18;
+            return <g key={k}>
+              <text x={x} y={27} fontFamily="monospace" fontSize={19}>{word}</text>
+              {k<words.length-1&&<text x={x+w+2} y={27}>△</text>}
+              <path d={'M'+x+' 32v5h'+w+'v-5M'+(x+w/2)+' 39v16h'+(300-x-w/2)} fill="none" stroke="currentColor"/>
+            </g>;
+          })}
+          <text x={306} y={60}>単語</text><text x={13} y={87}>△は空白を示す。</text>
+        </g>
+      </svg>
+    </div>
+  </figure>;
+}
 
 function SurveyForm({ caption, values, styleName }: BookletFigureProps & { styleName: '7-age-form' | '7-purpose-form' }) {
   const condition = selectCase(values, 4);
@@ -94,6 +142,6 @@ function Inventory({ caption, values, styleName }: BookletFigureProps & { styleN
 
 export const legacy2005SpringPm0609FigureRenderers: readonly BookletFigureRenderer[] = names.map(name => ({
   profile: profile(name),
-  component: (props: BookletFigureProps) => name === '7-age-form' || name === '7-purpose-form'
+  component: (props: BookletFigureProps) => name === '8-example'||name==='8-directions' ? <Reflection {...props} name={name}/> : name === '6-words' ? <Words {...props}/> : name === '7-age-form' || name === '7-purpose-form'
     ? <SurveyForm {...props} styleName={name} /> : <Inventory {...props} styleName={name} />,
 }));

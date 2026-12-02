@@ -1,0 +1,30 @@
+{
+  "collectionId": "2005h17h-fe-pm",
+  "number": 6,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    24,
+    25,
+    26
+  ],
+  "answerPage": 1,
+  "answer": [
+    "エ",
+    "イ",
+    "カ",
+    "イ"
+  ],
+  "paperSHA256": "256bfbbde0b7b892ec6b4b3b88f27ac3a17538616ddd6bfcb10de27f968b6c59",
+  "answersSHA256": "94ebe4bc87af039228f6295af811632adc8711f9c3ff1ac895010926895f8d39",
+  "sources": {
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_ans.pdf",
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/http://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "C99": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf"
+  },
+  "rightsBoundary": "IPA原紙のCプログラム、例の単語図、解答群と公式四欄を独自に再描画・組版。正の幅、単語・文字表、全int加算範囲を限定する教材上の編集を明示した。",
+  "reviewNotes": "問題p.24～26、解答p.1、C99 6.5 §5。正の幅なら先頭単語判定が一意。INT_MAXを超えない範囲を解答前に明記し、単語を分けない行組みを独立に再現して、掲載C17コードの全印字と照合する。誤答候補の範囲外読取り・不適切なポインタ演算は実行しない。"
+}

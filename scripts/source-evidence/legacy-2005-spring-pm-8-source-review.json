@@ -1,0 +1,31 @@
+{
+  "collectionId": "2005h17h-fe-pm",
+  "number": 8,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    31,
+    32,
+    33,
+    34
+  ],
+  "answerPage": 1,
+  "answer": [
+    "ウ",
+    "エ",
+    "イ"
+  ],
+  "paperSHA256": "256bfbbde0b7b892ec6b4b3b88f27ac3a17538616ddd6bfcb10de27f968b6c59",
+  "answersSHA256": "94ebe4bc87af039228f6295af811632adc8711f9c3ff1ac895010926895f8d39",
+  "sources": {
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_ans.pdf",
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/http://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "JLS4.2.2": "https://docs.oracle.com/javase/specs/jls/se8/html/jls-4.html#jls-4.2.2",
+    "Thread": "https://docs.oracle.com/javase/8/docs/api/java/lang/Thread.html"
+  },
+  "rightsBoundary": "IPAの長方形上の例・四方向の図、Point／Motion／SimpleMotionと選択肢を独自に再描画・組版。intの上限と速度の範囲を教材編集と明記。JLSとThreadの仕様は仕様確認に使用し、図版・コードは転載していない。",
+  "reviewNotes": "問題p.31～34、解答p.1。Javaのint範囲内で無理なく符号反転と加算・2倍が可能な範囲を指定。正しい再代入・Runnableの具象型・x/yの初期符号を全選択肢に照合。掲載3クラスをコンパイルし、二軸それぞれの格子上の逐次反射と最大座標を独立検算し、runで同一の旧点を消去することを確認する。"
+}

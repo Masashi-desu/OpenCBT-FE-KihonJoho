@@ -47,7 +47,7 @@ function body(draft: PageDraft, ordered: string): GeneratedBody {
     if (b.options.length !== new Set(b.options).size || keys.length !== names.length ||
       keys.some(key => key < 0 || key >= b.options.length))
       throw Error('解答群と正答の対応を確認してください');
-    return { names, labels: names.map(name => [b.section ? '設問' + b.section : '設問', /[a-z]/.test(name) ? name : ''].filter(Boolean).join(' ')),
+    return { names: names.map(name => name.toLowerCase()), labels: names.map(name => [b.section ? '設問' + b.section : '設問', /[a-z]/.test(name) ? name : ''].filter(Boolean).join(' ')),
       options: [...b.options], keys, language: b.language } satisfies AnswerBank;
   }), draft.explanation, draft.contexts);
   let offset = 0;
@@ -56,7 +56,7 @@ function body(draft: PageDraft, ordered: string): GeneratedBody {
     if (format) bank.options.forEach((value, index) => { generated.choices[offset + index] = format(value); });
     offset += bank.options.length;
   }
-  const expected = [...ordered].map(id => 'part-' + id);
+  const expected = [...ordered].map(id => 'part-' + id.toLowerCase());
   const parts = generated.answerParts!, answers = generated.partAnswers!;
   if (expected.length !== parts.length || expected.some(id => !parts.some(part => part.id === id)))
     throw Error('解答欄の順序を確認してください');

@@ -41,8 +41,9 @@ assert.deepEqual(materials.materials.filter(item => item.crop).map(item => [item
 
 const declaration = inventory.collections.find(row => row.collectionId === evidence.collectionId);
 assert(declaration, 'declare the independent release inventory');
-const held = new Set(declaration.excluded.map(row => row.number));
-assert.deepEqual([...held], evidence.held.map((item: { number: number }) => item.number));
+// The initial scan release keeps its own rights assessment; edited texts are installed separately.
+const held = new Set(evidence.held.map(row => row.number));
+assert(declaration.excluded.every(row => held.has(row.number)));
 const specs: Stage3AfternoonQuestionSpec[] = [...spring2005Pm01To05Specs, ...spring2005Pm06To09Specs, ...spring2005Pm10To13Specs]
   .filter(spec => !held.has(spec.number));
 const numbers = specs.map(spec => spec.number);

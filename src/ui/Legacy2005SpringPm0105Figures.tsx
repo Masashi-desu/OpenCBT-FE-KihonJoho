@@ -78,6 +78,24 @@ function ReplaceArrays(props:BookletFigureProps) {
     </g>)}
   </Drawing>;
 }
+function ThreeTiers(props:BookletFigureProps) {
+  return <Drawing {...props} kind="three-tiers" width={672} height={159}>
+    <rect x={121} y={9} width={540} height={140}/>
+    <path d="M6 31H26L44 70M6 124H26L44 88M94 79H129M288 79H310M469 79H491"/>
+    <ellipse cx={66} cy={79} rx={31} ry={56} strokeDasharray="4 3"/>
+    <Label x={66} y={76} size={12}>インター</Label><Label x={66} y={93} size={12}>ネット</Label>
+    {['Web','AP','DB'].map((tier,i)=>{
+      const x=130+i*181;
+      return <g key={tier}><Label x={x+79} y={32}>{tier}サブシステム</Label>
+        <rect x={x} y={40} width={158} height={98} strokeDasharray="3 2"/>
+        {i===2?<><path d={'M'+x+' 79h16'}/><Box x={x+16} y={65} w={125} label="DBサーバ"/></>
+          :<><path d={'M'+x+' 79h7m0 0V63h10m-10 16v29h10M'+(x+141)+' 63h9v45h-9m9-29h8'}/>
+            <Box x={x+17} y={49} w={124} label={tier+'サーバ1'}/><Box x={x+17} y={94} w={124} label={tier+'サーバ2'}/></>}
+      </g>;
+    })}
+  </Drawing>;
+}
+
 function Heap(props:BookletFigureProps) {
   const values=heapCases[props.values[0]];
   const coordinates=[[310,43],[179,101],[441,101],[112,168],[246,168],[373,168],[508,168],[76,229],[146,229],[214,229]];
@@ -210,7 +228,7 @@ function MainFlow(props:BookletFigureProps) {
 
 export const legacy2005SpringPm0105FigureRenderers:readonly BookletFigureRenderer[]=[
   {profile:profiles['list-shape'],component:ListShape},{profile:profiles['list-memory'],component:ListMemory},
-  {profile:profiles['replace-arrays'],component:ReplaceArrays},{profile:profiles.heap,component:Heap},
+  {profile:profiles['replace-arrays'],component:ReplaceArrays},{profile:profiles['three-tiers'],component:ThreeTiers},{profile:profiles.heap,component:Heap},
   {profile:profiles.timetable,component:Timetable},{profile:profiles['record-layout'],component:RecordLayout},
   {profile:profiles['file-example'],component:FileExample},{profile:profiles['editor-flow'],component:EditorFlow},
   {profile:profiles['main-flow'],component:MainFlow},

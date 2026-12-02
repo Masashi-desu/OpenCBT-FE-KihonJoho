@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3155件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2560問、旧午後406大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3160件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2560問、旧午後411大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -3228,10 +3228,15 @@
 | --- | --- | --- | --- |
 | [旧午後問1 p.4](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=4) | generator-source-2005h17h-fe-pm-1@3.7.0 | 単方向連結リストの読取り・削除・併合。16ビット語の番地と要素値、削除位置、サブリスト併合の位置：0〜3（0） | 文章・図／25択・7解答欄 |
 | [旧午後問2 p.6](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=6) | generator-source-2005h17h-fe-pm-2@3.7.0 | EOSで終わる文字列の先頭からの置換。対象・照合・置換の文字列とEOSの添字：0〜3（0） | 画像・文章・表・図・コード／12択・4解答欄 |
+| [旧午後問3 p.9](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=9) | generator-source-2005h17h-fe-pm-3@3.7.0 | 3階層オンラインシステムの稼働率。同時に必要な台数と各サーバの稼働率：0〜3（0） | 文章・図・数式／18択・4解答欄 |
 | [旧午後問4 p.12](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=12) | generator-source-2005h17h-fe-pm-4@3.7.0 | 最大ヒープの作成と最初の交換。ヒープの10節の値と最初に末尾から移動する値：0〜3（0） | 画像・文章・図・表・コード／20択・5解答欄 |
 | [旧午後問5 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=17) | generator-source-2005h17h-fe-pm-5@3.7.0 | 時間割ファイルの編集と入力順序の検査。時間割で追跡する科目と所属年次・曜日・時限：0〜3（0） | 文章・図・表・コード／33択・7解答欄 |
+| [旧午後問6 p.24](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=24) | generator-source-2005h17h-fe-pm-6@3.7.0 | 文字幅に合わせる英文の改行。単語列と文字幅照合ループの判定：0〜3（0） | 文章・表・コード・図／18択・4解答欄 |
 | [旧午後問7 p.27](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=27) | generator-source-2005h17h-fe-pm-7@3.7.0 | COBOL：来場者アンケートの項目別集計。コードの区分数と印刷用紙の行位置：0〜3（0） | 文章・表・図・コード／20択・4解答欄 |
+| [旧午後問8 p.31](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=31) | generator-source-2005h17h-fe-pm-8@3.7.0 | 長方形の境界で反射する点の並行描画。点の初期の進行方向：0〜3（0） | 文章・図・表・コード／14択・3解答欄 |
 | [旧午後問9 p.35](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=35) | generator-source-2005h17h-fe-pm-9@3.7.0 | CASL II：在庫表を商品番号で二分探索する。検索キーと在庫表の各語：0〜3（0） | 画像・文章・図・コード／18択・3解答欄 |
+| [旧午後問10 p.37](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=37) | generator-source-2005h17h-fe-pm-10@3.7.0 | 区間運賃表と会社分割時の乗継運賃。運賃単価、計算例の距離と反復条件：0〜3（0） | 文章・表・図・箇条書き・コード／35択・6解答欄 |
+| [旧午後問11 p.43](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=43) | generator-source-2005h17h-fe-pm-11@3.7.0 | 元金均等方式の月払返済計画書。借入条件・初回の利息起算日：0〜3（0） | 文章・表・コード／22択・6解答欄 |
 | [旧午後問12 p.50](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=50) | generator-source-2005h17h-fe-pm-12@3.7.0 | Java電卓のキーイベントと演算状態。電卓を操作するキーの列：0〜3（0） | 文章・表・コード／25択・6解答欄 |
 | [旧午後問13 p.56](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf#page=56) | generator-source-2005h17h-fe-pm-13@3.7.0 | CASL IIによる10進数の検査と2進変換。入力の文字列と最後の数字の直前までの値：0〜3（0） | 画像・文章・図・コード／38択・7解答欄 |
 
@@ -4724,6 +4729,7 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | legacy-2005-spring-am-45-defect-progress | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-am-45-defect-progress」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-am-34-availability | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-am-34-availability」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-am-72-profit | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-am-72-profit」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2005-spring-pm-3-three-tiers | 0：0〜0 | 問題集が所有する有限入力1組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-3-three-tiers」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-1-list-shape | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-1-list-shape」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-1-list-memory | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-1-list-memory」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-2-replace-arrays | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-2-replace-arrays」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
@@ -4737,8 +4743,13 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | legacy-2005-spring-pm-7-purpose-form | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-7-purpose-form」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-9-format | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-9-format」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-9-stock-example | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-9-stock-example」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2005-spring-pm-6-words | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-6-words」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2005-spring-pm-8-example | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-8-example」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2005-spring-pm-8-directions | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-8-directions」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-13-digit-string-layout | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-13-digit-string-layout」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-spring-pm-13-digit-string-argument | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-13-digit-string-argument」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2005-spring-pm-10-railway | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-10-railway」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2005-spring-pm-10-tariff | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-spring-pm-10-tariff」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2004-autumn-am-12-tree | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-autumn-am-12-tree」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2004-autumn-am-14-hash-array | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-autumn-am-14-hash-array」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2004-autumn-am-17-gate-legend | 0：0〜0 | 問題集が所有する有限入力1組。位置ごとの値と描画条件の全対応は後掲の「legacy-2004-autumn-am-17-gate-legend」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
@@ -22379,6 +22390,16 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 
 </details>
 
+### legacy-2005-spring-pm-3-three-tiers
+
+<details><summary>許可する1組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | インターネットからWebサーバ1・2の並列群、APサーバ1・2の並列群、DBサーバ1台の順に接続する。応答は逆順に通る。 |
+
+</details>
+
 ### legacy-2005-spring-pm-1-list-shape
 
 <details><summary>許可する4組と描画条件</summary>
@@ -22539,6 +22560,45 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 
 </details>
 
+### legacy-2005-spring-pm-6-words
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | This△is△a△pen.。下線の各まとまりが1単語。△は空白を示す。 |
+| `[1]` | It△is△my△bag.。下線の各まとまりが1単語。△は空白を示す。 |
+| `[2]` | We△see△a△fox.。下線の各まとまりが1単語。△は空白を示す。 |
+| `[3]` | A△red△hat△fits.。下線の各まとまりが1単語。△は空白を示す。 |
+
+</details>
+
+### legacy-2005-spring-pm-8-example
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 原点は左下、xは右、yは上。点が右下へ進み、下辺で反射して右上へ移動する。 |
+| `[1]` | 原点は左下、xは右、yは上。点が右下へ進み、下辺で反射して右上へ移動する。 |
+| `[2]` | 原点は左下、xは右、yは上。点が右下へ進み、下辺で反射して右上へ移動する。 |
+| `[3]` | 原点は左下、xは右、yは上。点が右下へ進み、下辺で反射して右上へ移動する。 |
+
+</details>
+
+### legacy-2005-spring-pm-8-directions
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 原点は左下、xは右、yは上。点Pから①は左上、②は右上、③は左下、④は右下へ進み、それぞれ上辺又は下辺で反射する。 |
+| `[1]` | 原点は左下、xは右、yは上。点Pから①は左上、②は右上、③は左下、④は右下へ進み、それぞれ上辺又は下辺で反射する。 |
+| `[2]` | 原点は左下、xは右、yは上。点Pから①は左上、②は右上、③は左下、④は右下へ進み、それぞれ上辺又は下辺で反射する。 |
+| `[3]` | 原点は左下、xは右、yは上。点Pから①は左上、②は右上、③は左下、④は右下へ進み、それぞれ上辺又は下辺で反射する。 |
+
+</details>
+
 ### legacy-2005-spring-pm-13-digit-string-layout
 
 <details><summary>許可する4組と描画条件</summary>
@@ -22562,6 +22622,32 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | `[1]` | GR1から順に文字数5、'9'、'0'、'0'、'0'、'0'。 |
 | `[2]` | GR1から順に文字数5、'9'、'2'、'0'、'0'、'0'。 |
 | `[3]` | GR1から順に文字数5、'9'、'7'、'5'、'0'、'0'。 |
+
+</details>
+
+### legacy-2005-spring-pm-10-railway
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 駅0（始発駅）―駅1―駅2―…―駅num−2―駅num−1（終着駅）。駅iと駅i＋1の間はdist&#95;list[i]。 |
+| `[1]` | 駅0（始発駅）―駅1―駅2―…―駅num−2―駅num−1（終着駅）。駅iと駅i＋1の間はdist&#95;list[i]。 |
+| `[2]` | 駅0（始発駅）―駅1―駅2―…―駅num−2―駅num−1（終着駅）。駅iと駅i＋1の間はdist&#95;list[i]。 |
+| `[3]` | 駅0（始発駅）―駅1―駅2―…―駅num−2―駅num−1（終着駅）。駅iと駅i＋1の間はdist&#95;list[i]。 |
+
+</details>
+
+### legacy-2005-spring-pm-10-tariff
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 横軸は距離km、縦軸は運賃円。各段の左端は白丸、右端は黒丸。20kmまでは5kmごとに100円で計400円。100kmまでは10kmごとに180円を加え、30kmで580円、40kmで760円、100kmで1840円。 |
+| `[1]` | 横軸は距離km、縦軸は運賃円。各段の左端は白丸、右端は黒丸。20kmまでは5kmごとに110円で計440円。100kmまでは10kmごとに190円を加え、30kmで630円、40kmで820円、100kmで1960円。 |
+| `[2]` | 横軸は距離km、縦軸は運賃円。各段の左端は白丸、右端は黒丸。20kmまでは5kmごとに90円で計360円。100kmまでは10kmごとに170円を加え、30kmで530円、40kmで700円、100kmで1720円。 |
+| `[3]` | 横軸は距離km、縦軸は運賃円。各段の左端は白丸、右端は黒丸。20kmまでは5kmごとに120円で計480円。100kmまでは10kmごとに200円を加え、30kmで680円、40kmで880円、100kmで2080円。 |
 
 </details>
 

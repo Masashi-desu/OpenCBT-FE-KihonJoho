@@ -4,6 +4,7 @@ import { selectCase } from './legacy-2005-spring-pm-01-05-shared';
 import { heapCases, hex, listExample, replaceExample, schedule } from './legacy-2005-spring-pm-01-05-models';
 
 export const profiles={
+  'three-tiers':'legacy-2005-spring-pm-3-three-tiers',
   'list-shape':'legacy-2005-spring-pm-1-list-shape',
   'list-memory':'legacy-2005-spring-pm-1-list-memory',
   'replace-arrays':'legacy-2005-spring-pm-2-replace-arrays',
@@ -17,6 +18,7 @@ export const profiles={
 export type FigureKind=keyof typeof profiles;
 export const recordColumns=['年次','曜日','時限','表示順','科目名','教員名'] as const;
 const rules:Record<FigureKind,{count:number;alt:(index:number)=>string}>={
+  'three-tiers':{count:1,alt:()=> 'インターネットからWebサーバ1・2の並列群、APサーバ1・2の並列群、DBサーバ1台の順に接続する。応答は逆順に通る。'},
   'list-shape':{count:4,alt:index=>{
     const {elements}=listExample(index);
     return 'ROOTから要素'+elements.slice(0,3).map(element=>hex(element.value)).join('→')+

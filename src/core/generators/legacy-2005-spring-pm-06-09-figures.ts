@@ -33,9 +33,12 @@ export const stockCells = (index: number): number[] => {
   return [products.length, ...products.flatMap((number, i) => [number, quantities[i]])];
 };
 
-export const names = ['7-age-form', '7-purpose-form', '9-format', '9-stock-example'] as const;
+export const wordExamples = [['This','is','a','pen.'],['It','is','my','bag.'],['We','see','a','fox.'],['A','red','hat','fits.']];
+export const names = ['7-age-form', '7-purpose-form', '9-format', '9-stock-example','6-words','8-example','8-directions'] as const;
 export type FigureName = typeof names[number];
 export const caption: Record<FigureName, string> = {
+  '8-example':'例　境界で反射する点','8-directions':'設問2　点Pの動き',
+  '6-words': '例　英文を構成する単語',
   '7-age-form': '年代別職業別参加人数表',
   '7-purpose-form': '職業別目的別参加人数表',
   '9-format': '在庫表の様式',
@@ -46,6 +49,9 @@ export const profile = (name: FigureName) => 'legacy-2005-spring-pm-' + name;
 export function description(name: FigureName, index: number): string {
   const { ages, jobs, purposes, firstRow } = surveyConditions[index];
   switch (name) {
+    case '8-example':return '原点は左下、xは右、yは上。点が右下へ進み、下辺で反射して右上へ移動する。';
+    case '8-directions':return '原点は左下、xは右、yは上。点Pから①は左上、②は右上、③は左下、④は右下へ進み、それぞれ上辺又は下辺で反射する。';
+    case '6-words': return wordExamples[index].join('△')+'。下線の各まとまりが1単語。△は空白を示す。';
     case '7-age-form': return caption[name] + '。用紙の' + (firstRow - 2) + '行目に列見出し' +
       [...jobs, '合計'].join('、') + 'がある。' + ages.map(({label}, i) => (firstRow + i * 2) + '行目は' + label).join('、') +
       '。各明細行の職業別人数及び合計の欄に zzz,zz9 の位置を示す。明細行の間に空行が一つある。';

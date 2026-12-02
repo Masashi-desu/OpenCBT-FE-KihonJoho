@@ -1,0 +1,29 @@
+{
+  "collectionId": "2005h17h-fe-pm",
+  "number": 3,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    9,
+    10,
+    11
+  ],
+  "answerPage": 1,
+  "answer": [
+    "ウ",
+    "イ",
+    "ウ",
+    "ア"
+  ],
+  "paperSHA256": "256bfbbde0b7b892ec6b4b3b88f27ac3a17538616ddd6bfcb10de27f968b6c59",
+  "answersSHA256": "94ebe4bc87af039228f6295af811632adc8711f9c3ff1ac895010926895f8d39",
+  "sources": {
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_1/2005h17h_fe_pm_ans.pdf",
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/http://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4"
+  },
+  "rightsBoundary": "IPAの設問と四つの解答群に基づき、三階層のWeb・AP・DBサーバを独自に再描画する。教材での編集として、原資料で明示されない各サーバ相互の独立を解答前に示す。",
+  "reviewNotes": "問題PDF・印刷p.9～11、解答PDF p.1。Web2台中1台、AP2台中2台、DB1台を必要とする固定版。各台の平均稼働率だけでは相関は定まらず、完全に同期すれば三案同率。層内外に独立性を追加し、最大6台の64状態を整数の重みで列挙して四欄を検算する。"
+}
