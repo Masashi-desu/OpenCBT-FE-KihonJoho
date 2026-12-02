@@ -1,0 +1,107 @@
+{
+  "collectionId": "2005h17a-fe-am",
+  "taskId": "S3-045",
+  "checkedOn": "2026-12-02",
+  "status": "official_source_and_adaptation_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2005h17a-fe-am-qs",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf",
+    "sha256": "50b88561f3e9e421a75dfe8138cd15eaaf7595ffb3dff3fe1c397132f282a33a"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2005h17a-fe-am-ans",
+    "url": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_ans.pdf",
+    "sha256": "1d5f1c3e75b1082ae31991481d1ecf6cd1739d4252a7c2c22eb86d6454b417a0"
+  },
+  "materialReview": {
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "classification": "official_adaptation",
+    "boundary": "事実・原条件と答えを確認し、教材で追加したモデル・版と用途を明示。第三者の図版・規格文を転載しない。"
+  },
+  "questions": [
+    {
+      "number": 11,
+      "physicalAndPrintedPage": 6,
+      "officialKey": "ア",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=6",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_ans.pdf#page=1",
+      "originalBoundary": "原紙はオーダを定数倍による上界と説明する。公式のアが成立すればイ・エも上界として成立し、上界を最小の増加率に限定する条件が原文にない。",
+      "addedConditions": "整列済み配列と構築済みハッシュ表で前処理を除き、指定した位置のキーを指定回数探す。実処理と同じ増加率を選び、ハッシュ値は定数時間で計算でき、負荷率一定で探索中に衝突しないとする。",
+      "independentCheck": "アに加えて緩い上界も成り立つことを別に証明し、支配項の次数と候補間の順序で一意性を判定する。",
+      "references": [
+        {
+          "key": "bounds",
+          "publisher": "NIST",
+          "title": "Dictionary of Algorithms and Data Structures",
+          "section": "big-O notation",
+          "url": "https://xlinux.nist.gov/dads/HTML/bigOnotation.html",
+          "fact": "漸近上界の定義と、緊密な次数を答える条件を区別する。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 17,
+      "physicalAndPrintedPage": 8,
+      "officialKey": "ウ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=8",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_ans.pdf#page=1",
+      "originalBoundary": "原題は各命令の所要5サイクルと途中停止なしだけを指定し、命令の投入間隔を規定していない。1サイクルずつの5段は24サイクル、2サイクルと3サイクルの2段は各命令5サイクル・途中停止なしでも62サイクルになる。",
+      "addedConditions": "初期は空、5段すべて各1サイクル、各サイクルの先頭に1命令を投入し、停止・競合がない。",
+      "independentCheck": "命令×段ごとの時刻表で20命令完了は24サイクル。原条件の不均一な段長の反例も保持。",
+      "references": [
+        {
+          "key": "idt",
+          "publisher": "Integrated Device Technology",
+          "title": "IDT R3041 Hardware User’s Manual",
+          "section": "1992年パイプラインの章",
+          "url": "https://www.bitsavers.org/components/idt/risc/1992_IDT79R3041_Intgrated_RISController_Hardware_Users_Manual_Rev1.0_19920914.pdf",
+          "fact": "段数・投入間隔は別の条件である。教材では5段各1サイクルを明示する。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 34,
+      "physicalAndPrintedPage": 16,
+      "officialKey": "ア",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=16",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_ans.pdf#page=1",
+      "originalBoundary": "p16ではメモリ不足の原因が仮想記憶の設定上限か、動的なスワップの割当てに必要なディスク空き容量か指定されない。設定上限が原因なら公式アが有効。空き容量に応じてスワップを追加する環境で、サイズ設定には余裕があるが不要ファイルでスワップ先が埋まった場合は、イで同じ設定のまま増設前にワープロを起動できる。試験前のAppleの実装にも、未使用ディスク容量からスワップファイルの上限を決め、要求時にスワップファイルを追加する実装がある。二つの処置を区別する前提が欠けるため保留する。",
+      "addedConditions": "スワップ先には十分な空きがあり、固定設定した仮想記憶割当ての上限だけに達した環境を明示する。",
+      "independentCheck": "各対策後の必要メモリ・上限・空きを比較。空き容量に連動して自動拡張する設定ではディスク整理も効くことを解説。",
+      "references": [
+        {
+          "key": "pager",
+          "publisher": "Apple",
+          "title": "system_cmds 230.7 dynamic_pager",
+          "section": "dynamic_pager.c",
+          "url": "https://github.com/apple-oss-distributions/system_cmds/blob/system_cmds-230.7/dynamic_pager.tproj/dynamic_pager.c",
+          "fact": "空き容量に応じてスワップファイルを拡張する当時の実装例。教材側の数値条件は別に明記する。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    },
+    {
+      "number": 43,
+      "physicalAndPrintedPage": 19,
+      "officialKey": "ア",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=19",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_ans.pdf#page=1",
+      "originalBoundary": "原紙はシステムテスト工程で実施するテストを一つ問う。新システムでも同工程で欠陥を修正した後の再検査はエに当たり、出題前のISTQB資料にも全テストレベルで実施可能とある。初回実行又は工程を特徴づける非機能テストに限定する条件がない。",
+      "addedConditions": "完成したシステム全体を最初に試験する段階で、修正後の影響確認はまだ行わない。",
+      "independentCheck": "当時のISTQBが示す回帰試験は全レベルで行い得る。初回という条件を全肢に適用し、運用負荷等の受け入れ条件を原肢と照合。",
+      "references": [
+        {
+          "key": "istqb",
+          "publisher": "ISTQB",
+          "title": "Certified Tester Foundation Level Syllabus (2005)",
+          "section": "Chapter 2",
+          "url": "https://www.gtb.de/wp-content/uploads/2023/10/ISTQB_FL_Syllabus_2005-E-RELEASED.pdf",
+          "fact": "テストレベルと目的を区別し、回帰試験はいろいろなレベルで行われる。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    }
+  ]
+}

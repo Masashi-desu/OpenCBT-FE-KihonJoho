@@ -17791,11 +17791,13 @@
         "sourceIds": [
           "question-ipa-2005h17a-fe-am-1",
           "question-ipa-2005h17a-fe-am-10",
+          "question-ipa-2005h17a-fe-am-11",
           "question-ipa-2005h17a-fe-am-12",
           "question-ipa-2005h17a-fe-am-13",
           "question-ipa-2005h17a-fe-am-14",
           "question-ipa-2005h17a-fe-am-15",
           "question-ipa-2005h17a-fe-am-16",
+          "question-ipa-2005h17a-fe-am-17",
           "question-ipa-2005h17a-fe-am-18",
           "question-ipa-2005h17a-fe-am-19",
           "question-ipa-2005h17a-fe-am-2",
@@ -17814,6 +17816,7 @@
           "question-ipa-2005h17a-fe-am-31",
           "question-ipa-2005h17a-fe-am-32",
           "question-ipa-2005h17a-fe-am-33",
+          "question-ipa-2005h17a-fe-am-34",
           "question-ipa-2005h17a-fe-am-35",
           "question-ipa-2005h17a-fe-am-36",
           "question-ipa-2005h17a-fe-am-37",
@@ -17823,6 +17826,7 @@
           "question-ipa-2005h17a-fe-am-40",
           "question-ipa-2005h17a-fe-am-41",
           "question-ipa-2005h17a-fe-am-42",
+          "question-ipa-2005h17a-fe-am-43",
           "question-ipa-2005h17a-fe-am-44",
           "question-ipa-2005h17a-fe-am-45",
           "question-ipa-2005h17a-fe-am-46",
@@ -17869,11 +17873,13 @@
         "smallIds": [
           "template-source-2005h17a-fe-am-1",
           "template-source-2005h17a-fe-am-10",
+          "template-source-2005h17a-fe-am-11",
           "template-source-2005h17a-fe-am-12",
           "template-source-2005h17a-fe-am-13",
           "template-source-2005h17a-fe-am-14",
           "template-source-2005h17a-fe-am-15",
           "template-source-2005h17a-fe-am-16",
+          "template-source-2005h17a-fe-am-17",
           "template-source-2005h17a-fe-am-18",
           "template-source-2005h17a-fe-am-19",
           "template-source-2005h17a-fe-am-2",
@@ -17892,6 +17898,7 @@
           "template-source-2005h17a-fe-am-31",
           "template-source-2005h17a-fe-am-32",
           "template-source-2005h17a-fe-am-33",
+          "template-source-2005h17a-fe-am-34",
           "template-source-2005h17a-fe-am-35",
           "template-source-2005h17a-fe-am-36",
           "template-source-2005h17a-fe-am-37",
@@ -17901,6 +17908,7 @@
           "template-source-2005h17a-fe-am-40",
           "template-source-2005h17a-fe-am-41",
           "template-source-2005h17a-fe-am-42",
+          "template-source-2005h17a-fe-am-43",
           "template-source-2005h17a-fe-am-44",
           "template-source-2005h17a-fe-am-45",
           "template-source-2005h17a-fe-am-46",
@@ -17950,7 +17958,7 @@
         ]
       },
       "diagnostics": [
-        "2005-autumn-am: 76 domains, 304 valid inputs, 1520 initial draws, 304 draws with complete prior history; current-format domains retain all five paths."
+        "2005-autumn-am: 80 domains, 320 valid inputs, 1600 initial draws, 320 draws with complete prior history; current-format domains retain all five paths."
       ]
     },
     "tests/booklets/2005-autumn-am/bookmarks.test.ts": {
@@ -17976,7 +17984,7 @@
       ]
     },
     "tests/booklets/2005-autumn-am/content-contract.test.ts": {
-      "count": 76,
+      "count": 80,
       "scopes": [
         "2005-autumn-am"
       ],
@@ -18056,7 +18064,11 @@
         "2005h17a-fe-am-77: baseline, source answer and 64 seeded parameter sets",
         "2005h17a-fe-am-78: baseline, source answer and 64 seeded parameter sets",
         "2005h17a-fe-am-79: baseline, source answer and 64 seeded parameter sets",
-        "2005h17a-fe-am-80: baseline, source answer and 64 seeded parameter sets"
+        "2005h17a-fe-am-80: baseline, source answer and 64 seeded parameter sets",
+        "2005h17a-fe-am-11: baseline, source answer and 64 seeded parameter sets",
+        "2005h17a-fe-am-17: baseline, source answer and 64 seeded parameter sets",
+        "2005h17a-fe-am-34: baseline, source answer and 64 seeded parameter sets",
+        "2005h17a-fe-am-43: baseline, source answer and 64 seeded parameter sets"
       ],
       "coverage": {
         "sourceIds": [
@@ -19764,6 +19776,12 @@
         "2008-spring-am"
       ],
       "count": 2
+    },
+    "tests/content/2005-autumn-am/legacy-2005-autumn-am-supplement.test.ts": {
+      "scopes": [
+        "2005-autumn-am"
+      ],
+      "count": 4
     }
   }
 }

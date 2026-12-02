@@ -3,7 +3,7 @@
   "taskId": "S3-045",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -16,11 +16,13 @@
     8,
     9,
     10,
+    11,
     12,
     13,
     14,
     15,
     16,
+    17,
     18,
     19,
     20,
@@ -37,6 +39,7 @@
     31,
     32,
     33,
+    34,
     35,
     36,
     37,
@@ -45,6 +48,7 @@
     40,
     41,
     42,
+    43,
     44,
     45,
     46,
@@ -83,55 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 11,
-      "reason": "原紙はオーダを定数倍による上界と説明する。公式のアが成立すればイ・エも上界として成立し、上界を最小の増加率に限定する条件が原文にない。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 17,
-      "reason": "原題は各命令の所要5サイクルと途中停止なしだけを指定し、命令の投入間隔を規定していない。1サイクルずつの5段は24サイクル、2サイクルと3サイクルの2段は各命令5サイクル・途中停止なしでも62サイクルになる。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 34,
-      "reason": "p16ではメモリ不足の原因が仮想記憶の設定上限か、動的なスワップの割当てに必要なディスク空き容量か指定されない。設定上限が原因なら公式アが有効。空き容量に応じてスワップを追加する環境で、サイズ設定には余裕があるが不要ファイルでスワップ先が埋まった場合は、イで同じ設定のまま増設前にワープロを起動できる。試験前のAppleの実装にも、未使用ディスク容量からスワップファイルの上限を決め、要求時にスワップファイルを追加する実装がある。二つの処置を区別する前提が欠けるため保留する。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    },
-    {
-      "number": 43,
-      "reason": "原紙はシステムテスト工程で実施するテストを一つ問う。新システムでも同工程で欠陥を修正した後の再検査はエに当たり、出題前のISTQB資料にも全テストレベルで実施可能とある。初回実行又は工程を特徴づける非機能テストに限定する条件がない。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "50b88561f3e9e421a75dfe8138cd15eaaf7595ffb3dff3fe1c397132f282a33a",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-045-2005-autumn-am/PREFLIGHT-REVIEW.json",
-      "sha256": "7e62626c8659ef04877280e9d2f6a61efb9daeed73a49b5f360628a92217cfa0",
-      "byteLength": 7243
+      "path": "scripts/source-evidence/legacy-2005-autumn-am-supplement-source-review.json",
+      "sha256": "786f12548c612b541cd569479612f872b913f1ff4d4cec3336a237a83bc4adfa",
+      "byteLength": 8297
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-045-2005-autumn-am/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "86aadce2a223460dce6f1d8488ba57970d7d69bec4a3d59ac1923b06e4dd76cd",
-      "byteLength": 2974
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2005-autumn-am/independent.log",
+      "sha256": "9648b9835fa7fa1fd65a67bbb6e3e93d39d5732265104000cdd74c3e41e42547",
+      "byteLength": 582
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-045/local.json",
-      "sha256": "f83e10fca0a6daa0ddfe01250f71e13bd5259d3fbd2db692370850226536b35c",
-      "byteLength": 2201
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2005-autumn-am/local-app.json",
+      "sha256": "60d7c093e299a10c35606323b18e22949866d825cc389fa740d329b63a8890f6",
+      "byteLength": 445
     }
   },
   "questions": [
@@ -286,6 +265,21 @@
       ]
     },
     {
+      "number": 11,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-autumn-am/legacy-2005-autumn-am-supplement.test.ts",
+        "tests/content/2005-autumn-am/legacy-2005-autumn-am-integration.test.ts",
+        "tests/booklets/2005-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 12,
       "checks": {
         "transcription": "pass",
@@ -356,6 +350,21 @@
       },
       "testFiles": [
         "tests/content/2005-autumn-am/legacy-2005-autumn-am-01-26.test.ts",
+        "tests/content/2005-autumn-am/legacy-2005-autumn-am-integration.test.ts",
+        "tests/booklets/2005-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 17,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-autumn-am/legacy-2005-autumn-am-supplement.test.ts",
         "tests/content/2005-autumn-am/legacy-2005-autumn-am-integration.test.ts",
         "tests/booklets/2005-autumn-am/content-contract.test.ts"
       ]
@@ -601,6 +610,21 @@
       ]
     },
     {
+      "number": 34,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-autumn-am/legacy-2005-autumn-am-supplement.test.ts",
+        "tests/content/2005-autumn-am/legacy-2005-autumn-am-integration.test.ts",
+        "tests/booklets/2005-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 35,
       "checks": {
         "transcription": "pass",
@@ -716,6 +740,21 @@
       },
       "testFiles": [
         "tests/content/2005-autumn-am/legacy-2005-autumn-am-27-53.test.ts",
+        "tests/content/2005-autumn-am/legacy-2005-autumn-am-integration.test.ts",
+        "tests/booklets/2005-autumn-am/content-contract.test.ts"
+      ]
+    },
+    {
+      "number": 43,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2005-autumn-am/legacy-2005-autumn-am-supplement.test.ts",
         "tests/content/2005-autumn-am/legacy-2005-autumn-am-integration.test.ts",
         "tests/booklets/2005-autumn-am/content-contract.test.ts"
       ]
@@ -1274,6 +1313,25 @@
         "tests/content/2005-autumn-am/legacy-2005-autumn-am-integration.test.ts",
         "tests/booklets/2005-autumn-am/content-contract.test.ts"
       ]
+    }
+  ],
+  "supplements": [
+    {
+      "previouslyHeld": [
+        11,
+        17,
+        34,
+        43
+      ],
+      "includedNumbers": [
+        11,
+        17,
+        34,
+        43
+      ],
+      "officialQuestionPaperSHA256": "50b88561f3e9e421a75dfe8138cd15eaaf7595ffb3dff3fe1c397132f282a33a",
+      "candidateCatalogSHA256": "40e4d9ae7d78b94dcc566dd8c99dc03461f0676767d44224238089803673eb21",
+      "verificationDate": "2026-12-02"
     }
   ]
 }

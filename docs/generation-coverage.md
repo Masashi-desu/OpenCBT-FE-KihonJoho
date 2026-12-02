@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3120件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2541問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3124件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2545問、旧午後390大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -3139,11 +3139,13 @@
 | [旧午前問8 p.5](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=5) | generator-source-2005h17a-fe-am-8@3.7.0 | XORを連続する装置の内部かぎ。装置への入力と変更後の出力・各内部かぎ：0〜3（0） | 文章・図／4択 |
 | [旧午前問9 p.5](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=5) | generator-source-2005h17a-fe-am-9@3.7.0 | NANDだけを使った論理式。NANDだけで表す二変数論理関数：0〜3（0） | 文章／4択 |
 | [旧午前問10 p.5](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=5) | generator-source-2005h17a-fe-am-10@3.7.0 | 正規表現が表す文字列。英字・数字の並びと繰返し回数：0〜3（0） | 文章／4択 |
+| [旧午前問11 p.6](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=6) | generator-source-2005h17a-fe-am-11@3.7.0 | 探索方法と実行時間のオーダ。探すキーの位置と回数：0〜3（0） | 文章・表／4択 |
 | [旧午前問12 p.6](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=6) | generator-source-2005h17a-fe-am-12@3.7.0 | 各層がそろった木の節点数と深さ。木の各節点がもつ子の数：0〜3（0） | 文章・図・数式／4択 |
 | [旧午前問13 p.7](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=7) | generator-source-2005h17a-fe-am-13@3.7.0 | 木・スタック・リスト・配列。木・スタック・リスト・配列の使用場面：0〜3（0） | 文章／4択 |
 | [旧午前問14 p.7](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=7) | generator-source-2005h17a-fe-am-14@3.7.0 | 二分探索の適用条件。比較する探索方法と対象データの順序：0〜3（0） | 文章／4択 |
 | [旧午前問15 p.7](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=7) | generator-source-2005h17a-fe-am-15@3.7.0 | 再帰的に定義された関数の値。再帰関数の二つの引数：0〜3（0） | 文章・数式／4択 |
 | [旧午前問16 p.8](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=8) | generator-source-2005h17a-fe-am-16@3.7.0 | 4ビットの個数を判定する論理回路。出力が1になるビット個数の条件：0〜3（0） | 文章・図／4択 |
+| [旧午前問17 p.8](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=8) | generator-source-2005h17a-fe-am-17@3.7.0 | パイプラインの命令完了サイクル。命令数と段数：0〜3（0） | 文章／4択 |
 | [旧午前問18 p.8](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=8) | generator-source-2005h17a-fe-am-18@3.7.0 | インデックス修飾の実効アドレス。アドレス表の三つの値：0〜3（0） | 文章・表／4択 |
 | [旧午前問19 p.9](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=9) | generator-source-2005h17a-fe-am-19@3.7.0 | 命令出現率から求めるMIPS。CPUの周波数、各命令の所要クロックと出現率：0〜3（0） | 文章・表／4択 |
 | [旧午前問20 p.9](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=9) | generator-source-2005h17a-fe-am-20@3.7.0 | 外部割込みと内部割込み。割込みを区別する事象の発生元：0〜3（0） | 文章／4択 |
@@ -3160,6 +3162,7 @@
 | [旧午前問31 p.14](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=14) | generator-source-2005h17a-fe-am-31@3.7.0 | OSの構成方式。OSの構成と実行の仕組み：0〜3（0） | 文章／4択 |
 | [旧午前問32 p.15](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=15) | generator-source-2005h17a-fe-am-32@3.7.0 | クライアントサーバ方式。通信を伴うシステムの構成目的：0〜3（0） | 文章／4択 |
 | [旧午前問33 p.15](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=15) | generator-source-2005h17a-fe-am-33@3.7.0 | コンピュータシステムの性能評価。性能評価の目的と対象の稼働状況：0〜3（0） | 文章／4択 |
+| [旧午前問34 p.16](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=16) | generator-source-2005h17a-fe-am-34@3.7.0 | 仮想記憶を利用するPCでメモリ不足に対処する。スワップに必要な量・設定上限・ディスク空き容量：0〜3（0） | 文章／4択 |
 | [旧午前問35 p.16](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=16) | generator-source-2005h17a-fe-am-35@3.7.0 | 稼働・修理の時間と平均指標。平均を求める稼働・修理の時間区間：0〜3（0） | 文章・図・表／4択 |
 | [旧午前問36 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=17) | generator-source-2005h17a-fe-am-36@3.7.0 | 異なる実行環境向けの言語処理。ソフトウェアを生成又は実行する仕組み：0〜3（0） | 文章／4択 |
 | [旧午前問37 p.17](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=17) | generator-source-2005h17a-fe-am-37@3.7.0 | デバッグツールの出力。デバッグ出力の目的と採取時点：0〜3（0） | 文章／4択 |
@@ -3168,6 +3171,7 @@
 | [旧午前問40 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=18) | generator-source-2005h17a-fe-am-40@3.7.0 | データ中心設計。データと業務処理を中心とする設計の使い分け：0〜3（0） | 文章／4択 |
 | [旧午前問41 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=18) | generator-source-2005h17a-fe-am-41@3.7.0 | モジュール強度と結合度。モジュール設計で高める性質：0〜3（0） | 文章／4択 |
 | [旧午前問42 p.18](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=18) | generator-source-2005h17a-fe-am-42@3.7.0 | ブラックボックステスト。機能仕様と内部構造に基づくテストの違い：0〜3（0） | 文章／4択 |
+| [旧午前問43 p.19](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=19) | generator-source-2005h17a-fe-am-43@3.7.0 | 開発時のテストの目的と範囲。試験を行う段階と観測する対象：0〜3（0） | 文章／4択 |
 | [旧午前問44 p.19](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=19) | generator-source-2005h17a-fe-am-44@3.7.0 | クリティカルパスで把握できる作業。計画で確認する作業の性質：0〜3（0） | 文章／4択 |
 | [旧午前問45 p.19](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=19) | generator-source-2005h17a-fe-am-45@3.7.0 | WBSを使う目的。プロジェクト管理手法の目的：0〜3（0） | 文章／4択 |
 | [旧午前問46 p.20](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_am_qs.pdf#page=20) | generator-source-2005h17a-fe-am-46@3.7.0 | システム開発の見積方法。開発規模・工数を見積もる技法：0〜3（0） | 文章／4択 |
