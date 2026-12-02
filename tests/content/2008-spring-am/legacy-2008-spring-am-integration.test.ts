@@ -26,7 +26,7 @@ const setId = `set-annual-${collection}`;
 const held = official.records.filter(row => Object.hasOwn(sourceExclusions, `${collection}-${row.number}`)).map(row => row.number);
 const published = official.records.filter(row => !held.includes(row.number)).map(row => ({
   // The 2008 official papers do not designate an area for these items.
-  ...row, area: row.number === 69 || row.number === 70 ? 'strategy' : row.officialArea,
+  ...row, area: row.number === 67 ? 'technology' : row.number === 69 || row.number === 70 ? 'strategy' : row.officialArea,
 }));
 const originalId = (n: number) => `question-ipa-${collection}-${n}`;
 const config = (kind: 'annual' | 'mix'): Selection => ({ subject: 'A', kind, mode: 'practice', size: 'public',
@@ -42,8 +42,8 @@ test('S3-035 preserves all official obligations and admits only the reviewed sou
   assert(annual);
   assert.equal(official.records.length, 80);
   assert.equal(published.length + held.length, official.officialQuestionCount);
-  assert.deepEqual(held, [67]);
-  assert.equal(published.length, 79);
+  assert.deepEqual(held, []);
+  assert.equal(published.length, 80);
   assert.equal(official.records.find(row => row.number === 69)?.officialArea, undefined);
   assert.deepEqual(sourceScope.filter(id => id.startsWith(`${collection}-`)), official.records.map(row => `${collection}-${row.number}`));
   assert.deepEqual(annual.questionRefs.map(ref => ref.questionId), published.map(row => originalId(row.number)));
@@ -113,13 +113,15 @@ test('S3-035 uses its year and period, the admitted count and the official 150-m
     [['旧制度・午前', true], ['旧制度・午後', afternoonAvailable]]);
   const configured = bundle.exams.find(exam => exam.id === `exam-${collection}-practice`);
   assert.equal(configured?.practiceScope, 'public_subset');
-  assert.equal(configured?.questionCount, 79);
+  assert.equal(configured?.questionCount, published.length);
   assert.equal(configured?.timeLimitSeconds, 9000);
-  assert.equal(bundle.exams.find(exam => exam.id === 'exam-' + collection + '-study')?.questionCount, 79);
+  assert.equal(bundle.exams.find(exam => exam.id === 'exam-' + collection + '-study')?.questionCount, published.length);
   const profile = mixProfile(bundle, config('mix'));
-  assert.deepEqual(profile.quota, { technology: 64, management: 4, strategy: 11 });
-  assert.equal(profile.publicCount, 79);
-  assert.equal(profile.questionCount, 79);
+  const expectedQuota = Object.fromEntries(['technology', 'management', 'strategy'].map(area =>
+    [area, published.filter(row => row.area === area).length]));
+  assert.deepEqual(profile.quota, expectedQuota);
+  assert.equal(profile.publicCount, published.length);
+  assert.equal(profile.questionCount, published.length);
   for (const kind of ['annual', 'mix'] as const) {
     const selected = selectQuestions(bundle, config(kind), items => items);
     assert.equal(selected.questions.length, published.length);
@@ -176,7 +178,7 @@ test('S3-035 skips the verified blank pages and keeps held originals out of ever
   const bundle = fixture();
   assert.deepEqual(review.commonPages, []);
   assert.deepEqual(review.held.map(row => row.number), [67, 69, 70]);
-  assert.deepEqual(held, [67]);
+  assert.deepEqual(held, []);
   assert(!bundle.assets.some(asset => asset.id.startsWith(`asset-ipa-${collection}-common-`)));
   for (const row of published) {
     const original = bundle.questions.find(question => question.id === originalId(row.number));
@@ -218,7 +220,7 @@ test('S3-035 attributes each original and adaptation to the correct booklet and 
   assert.equal(rights.licenseId, 'LicenseRef-IPA-Past-Exam');
   assert.equal(rights.modificationNoticeRequired, true);
   assert(Object.values(rights.uses).every(value => value === 'allowed'));
-  const adaptedRights = new Map([[69, rightId + '-69-adapted'], [70, rightId + '-70']]);
+  const adaptedRights = new Map([[67, rightId + '-67-adapted'], [69, rightId + '-69-adapted'], [70, rightId + '-70']]);
   for (const row of published) {
     const original = bundle.questions.find(question => question.id === originalId(row.number));
     assert(original);

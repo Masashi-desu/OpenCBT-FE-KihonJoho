@@ -3,7 +3,7 @@
   "taskId": "S3-035",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 80,
   "includedNumbers": [
     1,
@@ -72,6 +72,7 @@
     64,
     65,
     66,
+    67,
     68,
     69,
     70,
@@ -86,37 +87,30 @@
     79,
     80
   ],
-  "held": [
-    {
-      "number": 67,
-      "reason": "S/MIMEの版指定がない。公式解答はイだが、出題前のRFC 3851（S/MIME 3.1）箇条3.5に圧縮だけのメッセージ形式があり、アも成立する。正答一意性の根拠が確認できるまで保留。",
-      "status": "original_answer_ambiguous",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "f8e01366ea331214bbb13deeaa942ffc07a4e0100f29639eb85c40dac7bcc6eb",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "tests/fixtures/legacy-2008-spring-am-70-review.json",
-      "sha256": "c08cba120b523fba379c1f92fff1836e3cb3af92e65e028df1d36432909cd870",
-      "byteLength": 6709
+      "path": "scripts/source-evidence/legacy-2008-spring-am-supplement-source-review.json",
+      "sha256": "e465e37259c67b906202e6b02c62e4225ffcdea9a3d3c6b04be9f4848fae0ad6",
+      "byteLength": 3770
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/holds-92-next/p2-2008-am/targeted.log",
-      "sha256": "1cdf238057f32e3b1cc05f078c8a541022cddfe7b88d53db99d458c268f174ea",
-      "byteLength": 1288
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2008-spring-am/independent.log",
+      "sha256": "32351193fce958d62bb0567af3669431a2ae493d023337f79845245c96bddaa3",
+      "byteLength": 382
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/holds-92-next/p2-2008-am/local-app.json",
-      "sha256": "3600e0ef7bd015b47a633cf7b7479001e34d369c02ba98d7d12123194445b48d",
-      "byteLength": 420
+      "path": "output/source-review/holds-92-next/recheck-am-dec/2008-spring-am/local-app.json",
+      "sha256": "2de048c49da33658cd23b82991998b77570a1230b7e965fd0f75ad67385f182d",
+      "byteLength": 421
     }
   },
   "questions": [
@@ -1111,6 +1105,21 @@
       ]
     },
     {
+      "number": 67,
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      },
+      "testFiles": [
+        "tests/content/2008-spring-am/legacy-2008-spring-am-67.test.ts",
+        "tests/content/2008-spring-am/legacy-2008-spring-am-integration.test.ts",
+        "tests/booklets/2008-spring-am/content-contract.test.ts"
+      ]
+    },
+    {
       "number": 68,
       "checks": {
         "transcription": "pass",
@@ -1330,5 +1339,18 @@
         "byteLength": 420
       }
     }
-  }
+  },
+  "supplements": [
+    {
+      "previouslyHeld": [
+        67
+      ],
+      "includedNumbers": [
+        67
+      ],
+      "officialQuestionPaperSHA256": "f8e01366ea331214bbb13deeaa942ffc07a4e0100f29639eb85c40dac7bcc6eb",
+      "candidateCatalogSHA256": "01e5aeaeda96e3c634099ae1abb443362f856f524ecd04f22696acba1510a08e",
+      "verificationDate": "2026-12-02"
+    }
+  ]
 }

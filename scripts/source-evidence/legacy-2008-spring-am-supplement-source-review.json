@@ -1,0 +1,68 @@
+{
+  "collectionId": "2008h20h-fe-am",
+  "taskId": "S3-035",
+  "checkedOn": "2026-12-02",
+  "status": "official_source_and_adaptation_reviewed",
+  "questionPaper": {
+    "id": "source-ipa-2008h20h-fe-am-qs",
+    "url": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_qs.pdf",
+    "sha256": "f8e01366ea331214bbb13deeaa942ffc07a4e0100f29639eb85c40dac7bcc6eb"
+  },
+  "answerPaper": {
+    "id": "source-ipa-2008h20h-fe-am-ans",
+    "url": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_ans.pdf",
+    "sha256": "290380f966b2509cd7ffb5a94f2c292d4cb39169387edc2ec5f894366b423579"
+  },
+  "materialReview": {
+    "policy": "https://www.ipa.go.jp/shiken/faq.html",
+    "classification": "official_adaptation",
+    "boundary": "事実・原条件と答えを確認し、教材で追加したモデル・版と用途を明示。第三者の図版・規格文を転載しない。"
+  },
+  "questions": [
+    {
+      "number": 67,
+      "physicalAndPrintedPage": 28,
+      "officialKey": "イ",
+      "officialQuestion": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_qs.pdf#page=28",
+      "officialAnswer": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_am_ans.pdf#page=1",
+      "originalBoundary": "S/MIMEの版指定がない。公式解答はイだが、出題前のRFC 3851（S/MIME 3.1）箇条3.5に圧縮だけのメッセージ形式があり、アも成立する。正答一意性の根拠が確認できるまで保留。",
+      "addedConditions": "固定版ではRFC 2633（S/MIME Version 3）の標準形式に限定する。試験前の2004年に公表されたVersion 3.1との相違は解答後に説明する。類題では版の差分、受信者による表示、配送中の一時的な障害から、同じ四つの機能の適否を判断する。",
+      "independentCheck": "問題紙p.28の4肢と公式イを照合。RFC 2633の3.3～3.5節、RFC 3851の3.5節、RFC 3798の3.2.6.2節、RFC 2821の4.5.4.1節から全4条件・16肢の真偽を定め、解答前の設問と注記に圧縮・署名・再送・compressed-data・displayedなどの答え語が現れないことを検査する。",
+      "references": [
+        {
+          "key": "mime-v3",
+          "publisher": "IETF",
+          "title": "RFC 2633",
+          "section": "§§3.3–3.5",
+          "url": "https://www.rfc-editor.org/rfc/rfc2633",
+          "fact": "Version 3の暗号化、署名、両者の組合せ。"
+        },
+        {
+          "key": "mime-v31",
+          "publisher": "IETF",
+          "title": "RFC 3851",
+          "section": "§3.5",
+          "url": "https://www.rfc-editor.org/rfc/rfc3851#section-3.5",
+          "fact": "Version 3.1は圧縮専用形式を定める。"
+        },
+        {
+          "key": "mdn",
+          "publisher": "IETF",
+          "title": "RFC 3798",
+          "section": "§3.2.6.2",
+          "url": "https://www.rfc-editor.org/rfc/rfc3798#section-3.2.6.2",
+          "fact": "displayedは表示を伝え、読んだことを保証しない。"
+        },
+        {
+          "key": "retry",
+          "publisher": "IETF",
+          "title": "RFC 2821",
+          "section": "§4.5.4.1",
+          "url": "https://www.rfc-editor.org/rfc/rfc2821#section-4.5.4.1",
+          "fact": "一時的配送失敗のキューと再試行。"
+        }
+      ],
+      "rightsBoundary": "本文・数値・表は独立編集し、紙面画像や参考資料の図表・説明は転載しない。"
+    }
+  ]
+}
