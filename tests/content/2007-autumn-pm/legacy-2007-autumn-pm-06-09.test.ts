@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { autumn2007Pm06To09Specs as specs } from '../../../scripts/legacy-2007-autumn-pm-06-09-specs';
 import { compoundAnswerSignature, gradeAnswer, validateAnswerDefinition } from '../../../src/core/answers';
 import type { GeneratedBody } from '../../../src/core/generators/definition';
+import { q6 } from '../../../src/core/generators/legacy-2007-autumn-pm-6';
 import { legacy2007AutumnPm0609Figures as figures } from '../../../src/core/generators/legacy-2007-autumn-pm-06-09-figures';
 import type { Attribution, Block, Question } from '../../../src/core/types';
 import { legacy2007AutumnPm0609FigureRenderers as renderers } from '../../../src/ui/Legacy2007AutumnPm0609Figures';
@@ -271,11 +272,11 @@ test('問9のCASL II全48択組を独立命令器と列別偶奇で照合し、�
   }
 });
 
-test('全24図状態に固有の意味があり、原資料の図表の構造と読み上げを保つ', () => {
-  assert.equal(figures.length, 6);
+test('全28図状態に固有の意味があり、原資料の図表の構造と読み上げを保つ', () => {
+  assert.equal(figures.length, 7);
   assert.deepEqual(figures.map(item => item.profile), renderers.map(item => item.profile));
   let count = 0;
-  for (const index of indices) for (const { definition } of specs) {
+  for (const index of indices) for (const { definition } of [q6,...specs]) {
     const body = definition.build([index]);
     for (const block of body.prompt.filter((item): item is Extract<Block, { type: 'diagram' }> => item.type === 'diagram')) {
       assert(block.scene.kind === 'source_figure');
@@ -294,5 +295,5 @@ test('全24図状態に固有の意味があり、原資料の図表の構造と
       count++;
     }
   }
-  assert.equal(count, 24);
+  assert.equal(count, 28);
 });

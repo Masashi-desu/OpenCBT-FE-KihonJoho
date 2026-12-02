@@ -3,7 +3,7 @@
   "taskId": "S3-038",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 13,
   "includedNumbers": [
     1,
@@ -11,6 +11,7 @@
     3,
     4,
     5,
+    6,
     7,
     8,
     9,
@@ -19,37 +20,30 @@
     12,
     13
   ],
-  "held": [
-    {
-      "number": 6,
-      "status": "original_answer_ambiguous",
-      "reason": "原冊子p.24のvoid invert(int, char[][]); は2次元配列の内側の要素型が不完全で、公式空欄すべてを解答してもC規格に従った翻訳ができない。原条件で正答が成立する根拠を確認できるまで保留。",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "495cf78f1c77060db717cc5b54e0a16a0b3b7a0695817cc4525362e2a301d794",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-038-2007-autumn-pm/ROOT-SOURCE-ACCEPTANCE.json",
-      "sha256": "4ee80e6e0d47564f637dfab1dd678206c3b06f7b67e4e2d52ea7cce52347caf3",
-      "byteLength": 3647
+      "path": "output/verification/edited-2007-autumn-pm/rootSourceReview.json",
+      "sha256": "354ff897f3e38a36acded23d0dd0ee06ab7a89c591c2e1fc2afc7b2dd553036b",
+      "byteLength": 643
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-038-2007-autumn-pm/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "760c683deec919b5e7c5b4c966f1e39778285664ed44c07e5e1b613b81abc150",
-      "byteLength": 3505
+      "path": "output/verification/edited-2007-autumn-pm/independent.json",
+      "sha256": "bc2db23e880d8e6d4da522ccc17f626fbc00bd93b123e4b9ccb13546f199f6c0",
+      "byteLength": 2166
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-038/local.json",
-      "sha256": "8c5b8c1f664e6850ddf2359a5932b4bb3c3c9102c22779a9b61ce6f21fb94c1e",
-      "byteLength": 2876
+      "path": "output/verification/edited-2007-autumn-pm/normalApp.json",
+      "sha256": "c17a5b564df86cb45abd77aad00c9dbeb72a713a7a50b62815d513ee6a21014e",
+      "byteLength": 1066
     }
   },
   "questions": [
@@ -127,6 +121,23 @@
         "tests/content/2007-autumn-pm/legacy-2007-autumn-pm-integration.test.ts",
         "tests/booklets/2007-autumn-pm/random-bindings.test.ts"
       ]
+    },
+    {
+      "number": 6,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2007-autumn-pm-6-source-review.json",
+      "testFiles": [
+        "tests/content/2007-autumn-pm/legacy-2007-autumn-pm-6.test.ts",
+        "tests/content/2007-autumn-pm/legacy-2007-autumn-pm-integration.test.ts",
+        "tests/booklets/2007-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
     },
     {
       "number": 7,
@@ -244,5 +255,11 @@
         "catalogSHA256": "dd7ed1000baffe5c89d7d51fb3dbc6bf732c8c300c62bc825406b4892394dd53"
       }
     }
-  ]
+  ],
+  "supplement": {
+    "question": 6,
+    "reviewedSource": "scripts/source-evidence/legacy-2007-autumn-pm-6-source-review.json",
+    "initialSourceAndNormalAppChecksCover": "追納前の既収録12大問",
+    "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+  }
 }

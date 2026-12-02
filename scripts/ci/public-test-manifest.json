@@ -16225,6 +16225,7 @@
           "question-ipa-2007h19a-fe-pm-3",
           "question-ipa-2007h19a-fe-pm-4",
           "question-ipa-2007h19a-fe-pm-5",
+          "question-ipa-2007h19a-fe-pm-6",
           "question-ipa-2007h19a-fe-pm-7",
           "question-ipa-2007h19a-fe-pm-8",
           "question-ipa-2007h19a-fe-pm-9"
@@ -16239,6 +16240,7 @@
           "template-source-2007h19a-fe-pm-3",
           "template-source-2007h19a-fe-pm-4",
           "template-source-2007h19a-fe-pm-5",
+          "template-source-2007h19a-fe-pm-6",
           "template-source-2007h19a-fe-pm-7",
           "template-source-2007h19a-fe-pm-8",
           "template-source-2007h19a-fe-pm-9"
@@ -16249,8 +16251,8 @@
         ]
       },
       "diagnostics": [
-        "2007-autumn-pm: 12 domains, 48 valid inputs, 144 initial draws, 48 draws with complete prior history; current-format domains retain all five paths.",
-        "2007-autumn-pm: old afternoon: 12 domains, all 48 finite inputs, 144 initial draws on three applicable explicit routes, 48 history draws; all12 booklet selections separately retained."
+        "2007-autumn-pm: 13 domains, 52 valid inputs, 156 initial draws, 52 draws with complete prior history; current-format domains retain all five paths.",
+        "2007-autumn-pm: old afternoon: 13 domains, all 52 finite inputs, 156 initial draws on three applicable explicit routes, 52 history draws; all16 booklet selections separately retained."
       ]
     },
     "tests/booklets/2007-autumn-pm/bookmarks.test.ts": {
@@ -19942,6 +19944,12 @@
       "count": 2,
       "scopes": [
         "2006-spring-pm"
+      ]
+    },
+    "tests/content/2007-autumn-pm/legacy-2007-autumn-pm-6.test.ts": {
+      "count": 2,
+      "scopes": [
+        "2007-autumn-pm"
       ]
     }
   }

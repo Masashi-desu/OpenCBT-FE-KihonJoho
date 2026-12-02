@@ -1,12 +1,14 @@
 import type { BookletFigureDefinition } from '../booklet-figure-extension-contract';
+import { directions,patternPanels } from './legacy-2007-autumn-pm-6-model';
 import { figure } from './definition';
 import { selectCase } from './legacy-2016-autumn-pm-09-13-support';
 import { healthCases, healthFields, parityCases, queueIllustration, type Entry } from './legacy-2007-autumn-pm-06-09-model';
 
-const figureNames = ['7-master', '7-year', '7-change', '8-insert', '8-output', '9-parity'] as const;
+const figureNames = ['6-pattern','7-master', '7-year', '7-change', '8-insert', '8-output', '9-parity'] as const;
 export type FigureName = typeof figureNames[number];
 export const profile = (name: FigureName) => 'legacy-2007-autumn-pm-' + name;
 const captions: Record<FigureName, string> = {
+  '6-pattern':'図　文字パターンの印字例',
   '7-master': 'マスタファイルのレコード様式',
   '7-year': '今年度の診断結果ファイルのレコード様式',
   '7-change': 'プログラムの変更内容',
@@ -24,6 +26,7 @@ export const modificationCode = (index: number) => {
 export function drawingAlt(name: FigureName, index: number): string {
   const record = '従業員番号：6けた。診断結果：' + healthFields.map(field => field.join('：')).join('，') + '。';
   switch (name) {
+    case '6-pattern': return patternPanels(index).map((rows,j)=>(['元のパターン',...directions][j])+'\n'+rows.join('\n')).join('\n');
     case '7-master':
       return record + '診断結果は1年前，2年前，…と新しい順に並び，' + healthCases[index].years + '回繰り返す。';
     case '7-year':

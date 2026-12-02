@@ -1,5 +1,6 @@
 import { type CSSProperties, type ReactNode } from 'react';
 import type { BookletFigureProps, BookletFigureRenderer } from './booklet-figure-renderer-contract';
+import { directions, patternPanels } from '../core/generators/legacy-2007-autumn-pm-6-model';
 import { drawingAlt, entryText, modificationCode, profile, type FigureName } from '../core/generators/legacy-2007-autumn-pm-06-09-figures';
 import { healthCases, healthFields, parityCases, queueIllustration } from '../core/generators/legacy-2007-autumn-pm-06-09-model';
 
@@ -108,7 +109,15 @@ function Parity(props: Props) {
     {props.values[0] !== 0 && <div>この例で省略した中間の語は全ビットが0。</div>}
   </Frame>;
 }
+function Pattern(props:Props) {
+  const panels=patternPanels(props.values[0]);
+  return <Frame {...props}><table style={table}>
+    <thead><tr>{['元のパターン',...directions].map(title=><th scope="col" key={title} style={cell}>{title}</th>)}</tr></thead>
+    <tbody><tr>{panels.map((rows,j)=><td key={j} style={{...cell,verticalAlign:'top'}}><pre style={mono}>{rows.join('\n')}</pre></td>)}</tr></tbody>
+  </table></Frame>;
+}
 const components = {
+  '6-pattern':Pattern,
   '7-master': Records, '7-year': Records, '7-change': Change, '8-insert': Insert, '8-output': Output, '9-parity': Parity,
 } satisfies Record<FigureName, (props: Props) => ReactNode>;
 

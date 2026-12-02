@@ -633,6 +633,7 @@ WARPに保存されたIPA公式の問題冊子と解答例を照合した。公�
 - 問1を追加した。原冊子p.5の規格図とキャプションを外し、符号・指数・仮数の幅の事実を独立した参考表にした。図2の例、全選択肢と公式の4解答欄は原資料に従う。すべての生成条件をFloat32のビット列で独立検算した。[IEEE Arithmeticの事実照合先](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html) [素材の査読記録](../scripts/source-evidence/legacy-2007-autumn-pm-1-source-review.json)
 - 問6は保留する。原冊子p.24のvoid invert(int, char[][]); は2次元配列の内側の要素型が不完全で、公式空欄すべてを解答してもC規格に従った翻訳ができない。原条件で正答が成立する根拠を確認できるまで保留。
 - 掲載対象は12大問・61解答欄。時間付き練習では必須5大問と二つの区分から各1大問を選ぶ。問11の二つの欄は順不同で、問12は一つの欄で二つの選択肢を選ぶ。Javaの試験用API資料は解答に必要な動作を独自に説明し、CASL IIのp.58は命令とFRの注記までを抜粋する。
+- 問6の教材編集版を追補し、この問題集の収録は13大問・64解答欄です。 [問6の原資料（p.22）](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_2/2007h19a_fe_pm_qs.pdf#page=22) [公式解答例](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_2/2007h19a_fe_pm_ans.pdf#page=1)
 
 ### 第3段階 S3-039 2007年度春期・旧午前
 

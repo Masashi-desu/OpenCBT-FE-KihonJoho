@@ -55,13 +55,13 @@ function correctParts(question: Question) {
   return Object.fromEntries(answers);
 }
 
-test('S3-038 keeps the 13 official majors, matches the 64 official and 61 admitted answer fields and binds each admitted generator', () => {
+test('S3-038 keeps the 13 official majors, matches the 64 official and 64 admitted answer fields and binds each admitted generator', () => {
   assert.deepEqual(review.questions.map(row => row.number), Array.from({ length: 13 }, (_, index) => index + 1));
   assert.equal(review.questions.reduce((count, row) => count + row.answerSlots, 0), 64);
   assert.equal(review.questions.reduce((count, row) => count + row.selectionMarks, 0), 65);
-  assert.deepEqual(held, [6]);
-  assert.equal(totalFields, 61);
-  assert.equal(totalMarks, 62);
+  assert.equal(held.length, 0);
+  assert.equal(totalFields, 64);
+  assert.equal(totalMarks, 65);
   for (const number of held) {
     assert(!bundle.questions.some(row => row.id === ref(number).questionId));
     assert(!bundle.templates.some(row => row.id === `template-source-${collection}-${number}`));
@@ -71,14 +71,18 @@ test('S3-038 keeps the 13 official majors, matches the 64 official and 61 admitt
   assert(mix && mix.generationBindings.length === published.length);
   for (const [index, row] of published.entries()) {
     const question = original(row.number);
-    assert.equal(question.origin.kind, 'official_reprint');
-    assert.equal(question.origin.isModified, row.number === 1);
+    assert.equal(question.origin.kind, row.number === 6 ? 'official_adaptation' : 'official_reprint');
+    assert.equal(question.origin.isModified, row.number === 1 || row.number === 6);
     if (row.number === 1) assert(question.origin.changes.some(change => change.kind === 'diagram' && !change.affectsAnswer));
-    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), row.pages);
+    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), row.number === 6 ? [row.pages[0]] : row.pages);
+    if (row.number === 6) {
+      assert.deepEqual(question.origin.derivedFrom, []);
+      assert.deepEqual(question.prompt.attribution.sourceRefs.map(ref => ref.locator.page), row.pages);
+    }
     assert(question.origin.sourceRefs.every(source => source.locator.year === 2007
       && source.locator.period === '秋期' && source.locator.timeSlot === '午後'));
     assert.equal(question.correctAnswer.attribution.sourceRefs[0].locator.page, 1);
-    assert.equal(question.explanation.attribution.sourceRefs[0].locator.page, row.commentaryPage);
+    if (row.number !== 6) assert.equal(question.explanation.attribution.sourceRefs[0].locator.page, row.commentaryPage);
     assert.equal(displayedAnswerParts(question).length, row.answerSlots);
     assert.equal(question.answerParts?.length, row.selectionMarks);
     const correct = correctParts(question);
@@ -173,7 +177,7 @@ test('S3-038 shows IPA and WARP credit while retaining the collection and search
   }
 });
 
-test('S3-038 grades and resumes all 61 answer fields in both practice sources', async () => {
+test('S3-038 grades and resumes all 64 answer fields in both practice sources', async () => {
   for (const kind of ['annual', 'mix'] as const) {
     const config = selection(kind);
     const prepared = selectQuestions(bundle, config, items => items);
@@ -218,11 +222,11 @@ test('S3-038 uses radio groups or the official two-choice checklist and preserve
   }
 });
 
-test('S3-038 uses all 12 admitted two-language choices, seven issued majors and the official 150 minutes', async () => {
+test('S3-038 uses all 16 admitted two-language choices, seven issued majors and the official 150 minutes', async () => {
   const required = [1, 2, 3, 4, 5];
   for (const kind of ['annual', 'mix'] as const) {
     const timed = selection(kind, 'practice');
-    for (const first of [7, 8, 9]) for (const second of [10, 11, 12, 13]) {
+    for (const first of [6, 7, 8, 9]) for (const second of [10, 11, 12, 13]) {
       const expected = [...required, first, second];
       const config = { ...timed, selectedQuestionRefs: [...expected].reverse().map(ref) };
       const prepared = selectQuestions(bundle, config, items => items);

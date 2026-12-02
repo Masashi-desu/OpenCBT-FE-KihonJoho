@@ -1,0 +1,30 @@
+{
+  "collectionId": "2007h19a-fe-pm",
+  "number": 6,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    22,
+    23,
+    24,
+    25
+  ],
+  "answerPage": 1,
+  "answer": [
+    "オ",
+    "カ",
+    "エ"
+  ],
+  "paperSHA256": "495cf78f1c77060db717cc5b54e0a16a0b3b7a0695817cc4525362e2a301d794",
+  "answersSHA256": "c562e724e1b89e0ccb0ddde2576b8c9ac7c47feec3af89cc32c9082bd9b7aab2",
+  "sources": {
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_2/2007h19a_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19_2/2007h19a_fe_pm_ans.pdf",
+    "archive-list-frame.html": "https://warp.ndl.go.jp/20200719/20200713150011/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2007h19.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "C99": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf"
+  },
+  "rightsBoundary": "IPAの文字パターンと変換表、Cプログラム、解答群を元に表組みと印字図を独自に作成。空欄外の配列引数宣言に列数RSZを加え、mainを標準Cの形にし、出力座標の別名を解答前に明記した。",
+  "reviewNotes": "原問題PDF p.22～25、解答PDF p.1。C99 6.7.5.2と6.7.5.3。原図を含む四つの長方形・四変換で正しい出力位置を確認。候補の添字は座標値だけで評価して選択する、C17では正答の掲載コードと呼出し元の幅でコンパイルし、全出力文字を独立検算する。"
+}
