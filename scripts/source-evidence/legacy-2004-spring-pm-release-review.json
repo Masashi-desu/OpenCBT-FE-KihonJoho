@@ -3,73 +3,47 @@
   "taskId": "S3-052",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 13,
   "includedNumbers": [
     1,
+    2,
     3,
+    4,
     5,
+    6,
     7,
     8,
     9,
+    10,
     11,
-    12
+    12,
+    13
   ],
-  "held": [
-    {
-      "number": 2,
-      "status": "original_answer_ambiguous",
-      "reason": "原紙p.6は更新前・後のログとDBの書出しをチェックポイントで一致させ、ロールバック後は直前チェックポイントの時点まで戻すとする。p.7でTR3の処理区間はチェックポイントをまたぎ、A−500とD＋300のそれぞれの実行時刻や確定済み処理のみを同期するかは指定されない。TR3のA−500をチェックポイント後とした同期済み像はA=1,100（公式エ）であり、A−500を先に実行して同期した像はA=600（ア）になる。両方ともTR1が先にコミットし、TR3が後にコミットする。Mohanらの同時代の一次論文でもチェックポイントは活動中トランザクションを含み得る。確定取引だけを対象とする論理像に限定する根拠がないため、原題のまま保留する。",
-      "bodyPublished": false
-    },
-    {
-      "number": 4,
-      "status": "original_answer_ambiguous",
-      "reason": "原紙p.2の共通擬似言語に論理演算の優先順位はあるが短絡評価の指定はなく、問4本文と注記にもない。p.16を公式a=エ、b=クで補完し、有効なsize=2、入力[2,1]を与えると右の1を先に出してb_idx=2、b_yet=falseとなる。左が残る次の反復で条件の全オペランドを評価するとoutput[2]に触れ、配列外参照になる。ガードを短絡すると[1,2]になる。短絡が保証されない元条件では空欄で直せず、附属p.2を含めて保留する。",
-      "bodyPublished": false
-    },
-    {
-      "number": 6,
-      "status": "original_answer_ambiguous",
-      "reason": "公式補完を使用したCプログラムは、すべて正で10000以下にある3点（1,1）、（11,1）、（1.00001,1.01001）で停止するが、中心のy座標が厳密値1.00001から約3.879×10⁻⁶ずれる。最小円は鋭角三角形の外接円で、指定された10⁻⁸の誤差を満たさない。問6は保留し、p26〜29の原資料や実行登録を配布対象から外す。",
-      "bodyPublished": false
-    },
-    {
-      "number": 10,
-      "status": "original_answer_ambiguous",
-      "reason": "p.41は空でない妥当なCソースを対象とし、除外は注釈の入れ子と図形文字の3文字表記である。逆斜線＋改行による行連結の除外はない。行連結は注釈と文字列の認識より先なので、公式補完したプログラム2が生入力で字句を判定すると、除去すべき注釈を残し、残すべき文字列の内容を失う入力がある。",
-      "bodyPublished": false
-    },
-    {
-      "number": 13,
-      "status": "original_answer_ambiguous",
-      "reason": "p.57は文字列先頭の番地範囲を狭めていない。p.60 §1.1(2)の主記憶は0〜65535で、p.63 §2.3のSTARTではデータと異なる実行開始番地を指定できる。p.65 §3.1(2)のロード位置は不定である。先頭#0000、長さ1が許されるとき、行17でGR1が#FFFFになる。行12の符号なし比較はGR1＜#0000を検出できず、間隔文字を入れる代わりに別領域を読み出す。",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "23a235bd6b93e1211dc31b0ec84f11c4499437cd1f0f4b654529a22e09037b77",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-052-2004-spring-pm/ROOT-SOURCE-ACCEPTANCE.json",
-      "sha256": "d0839d8c0aecbfb7d105b01d2248858141893eadc17d98a9537904bbf04115f4",
-      "byteLength": 4745
+      "path": "output/verification/edited-2004-spring-pm/rootSourceReview.json",
+      "sha256": "21549afffda5f78190309a7444ff181f71838daceeca253d3c8f37728e8ad579",
+      "byteLength": 1499
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-052-2004-spring-pm/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "e47ac942744fcf2f121cd6494ab71da12dba8cb234add6b1eea9b67c50fcf2b5",
-      "byteLength": 3039
+      "path": "output/verification/edited-2004-spring-pm/independent.json",
+      "sha256": "bff5d7af11d2e683a8c25109c1560f99dd400cb5282da75d40747fdbe72c5560",
+      "byteLength": 5402
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-052/local.json",
-      "sha256": "534efb7493efcd103bcf0bc1d27b75f7b60a5d40adcf135e38a8afce58b83cfb",
-      "byteLength": 2048
+      "path": "output/verification/edited-2004-spring-pm/normalApp.json",
+      "sha256": "5e5b1e10cd22c326e7012acc7d5023f6f764af773c98f7e9cdf2e3aa2fa57449",
+      "byteLength": 1097
     }
   },
   "questions": [
@@ -89,6 +63,23 @@
       ]
     },
     {
+      "number": 2,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2004-spring-pm-2-source-review.json",
+      "testFiles": [
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-2.test.ts",
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-integration.test.ts",
+        "tests/booklets/2004-spring-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 3,
       "checks": {
         "transcription": "pass",
@@ -104,6 +95,23 @@
       ]
     },
     {
+      "number": 4,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2004-spring-pm-4-source-review.json",
+      "testFiles": [
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-4.test.ts",
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-integration.test.ts",
+        "tests/booklets/2004-spring-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 5,
       "checks": {
         "transcription": "pass",
@@ -117,6 +125,23 @@
         "tests/content/2004-spring-pm/legacy-2004-spring-pm-integration.test.ts",
         "tests/booklets/2004-spring-pm/random-bindings.test.ts"
       ]
+    },
+    {
+      "number": 6,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2004-spring-pm-6-source-review.json",
+      "testFiles": [
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-6.test.ts",
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-integration.test.ts",
+        "tests/booklets/2004-spring-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
     },
     {
       "number": 7,
@@ -164,6 +189,23 @@
       ]
     },
     {
+      "number": 10,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2004-spring-pm-10-source-review.json",
+      "testFiles": [
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-10.test.ts",
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-integration.test.ts",
+        "tests/booklets/2004-spring-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 11,
       "checks": {
         "transcription": "pass",
@@ -192,6 +234,23 @@
         "tests/content/2004-spring-pm/legacy-2004-spring-pm-integration.test.ts",
         "tests/booklets/2004-spring-pm/random-bindings.test.ts"
       ]
+    },
+    {
+      "number": 13,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2004-spring-pm-13-source-review.json",
+      "testFiles": [
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-13.test.ts",
+        "tests/content/2004-spring-pm/legacy-2004-spring-pm-integration.test.ts",
+        "tests/booklets/2004-spring-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
     }
   ],
   "supplements": [
@@ -203,6 +262,36 @@
         "sha256": "2766ec64526e1c8f9d9a004ea85534fb504bc1c0b97334c6ed571f9116c3971e",
         "catalogSHA256": "b0d678ac2b408e45cdaf26687c54f058fa137421094f4e20ea6ec1e511418604"
       }
+    },
+    {
+      "number": 2,
+      "sourceReview": "scripts/source-evidence/legacy-2004-spring-pm-2-source-review.json",
+      "scope": "更新ログで検算した4組の入力を解答前に明示する編集版。公開判定は当該版の通常アプリ・問題集検証の後に記録する。",
+      "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+    },
+    {
+      "number": 6,
+      "sourceReview": "scripts/source-evidence/legacy-2004-spring-pm-6-source-review.json",
+      "scope": "数学的に検算した4入力を解答前に明示する編集版。公開判定は当該版の通常アプリ・問題集検証の後に記録する。",
+      "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+    },
+    {
+      "number": 4,
+      "sourceReview": "scripts/source-evidence/legacy-2004-spring-pm-4-source-review.json",
+      "scope": "短絡評価・併合・安定性を検算した4組の入力を解答前に明示する編集版。公開判定は当該版の通常アプリ・問題集検証の後に記録する。",
+      "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+    },
+    {
+      "number": 10,
+      "sourceReview": "scripts/source-evidence/legacy-2004-spring-pm-10-source-review.json",
+      "scope": "引用符・注釈・行連結の区別と掲載Cの六欄を照合した教材編集版。公開判定は当該版の通常アプリ・問題集検証の後に記録する。",
+      "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+    },
+    {
+      "number": 13,
+      "sourceReview": "scripts/source-evidence/legacy-2004-spring-pm-13-source-review.json",
+      "scope": "番地範囲を明示し、出力18語、命令直前のレジスタ、七欄を照合した教材編集版。公開判定は当該版の通常アプリ・問題集検証の後に記録する。",
+      "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
     }
   ]
 }

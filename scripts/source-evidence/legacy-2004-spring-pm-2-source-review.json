@@ -1,0 +1,52 @@
+{
+  "number": 2,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "paperSHA256": "23a235bd6b93e1211dc31b0ec84f11c4499437cd1f0f4b654529a22e09037b77",
+  "answersSHA256": "f0b498cd3681009437cbd20b94b6aac40d1135f09a3de8ff676c4f56ef0b9cbd",
+  "officialAnswer": "ウエアア",
+  "rightsBoundary": "IPAの問題と解答例の出典を表示する。取引の実行区間・更新・コミットは数値と本文に基づき教材で再作図した。原紙や既存の解説画像は配布しない。",
+  "reviewNotes": "原問p.7はTR3の開始と終了を示す。各更新の実行時点は教材の補足として図と本文の両方に与える。固定版ではTR3のAとDの更新は共にチェックポイント後。TR1だけがチェックポイント前に完了し、TR3、TR4が障害前に完了、TR2は未完了。p.8–9の全ての数表を案件ごとに比較する。",
+  "checkpoint": [
+    1100,
+    1500,
+    3000,
+    2000,
+    500
+  ],
+  "afterRedo": [
+    600,
+    1500,
+    3000,
+    2300,
+    400
+  ],
+  "sectionChoices": [
+    "ウ",
+    "エ",
+    "ア",
+    "ア"
+  ],
+  "testFile": "tests/content/2004-spring-pm/legacy-2004-spring-pm-2.test.ts",
+  "primarySources": {
+    "paper": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_pm_qs.pdf",
+    "answers": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_pm_ans.pdf",
+    "usage": "https://www.ipa.go.jp/shiken/faq.html"
+  },
+  "independentVerification": {
+    "testFile": "tests/content/2004-spring-pm/legacy-2004-spring-pm-2.test.ts",
+    "cases": 4,
+    "passedTests": 2,
+    "checkpointPlacements": {
+      "beforeNeither": "エ",
+      "afterAOnly": "ア",
+      "afterBoth": "選択肢該当なし"
+    },
+    "reference": "公式例の全候補を照合後、4種類の初期値・取引に対して各更新前後の値を記録し、逆適用とコミット済み取引の再適用で算出。"
+  }
+}

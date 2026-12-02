@@ -1,0 +1,30 @@
+{
+  "checkedOn": "2026-12-02",
+  "paperSHA256": "23a235bd6b93e1211dc31b0ec84f11c4499437cd1f0f4b654529a22e09037b77",
+  "answersSHA256": "f0b498cd3681009437cbd20b94b6aac40d1135f09a3de8ff676c4f56ef0b9cbd",
+  "primarySources": {
+    "paper": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_pm_qs.pdf",
+    "answers": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_pm_ans.pdf",
+    "usage": "https://www.ipa.go.jp/shiken/faq.html"
+  },
+  "number": 4,
+  "pages": [
+    15,
+    16,
+    17,
+    18
+  ],
+  "officialAnswer": "エクウイウ",
+  "rightsBoundary": "IPA作成の擬似言語の共通資料p.2を出典付きで掲載する。問4のプログラム、解答群、例図、配列の内容を本文・コード・再作図で示し、短絡評価の補足を教材編集として明記する。原問冊子の該当ページを画像として配布しない。",
+  "reviewNotes": "問4のp.15–18と解答例p.1を照合した。共通資料p.2には演算子の優先順位が載る。評価順を左から、真偽が決定した時点で短絡する条件を解答前に追加する。同値を左から出力し、一時領域を半分に保つ。全解答欄は公式例でエ・ク・ウ・イ・ウである。",
+  "reference": {
+    "page": 2,
+    "sha256": "1208e7379087f5e07243682c5f85d40e8201b6b170c969619c751a49f30ea833",
+    "path": "assets/2004h16h-fe-pm-page-002.png",
+    "width": 804,
+    "height": 1137,
+    "byteLength": 150826
+  },
+  "testFile": "tests/content/2004-spring-pm/legacy-2004-spring-pm-4.test.ts",
+  "independentVerification": "各併合区間を安定な比較整列で別計算し、添字の終了、順序、早期終了位置を検証する。原表の候補を全文字列と対応付け、重複キーを含む256入力で左右の境界も照合する。"
+}

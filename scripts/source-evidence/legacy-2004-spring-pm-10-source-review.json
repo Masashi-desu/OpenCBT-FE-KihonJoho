@@ -1,0 +1,24 @@
+{
+  "checkedOn": "2026-12-02",
+  "paperSHA256": "23a235bd6b93e1211dc31b0ec84f11c4499437cd1f0f4b654529a22e09037b77",
+  "answersSHA256": "f0b498cd3681009437cbd20b94b6aac40d1135f09a3de8ff676c4f56ef0b9cbd",
+  "primarySources": {
+    "paper": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_pm_qs.pdf",
+    "answers": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2004h16_1/2004h16h_fe_pm_ans.pdf",
+    "usage": "https://www.ipa.go.jp/shiken/faq.html",
+    "c99TechnicalCorrigendum3": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf"
+  },
+  "number": 10,
+  "pages": [
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "officialAnswer": "ウオウキエア",
+  "rightsBoundary": "問10の問題文・図の入出力例・二つのCプログラム・公式解答に基づく教材編集版。取り扱う符号を示す規格名のみ紹介し、JIS規格の表や解説文を転載しない。原冊子の入力例をコードとして再構成する。",
+  "reviewNotes": "前処理の行連結を済ませた末尾改行ありのソースで、ブロック注釈を空白に置換せず除く。C99 5.1.1.2の段階2・3と、6.4.9の区切りの規定を照合した。原紙問10の五択の例と二つの解答群を照合。原問では単引用符に先立つ逆斜線を解釈しないプログラム1のウのみが失敗する。空欄五つと二箇所のeを保持し、プログラム2の各選択肢をモードの真理値表で検算する。",
+  "testFile": "tests/content/2004-spring-pm/legacy-2004-spring-pm-10.test.ts"
+}

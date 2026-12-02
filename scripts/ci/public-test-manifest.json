@@ -19676,20 +19676,30 @@
       "coverage": {
         "sourceIds": [
           "question-ipa-2004h16h-fe-pm-1",
+          "question-ipa-2004h16h-fe-pm-10",
           "question-ipa-2004h16h-fe-pm-11",
           "question-ipa-2004h16h-fe-pm-12",
+          "question-ipa-2004h16h-fe-pm-13",
+          "question-ipa-2004h16h-fe-pm-2",
           "question-ipa-2004h16h-fe-pm-3",
+          "question-ipa-2004h16h-fe-pm-4",
           "question-ipa-2004h16h-fe-pm-5",
+          "question-ipa-2004h16h-fe-pm-6",
           "question-ipa-2004h16h-fe-pm-7",
           "question-ipa-2004h16h-fe-pm-8",
           "question-ipa-2004h16h-fe-pm-9"
         ],
         "smallIds": [
           "template-source-2004h16h-fe-pm-1",
+          "template-source-2004h16h-fe-pm-10",
           "template-source-2004h16h-fe-pm-11",
           "template-source-2004h16h-fe-pm-12",
+          "template-source-2004h16h-fe-pm-13",
+          "template-source-2004h16h-fe-pm-2",
           "template-source-2004h16h-fe-pm-3",
+          "template-source-2004h16h-fe-pm-4",
           "template-source-2004h16h-fe-pm-5",
+          "template-source-2004h16h-fe-pm-6",
           "template-source-2004h16h-fe-pm-7",
           "template-source-2004h16h-fe-pm-8",
           "template-source-2004h16h-fe-pm-9"
@@ -19700,8 +19710,8 @@
         ]
       },
       "diagnostics": [
-        "2004-spring-pm: 8 domains, 32 valid inputs, 96 initial draws, 32 draws with complete prior history; current-format domains retain all five paths.",
-        "2004-spring-pm: old afternoon: 8 domains, all 32 finite inputs, 96 initial draws on three applicable explicit routes, 32 history draws; all6 booklet selections separately retained."
+        "2004-spring-pm: 13 domains, 52 valid inputs, 156 initial draws, 52 draws with complete prior history; current-format domains retain all five paths.",
+        "2004-spring-pm: old afternoon: 13 domains, all 52 finite inputs, 156 initial draws on three applicable explicit routes, 52 history draws; all16 booklet selections separately retained."
       ]
     },
     "tests/booklets/2004-spring-pm/bookmarks.test.ts": {
@@ -20007,6 +20017,36 @@
       "scopes": [
         "2005-spring-pm"
       ]
+    },
+    "tests/content/2004-spring-pm/legacy-2004-spring-pm-2.test.ts": {
+      "scopes": [
+        "2004-spring-pm"
+      ],
+      "count": 2
+    },
+    "tests/content/2004-spring-pm/legacy-2004-spring-pm-6.test.ts": {
+      "scopes": [
+        "2004-spring-pm"
+      ],
+      "count": 2
+    },
+    "tests/content/2004-spring-pm/legacy-2004-spring-pm-4.test.ts": {
+      "scopes": [
+        "2004-spring-pm"
+      ],
+      "count": 2
+    },
+    "tests/content/2004-spring-pm/legacy-2004-spring-pm-10.test.ts": {
+      "scopes": [
+        "2004-spring-pm"
+      ],
+      "count": 2
+    },
+    "tests/content/2004-spring-pm/legacy-2004-spring-pm-13.test.ts": {
+      "scopes": [
+        "2004-spring-pm"
+      ],
+      "count": 2
     }
   }
 }
