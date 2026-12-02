@@ -3,7 +3,7 @@
   "taskId": "S3-046",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 13,
   "includedNumbers": [
     1,
@@ -11,55 +11,39 @@
     3,
     4,
     5,
+    6,
     7,
+    8,
     9,
+    10,
     11,
     12,
     13
   ],
-  "held": [
-    {
-      "number": 6,
-      "status": "original_answer_ambiguous",
-      "reason": "原紙p.25(2)は新旧マスタとトランザクションの購読終了年月を共通の6桁数字列 YYYYMM と定義し、最小年を限定していない。用途は月刊誌の管理で、実在する月刊誌の刊行年代を前提とすれば通常は4桁の年が1000以上になる。データがその年代だけに限られるとの条件は原紙にない。p.26(6)の抽出要件に従い処理年月と購読終了年月を同じ000101又は099901にして公式正答で実行すると、p.27で先頭の0を失い空白埋めした「   101」「 99901」になる。規定の6桁数字列を出力する書式は空欄外で、解答群はいずれも修正できない。C17で旧側、新規側、同一キー更新側をすべて再現し、100001及び200501が成立することも確認したため保留。第三者素材に起因する保留ではない。",
-      "bodyPublished": false
-    },
-    {
-      "number": 8,
-      "status": "original_answer_ambiguous",
-      "reason": "p.32は英字だけから成る単語を対象とし、大文字を小文字に変換すると定義。p.34の引数なし String.toLowerCase() は既定ロケールに従い、p.35〜36の d に公式鍵の添字式を入れると、tr-TR の英字 I は U+0131 へ変換されて添字208となり、26要素の範囲外になる。既定ロケールの限定は紙面にない。OpenJDK 21で en-US が i の出現を数え、tr-TR が例外になることを独立に確認したため保留。第三者素材に起因する保留ではない。",
-      "bodyPublished": false
-    },
-    {
-      "number": 10,
-      "status": "original_answer_ambiguous",
-      "reason": "原題は空白で区切られた科目名のバイト上限を明示しない。固定の配列2000×21に対し、最終科目の名前21バイトに終端NULを加えると22バイトを格納する。名前の読込み箇所は空欄の前にあり、どの公式選択肢でも変わらない。",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "a8f429d0a1d22fbc348a55d9146d5d9791c94394243a9d7c6b88a123065f984d",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-046-2005-autumn-pm/ROOT-SOURCE-ACCEPTANCE.json",
-      "sha256": "989d5792401a80e114a393a6efe9bc0d743eebf9af328867a993d14b450aedc0",
-      "byteLength": 4851
+      "path": "output/verification/edited-2005-autumn-pm/rootSourceReview.json",
+      "sha256": "f272bb09587c777f0cc7a7721505429cce8d524c301fed7dab19c2819d1b80bc",
+      "byteLength": 1071
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-046-2005-autumn-pm/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "cdd1113b5203f696c446a02a6aa3f9aecf46d8c4874853de0c56e8bc22541802",
-      "byteLength": 3067
+      "path": "output/verification/edited-2005-autumn-pm/independent.json",
+      "sha256": "edd304dcfcc8965f76ed5d5e05fe89a4d2ddb81594071613c6fe1789f8d64a6c",
+      "byteLength": 3784
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-046/local.json",
-      "sha256": "b8e42e16bed13277b72b86168c27b1a4114b776a39244c85929c7a015435f8d5",
-      "byteLength": 2735
+      "path": "output/verification/edited-2005-autumn-pm/normalApp.json",
+      "sha256": "c33a27dd37a02acd0d9221b1b4ab30235e8e9c9335651cebfc3e3b4f7ebdd3cd",
+      "byteLength": 1081
     }
   },
   "questions": [
@@ -139,6 +123,23 @@
       ]
     },
     {
+      "number": 6,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2005-autumn-pm-6-source-review.json",
+      "testFiles": [
+        "tests/content/2005-autumn-pm/legacy-2005-autumn-pm-6.test.ts",
+        "tests/content/2005-autumn-pm/legacy-2005-autumn-pm-integration.test.ts",
+        "tests/booklets/2005-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 7,
       "checks": {
         "transcription": "pass",
@@ -154,6 +155,23 @@
       ]
     },
     {
+      "number": 8,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2005-autumn-pm-8-source-review.json",
+      "testFiles": [
+        "tests/content/2005-autumn-pm/legacy-2005-autumn-pm-8.test.ts",
+        "tests/content/2005-autumn-pm/legacy-2005-autumn-pm-integration.test.ts",
+        "tests/booklets/2005-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 9,
       "checks": {
         "transcription": "pass",
@@ -167,6 +185,23 @@
         "tests/content/2005-autumn-pm/legacy-2005-autumn-pm-integration.test.ts",
         "tests/booklets/2005-autumn-pm/random-bindings.test.ts"
       ]
+    },
+    {
+      "number": 10,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2005-autumn-pm-10-source-review.json",
+      "testFiles": [
+        "tests/content/2005-autumn-pm/legacy-2005-autumn-pm-10.test.ts",
+        "tests/content/2005-autumn-pm/legacy-2005-autumn-pm-integration.test.ts",
+        "tests/booklets/2005-autumn-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
     },
     {
       "number": 11,
@@ -213,5 +248,25 @@
         "tests/booklets/2005-autumn-pm/random-bindings.test.ts"
       ]
     }
-  ]
+  ],
+  "supplements": [
+    {
+      "question": 8,
+      "reviewedSource": "scripts/source-evidence/legacy-2005-autumn-pm-8-source-review.json",
+      "initialSourceAndNormalAppChecksCover": "初回の画像版10大問",
+      "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+    },
+    {
+      "question": 6,
+      "reviewedSource": "scripts/source-evidence/legacy-2005-autumn-pm-6-source-review.json",
+      "initialSourceAndNormalAppChecksCover": "初回の画像版10大問",
+      "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+    }
+  ],
+  "supplement": {
+    "question": 10,
+    "reviewedSource": "scripts/source-evidence/legacy-2005-autumn-pm-10-source-review.json",
+    "initialSourceAndNormalAppChecksCover": "初回の画像版10大問",
+    "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+  }
 }

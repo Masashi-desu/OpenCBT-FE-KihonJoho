@@ -1,3 +1,4 @@
+import { studentGraph } from '../core/generators/legacy-2005-autumn-pm-10';
 import { useId, type ReactNode } from 'react';
 import type { BookletFigureProps, BookletFigureRenderer } from './booklet-figure-renderer-contract';
 import { memberCorrectionFigure, memberDecisionFigure } from '../core/generators/legacy-2005-autumn-pm-11';
@@ -101,7 +102,41 @@ function SeatTable({ caption, values }: BookletFigureProps) {
   </Scene>;
 }
 
+function StudentRecordLinks({ caption, values }: BookletFigureProps) {
+  const { scores, alt } = studentGraph.panel(values);
+  const marker = useId();
+  const arrow = (x: number, to: number, y: number) =>
+    <path d={`M ${x} ${y} H ${to}`} fill="none" stroke="currentColor" markerEnd={`url(#${marker})`}/>;
+  function record(x: number, top: number, value: number, key: number) {
+    return <g>
+      <rect x={x} y={top} width="178" height="52" fill="none" stroke="currentColor"/>
+      <text x={x + 7} y={top + 19}>score = {value}</text>
+      <text x={x + 7} y={top + 42}>科目 → courseName[{key}]</text>
+    </g>;
+  }
+  return <Scene caption={caption} alt={alt} width={735} height={303}>
+    <defs><marker id={marker} viewBox="0 0 10 8" refX="9" refY="4" markerWidth="7" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 4 L0 8 Z" fill="currentColor"/></marker></defs>
+    {['設計花子','情報太郎','開発次郎'].map((name, row) => {
+      const top = 12 + row * 72;
+      return <g key={name}>
+        <rect x="8" y={top} width="147" height="52" fill="none" stroke="currentColor"/>
+        <text x="15" y={top+19}>student[{row}] {name}</text>
+        <text x="15" y={top+42}>rFirstCourse</text>
+        {arrow(155, 195, top + 36)}
+        {record(196, top, scores[row], [2, 0, 1][row])}
+        {arrow(374, 430, top + 36)}
+        {row === 2 ? <>{record(432, top, scores[3], 2)}{arrow(610, 665, top + 36)}
+          <text x="672" y={top+41}>…</text></> : <text x="435" y={top+42}>…</text>}
+      </g>;
+    })}
+    <text x="10" y="244">成績間の矢印は rNextCourse。科目名は同じ配列の要素を参照する。</text>
+    <text x="10" y="279">courseName[0] 情報処理1　／　[1] 情報処理2　／　[2] 数値解析</text>
+  </Scene>;
+}
+
 export const legacy2005AutumnPm1013FigureRenderers: readonly BookletFigureRenderer[] = [
+  { profile: studentGraph.profile, component: StudentRecordLinks },
   { profile: memberDecisionFigure.profile, component: FlagDecision },
   { profile: memberCorrectionFigure.profile, component: ChangeTable },
   { profile: bitSearchFigure.profile, component: SearchExample },

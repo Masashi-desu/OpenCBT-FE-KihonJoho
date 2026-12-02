@@ -23,7 +23,9 @@ import { Content } from '../../../src/ui/Content';
 const bundle = readDistributionBundle();
 const collection = review.collectionId;
 const setId = 'set-annual-2005-autumn-pm';
-const held = review.held.map((row: { number: number }) => row.number);
+const scanHeld = review.held.map(row => row.number);
+const edited = [6, 8, 10];
+const held: number[] = scanHeld.filter(number => !edited.includes(number));
 const published = review.questions.filter(row => !held.includes(row.number));
 const totalFields = published.reduce((count, row) => count + row.answerSlots, 0);
 const totalMarks = published.reduce((count, row) => count + row.selectionMarks, 0);
@@ -58,7 +60,8 @@ test('S3-046 keeps the 13 official majors, matches official and admitted answer 
   assert.deepEqual(review.questions.map(row => row.number), Array.from({ length: 13 }, (_, index) => index + 1));
   assert.equal(review.questions.reduce((count, row) => count + row.answerSlots, 0), 62);
   assert.equal(review.questions.reduce((count, row) => count + row.selectionMarks, 0), 63);
-  assert(held.includes(8) && held.includes(10));
+  assert.equal(held.length, 0);
+  assert.deepEqual([published.length, totalFields, totalMarks], [13, 62, 63]);
   assert.equal(totalFields, 62 - review.questions.filter(row => held.includes(row.number))
     .reduce((count, row) => count + row.answerSlots, 0));
   assert.equal(totalMarks, totalFields + (held.includes(5) ? 0 : 1));
@@ -71,9 +74,15 @@ test('S3-046 keeps the 13 official majors, matches official and admitted answer 
   assert(mix && mix.generationBindings.length === published.length);
   for (const [index, row] of published.entries()) {
     const question = original(row.number);
-    assert.equal(question.origin.kind, 'official_reprint');
-    assert.equal(question.origin.isModified, false);
-    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), row.pages);
+    assert.equal(question.origin.kind, edited.includes(row.number) ? 'official_adaptation' : 'official_reprint');
+    assert.equal(question.origin.isModified, edited.includes(row.number));
+    if (edited.includes(row.number)) {
+      assert.deepEqual(question.origin.derivedFrom, []);
+      assert.deepEqual(question.assetRefs, []);
+      assert(question.prompt.blocks.some(block => block.type === 'paragraph' && block.text.includes(row.number === 8 ? '原冊子p.34' : row.number === 6 ? '原冊子p.27' : '原冊子p.43')));
+    }
+    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), edited.includes(row.number) ? [row.pages[0]] : row.pages);
+    if (edited.includes(row.number)) assert.deepEqual(question.prompt.attribution.sourceRefs.map(source => source.locator.page), row.pages);
     assert(question.origin.sourceRefs.every(source => source.locator.year === 2005
       && source.locator.period === '秋期' && source.locator.timeSlot === '午後'));
     assert.equal(question.correctAnswer.attribution.sourceRefs[0].locator.page, 1);
@@ -119,7 +128,7 @@ test('S3-046 matches the source images and routes only the required language or 
   const hashes: Record<string, string> = review.assetSHA256ByPage;
   const assets = bundle.assets.filter(asset => asset.id.startsWith(`asset-ipa-${collection}-`));
   assert.deepEqual(assets.map(asset => asset.attribution.sourceRefs[0].locator.page).sort((a, b) => a! - b!), Object.keys(hashes).map(Number));
-  for (const page of [1, 68, ...review.questions.filter(row => held.includes(row.number)).flatMap(row => row.pages)])
+  for (const page of [1, 68, ...review.questions.filter(row => scanHeld.includes(row.number)).flatMap(row => row.pages)])
     assert(!assets.some(asset => asset.attribution.sourceRefs[0].locator.page === page));
   for (const asset of assets) {
     const page = asset.attribution.sourceRefs[0].locator.page!;
@@ -233,7 +242,7 @@ test('S3-046 computes timed selection from admitted required and optional majors
     }
     const first = firstGroup[0];
     const second = secondGroup[0];
-    for (const invalid of [[...required, first], [...required.slice(1), first, second], [...required, 8, second]]) {
+    for (const invalid of [[...required, first], [...required.slice(1), first, second], [...required, first, first]]) {
       assert.throws(() => selectQuestions(bundle, { ...timed, selectedQuestionRefs: invalid.map(ref) }), { code: 'QUESTION_SELECTION' });
     }
     const config = { ...timed, selectedQuestionRefs: [...required, first, second].map(ref) };

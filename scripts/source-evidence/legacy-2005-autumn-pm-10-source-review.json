@@ -1,0 +1,35 @@
+{
+  "collectionId": "2005h17a-fe-pm",
+  "number": 10,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45
+  ],
+  "answerPage": 1,
+  "answer": [
+    "エ",
+    "エ",
+    "キ",
+    "エ",
+    "ウ",
+    "カ"
+  ],
+  "paperSHA256": "a8f429d0a1d22fbc348a55d9146d5d9791c94394243a9d7c6b88a123065f984d",
+  "answersSHA256": "c089e240d6d3826b6bc3deca1098d228e150e821f3d03537306db1d1b0d347dc",
+  "rightsBoundary": "原冊子の構造体図と3種類のファイル例、コード及び全6欄を教育用に再構成した。氏名・科目名の入力上限20バイトと書式%20sを補い、解答前の本文に編集を明記。資料画像は追加しない。",
+  "reviewNotes": "原冊子p.40–45の全画像、出力様式、三つの入力ファイル、科目名を共有するリスト図、α・βの2箇所と解答p.1を突合。aは新ノード、bは科目文字列の行、cは氏名でなく科目名と得点、設問2は先頭挿入による登録逆順。設問3は空の場合と先頭比較、次ノードの存在と得点比較で降順を維持する。生成版の昇順では逆の不等号を選ぶ。",
+  "sources": {
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/http://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_ans.pdf"
+  },
+  "specification": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf §7.19.6.2"
+}

@@ -8,6 +8,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import test from 'node:test';
 import type { GeneratedBody } from '../../../src/core/generators/definition';
 import { autumn2005Pm10To13Specs as specs } from '../../../scripts/legacy-2005-autumn-pm-10-13-specs';
+import { q10 } from '../../../src/core/generators/legacy-2005-autumn-pm-10';
 import { legacy2005AutumnPm1013Figures as figures } from '../../../src/core/generators/legacy-2005-autumn-pm-10-13-figures';
 import { legacy2005AutumnPm1013FigureRenderers as renderers } from '../../../src/ui/Legacy2005AutumnPm1013Figures';
 
@@ -67,7 +68,7 @@ test('決定表・変更表・走査図・座席語形式が全条件で同じ�
   const escaped = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
   for (let index = 0; index < 4; index++) {
-    const drawings = specs.flatMap(spec => spec.definition.build([index]).prompt)
+    const drawings = [q10.definition, ...specs.map(spec => spec.definition)].flatMap(definition => definition.build([index]).prompt)
       .filter(block => block.type === 'diagram');
     assert.equal(drawings.length, figures.length);
     for (const drawing of drawings) {

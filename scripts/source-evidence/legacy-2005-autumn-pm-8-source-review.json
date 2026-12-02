@@ -1,0 +1,35 @@
+{
+  "collectionId": "2005h17a-fe-pm",
+  "number": 8,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "answerPage": 1,
+  "answer": [
+    "ア",
+    "エ",
+    "ウ",
+    "オ"
+  ],
+  "paperSHA256": "a8f429d0a1d22fbc348a55d9146d5d9791c94394243a9d7c6b88a123065f984d",
+  "answersSHA256": "c089e240d6d3826b6bc3deca1098d228e150e821f3d03537306db1d1b0d347dc",
+  "oracle": {
+    "url": "https://docs.oracle.com/javase/8/docs/api/java/lang/String.html",
+    "sha256": "97a388c535df8cd04144adbfd14b9375896cd7f11052bd8a918e88ee37014537"
+  },
+  "rightsBoundary": "公式原冊子の問8をテキスト編集する。p.34の英字の小文字化に英語ロケール引数を補ったことを解答前に示し、解答群・欄・原例を保持する。Java仕様は挙動を確認するため参照し、その解説文・例・図を再掲しない。API一覧は機能を自分の言葉で説明し、出力例は文字で表す。",
+  "reviewNotes": "原冊子p.32–36を画像で全頁照合。原p.32の大文字の扱い、p.34の小文字化行と空欄a,b,c、p.35の同じb及び頭文字d、p.36の全解答群、公式解答p.1を突き合わせた。String.toLowerCase(Locale)はJDK1.1から可能。原固定版はア・エ・ウ・オ。教材ではASCII英字に英語変換を固定し、語と頭文字を正しく数える。生成版は入力文と添字の方向及び正答・実行例を同期する。",
+  "sources": {
+    "archived-index.html": "https://warp.ndl.go.jp/20200719/20200713150011/http://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_ans.pdf"
+  }
+}

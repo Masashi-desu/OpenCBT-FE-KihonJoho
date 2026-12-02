@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3145件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2560問、旧午後396大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3148件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2560問、旧午後399大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -3121,8 +3121,11 @@
 | [旧午後問3 p.11](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=11) | generator-source-2005h17a-fe-pm-3@3.7.0 | Diffie–Hellman法による共通かぎの共有。素数・生成に使う自然数・両者の公開かぎ：0〜3（0） | 文章・数式・図／13択・3解答欄 |
 | [旧午後問4 p.14](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=14) | generator-source-2005h17a-fe-pm-4@3.7.0 | スタックを使った中置表記から後置表記への変換。途中までたどる中置表記の数式：0〜3（0） | 画像・文章・表・コード・図／29択・6解答欄 |
 | [旧午後問5 p.19](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=19) | generator-source-2005h17a-fe-pm-5@3.7.0 | 人事変更のファイル作成・突合せと更新順序。人事の基準日、勤続年数の閾値、昇級幅と勤続年数の短い社員への取扱い：0〜3（0） | 文章・図・表／21択・5解答欄 |
+| [旧午後問6 p.25](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=25) | generator-source-2005h17a-fe-pm-6@3.7.0 | C：月刊誌の購読マスタの突合せ更新。購読者・雑誌コードの長さと購読打切りのコード：0〜3（0） | 文章・表・コード／22択・4解答欄 |
 | [旧午後問7 p.29](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=29) | generator-source-2005h17a-fe-pm-7@3.7.0 | COBOL：生徒の成績表と科目別学年平均。科目構成とレコード形式：0〜3（0） | 文章・表・コード・図／12択・4解答欄 |
+| [旧午後問8 p.32](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=32) | generator-source-2005h17a-fe-pm-8@3.7.0 | Java：英文の単語と頭文字の出現回数。英文と頭文字を格納する配列の順序：0〜3（0） | 文章・コード・表／22択・4解答欄 |
 | [旧午後問9 p.37](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=37) | generator-source-2005h17a-fe-pm-9@3.7.0 | CASL II：マスクと右シフトによる1ビット数の計数。プログラム1と2を比較する16ビットの対象データ：0〜3（0） | 画像・文章・図・コード／20択・5解答欄 |
+| [旧午後問10 p.40](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=40) | generator-source-2005h17a-fe-pm-10@3.7.0 | C：履修科目別の成績リスト。得点例と成績一覧の整列方向：0〜3（0） | 文章・表・図・コード／31択・6解答欄 |
 | [旧午後問11 p.46](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=46) | generator-source-2005h17a-fe-pm-11@3.7.0 | 会員ファイル検索とIDの修正候補。会員サービス期間とIDの修正位置：0〜3（0） | 文章・表・図・コード／28択・6解答欄 |
 | [旧午後問12 p.51](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=51) | generator-source-2005h17a-fe-pm-12@3.7.0 | 自動改札機と期限付き乗車券。路線の距離・運賃と乗車券の有効時間：0〜3（0） | 文章・コード・表／25択・6解答欄 |
 | [旧午後問13 p.57](https://warp.ndl.go.jp/20200719/20200713150011/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2005h17_2/2005h17a_fe_pm_qs.pdf#page=57) | generator-source-2005h17a-fe-pm-13@3.7.0 | ビットパターンの照合と指定席の予約。検索するビットパターン・検索対象語・指定席管理表の語数：0〜3（0） | 画像・文章・表・図・コード／30択・5解答欄 |
@@ -4685,6 +4688,7 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | legacy-2005-autumn-pm-7-statistics | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-autumn-pm-7-statistics」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-autumn-pm-9-shift-mask | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-autumn-pm-9-shift-mask」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-autumn-pm-9-shift-data | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-autumn-pm-9-shift-data」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2005-autumn-pm-10-student-record-links | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-autumn-pm-10-student-record-links」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-autumn-pm-11-flag-decision-table | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-autumn-pm-11-flag-decision-table」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-autumn-pm-11-program-changes | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-autumn-pm-11-program-changes」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2005-autumn-pm-13-comparison-example | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2005-autumn-pm-13-comparison-example」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
@@ -21952,6 +21956,19 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | `[1]` | ビット番号は左から15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0。対象データは 0111001010011101、マスクは 0000000000000001。対象データを右にシフトする右向き矢印。 |
 | `[2]` | ビット番号は左から15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0。対象データは 0011001101111110、マスクは 0000000000000001。対象データを右にシフトする右向き矢印。 |
 | `[3]` | ビット番号は左から15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0。対象データは 1001010100111011、マスクは 0000000000000001。対象データを右にシフトする右向き矢印。 |
+
+</details>
+
+### legacy-2005-autumn-pm-10-student-record-links
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | student[0] 設計花子 → 得点38（courseName[2] 数値解析）→次へ。student[1] 情報太郎 → 得点75（courseName[0] 情報処理1）→次へ。student[2] 開発次郎 → 得点47（courseName[1] 情報処理2）→ 得点71（courseName[2] 数値解析）→次へ。学生の先頭はrFirstCourse，成績の次はrNextCourse，科目名は文字列へのポインタcourseName。 |
+| `[1]` | student[0] 設計花子 → 得点73（courseName[2] 数値解析）→次へ。student[1] 情報太郎 → 得点56（courseName[0] 情報処理1）→次へ。student[2] 開発次郎 → 得点34（courseName[1] 情報処理2）→ 得点91（courseName[2] 数値解析）→次へ。学生の先頭はrFirstCourse，成績の次はrNextCourse，科目名は文字列へのポインタcourseName。 |
+| `[2]` | student[0] 設計花子 → 得点19（courseName[2] 数値解析）→次へ。student[1] 情報太郎 → 得点82（courseName[0] 情報処理1）→次へ。student[2] 開発次郎 → 得点38（courseName[1] 情報処理2）→ 得点75（courseName[2] 数値解析）→次へ。学生の先頭はrFirstCourse，成績の次はrNextCourse，科目名は文字列へのポインタcourseName。 |
+| `[3]` | student[0] 設計花子 → 得点48（courseName[2] 数値解析）→次へ。student[1] 情報太郎 → 得点66（courseName[0] 情報処理1）→次へ。student[2] 開発次郎 → 得点58（courseName[1] 情報処理2）→ 得点84（courseName[2] 数値解析）→次へ。学生の先頭はrFirstCourse，成績の次はrNextCourse，科目名は文字列へのポインタcourseName。 |
 
 </details>
 
