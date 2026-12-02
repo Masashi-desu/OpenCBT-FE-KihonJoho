@@ -290,6 +290,8 @@ test('real Git plans execute each functional part, aggregate exact witnesses and
     write('src/core/official-booklet.js', fs.readFileSync('src/core/official-booklet.js', 'utf8'));
     write('src/core/storage.ts', body); write('src/ui/App.tsx', "import {history} from '../core/storage';export const boot=history;");
     for (const file of Object.keys(localEntries)) write(file, "import test from 'node:test';test('synthetic planning assertion for " + file + "',()=>{});");
+    write('src/generated/validators.js', '// Synthetic validator input for local recovery.\n');
+    write(verify,"import fs from 'node:fs';import test from 'node:test';test('synthetic planning assertion for "+verify+"',()=>{if(fs.existsSync('output/recovery-stop'))throw Error('intentional interruption')});");
     write('scripts/ci/public-test-manifest.json', JSON.stringify({ version: 2, files: localEntries })); emit();
     git('init', '-q'); git('config', 'user.name', 'CI fixture'); git('config', 'user.email', 'ci-fixture@example.invalid'); git('add', '.'); git('commit', '-qm', 'synthetic verified baseline');
     let baseCommit = git('rev-parse', 'HEAD'); write('src/core/storage.ts', f.files['src/core/storage.ts']);
@@ -300,6 +302,42 @@ test('real Git plans execute each functional part, aggregate exact witnesses and
     const result = execFileSync(process.execPath, ['scripts/ci/aggregate.mjs', 'output/plan.json', 'output/results'], { cwd: dir, env, encoding: 'utf8' }); assert.equal(JSON.parse(result).status, 'pass');
     const reports = selected.parts.map((part: string) => JSON.parse(fs.readFileSync(path.join(dir, 'output/results', part, 'result.json'), 'utf8')));
     assert.throws(() => aggregate(selected, reports.filter((r: any) => r.part !== 'browser-storage')), 'native results are mandatory at aggregation');
+    // Use the real reporter and child processes on this small fixture to stop a
+    // multi-file part halfway. Earlier files must remain immutable on resumption.
+    const full = plan({ baseCommit, forceFull: true });
+    const files: string[] = full.partSpecs.common.files;
+    assert(files.length > 1 && files.at(-1) === verify);
+    write('output/recovery-plan.json', JSON.stringify(full));
+    const local = (action: string) => execFileSync(process.execPath, ['scripts/ci/local-files.mjs', action,
+      'output/recovery-plan.json', 'common', 'output/recovery/common'], {cwd: dir, env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']});
+    const receipt = (file: string) => path.join(dir,'output/recovery/common/files',sha(file),'accepted.json');
+    write('output/recovery-stop', 'stop the last test');
+    assert.throws(() => local('part'));
+    const first = JSON.parse(fs.readFileSync(receipt(files[0]), 'utf8'));
+    assert(!fs.existsSync(receipt(verify)));
+    assert.throws(() => local('verify-part'), 'an unfinished execution supplies no successful proof');
+    fs.unlinkSync(path.join(dir,'output/recovery-stop'));
+    local('part');
+    assert.deepEqual(JSON.parse(fs.readFileSync(receipt(files[0]), 'utf8')), first);
+    assert.equal(fs.readdirSync(path.dirname(receipt(verify))).filter(name => name.startsWith('attempt-')).length,1,
+      'the interrupted attempt is discarded once its owner exits');
+    local('verify-part');
+    const execution = path.join(path.dirname(receipt(files[0])), first.attempt, 'execution.json');
+    const original = fs.readFileSync(execution);
+    fs.writeFileSync(execution,JSON.stringify({...JSON.parse(original.toString()),exitCode:1}));
+    assert.throws(() => local('verify-part'), 'tampered execution rejected');
+    fs.writeFileSync(execution,original);
+    write('output/recovery/common/files/foreign/accepted.json','{}');
+    assert.throws(() => local('verify-part'), 'foreign receipt directory rejected');
+    fs.rmSync(path.join(dir,'output/recovery/common/files/foreign'),{recursive:true});
+    const other = path.join(path.dirname(receipt(files[0])),first.attempt,'events.jsonl');
+    const previous = fs.readFileSync(other);
+    fs.appendFileSync(other,previous);
+    assert.throws(() => local('verify-part'), 'duplicated raw witness rejected');
+    fs.writeFileSync(other,previous);
+    write('output/recovery-plan.json',JSON.stringify({...full,inputsSHA256:'foreign'}));
+    assert.throws(() => local('verify-part'), 'fresh inputs must match the parent plan');
+    write('output/recovery-plan.json',JSON.stringify(full));
     assert.equal(plan({ baseCommit, forceFull: true }).profile, 'full'); assert.equal(plan({}).profile, 'full');
     f.after.records.questions[0].correctAnswer.choiceId = 'two'; emit(); assert.equal(plan().profile, 'full');
     f.after.records.questions[0].correctAnswer.choiceId = 'one'; emit(); write('src/core/storage.ts', body);

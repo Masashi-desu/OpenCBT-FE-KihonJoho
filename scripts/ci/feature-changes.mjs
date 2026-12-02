@@ -19,7 +19,7 @@ const verificationFiles = [
     'scripts/audit-pre-2023-readiness.ts', 'scripts/booklet-import-review.ts',
     'scripts/ci/aggregate.mjs', 'scripts/ci/base-evidence.mjs', 'scripts/ci/booklet-manifest.mjs', 'scripts/ci/booklet-scope.mjs',
     'scripts/ci/callback-locations.mjs', 'scripts/ci/check-changed.mjs', 'scripts/ci/detail-changes.mjs', 'scripts/ci/feature-changes.mjs',
-    'scripts/ci/plan.mjs', 'scripts/ci/policy.json', 'scripts/ci/reporter.mjs', 'scripts/ci/results.mjs', 'scripts/ci/run-part.mjs',
+    'scripts/ci/local-files.mjs', 'scripts/ci/plan.mjs', 'scripts/ci/policy.json', 'scripts/ci/reporter.mjs', 'scripts/ci/results.mjs', 'scripts/ci/run-part.mjs',
     'scripts/ci/runtime-dependencies.mjs', 'scripts/ci/scopes.mjs', 'scripts/ci/startup-changes.mjs', 'scripts/ci/test.mjs', 'scripts/ci/ui-changes.mjs', '.github/workflows/pages.yml',
     'scripts/stage3-morning-records.ts', 'scripts/stage3-supplement-transport.ts', 'scripts/stage3-import-review.ts', 'scripts/prepare-generation-data.ts',
 ];

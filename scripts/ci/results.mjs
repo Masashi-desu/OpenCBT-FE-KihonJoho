@@ -36,19 +36,34 @@ export function validateEvents(plan, part, events, exitCode, root = process.cwd(
         requireCI(diagnostics.filter(m => m === message).length === 1, 'complete domain/input/route/history work witness');
     return { part, passed: cases.length, cases, summary: final[0].data, diagnostics };
 }
+export function witnessedTestArguments(plan, root, spec, witness) {
+    const args = testArguments(root, spec, witness, plan.runId);
+    return plan.localMemoryProfile === 'darwin-low-memory'
+        ? ['--max-old-space-size=2560', '--max-semi-space-size=16', '--optimize-for-size', ...args]
+        : args;
+}
+
+export function validateReport(plan, report) {
+    requireCI(report.planSHA256 === sha(canonical(plan)) && report.commit === plan.commit && report.runId === plan.runId && report.attempt === plan.attempt, 'same plan/commit/run/attempt');
+    const spec = partSpec(plan, report.part);
+    requireCI(typeof report.witness === 'string' && canonical(report.argv) === canonical(witnessedTestArguments(plan, report.root, spec, report.witness)), 'exact actual test argv without unplanned filters or hooks');
+    const proof = validateEvents(plan, report.part, report.events, report.exitCode, report.root);
+    requireCI(canonical(proof) === canonical(report.proof), 'independently recomputed result proof');
+    return proof;
+}
+
 export function aggregate(plan, reports) {
-    requireCI(reports.length === plan.parts.length, 'all planned parts required');
+    return aggregateProofs(plan, reports.map(report => validateReport(plan, report)));
+}
+
+export function aggregateProofs(plan, proofs) {
+    requireCI(proofs.length === plan.parts.length, 'all planned parts required');
     const seen = new Set();
-    for (const report of reports) {
-        requireCI(plan.parts.includes(report.part) && !seen.has(report.part), 'distinct planned parts');
-        seen.add(report.part);
-        requireCI(report.planSHA256 === sha(canonical(plan)) && report.commit === plan.commit && report.runId === plan.runId && report.attempt === plan.attempt, 'same plan/commit/run/attempt');
-        const spec = partSpec(plan, report.part);
-        requireCI(typeof report.witness === 'string' && canonical(report.argv) === canonical(testArguments(report.root, spec, report.witness, plan.runId)), 'exact actual test argv without unplanned filters or hooks');
-        const proof = validateEvents(plan, report.part, report.events, report.exitCode, report.root);
-        requireCI(canonical(proof) === canonical(report.proof), 'independently recomputed result proof');
+    for (const proof of proofs) {
+        requireCI(plan.parts.includes(proof.part) && !seen.has(proof.part), 'distinct planned parts');
+        seen.add(proof.part);
     }
-    const cases = reports.flatMap(r => r.proof.cases);
+    const cases = proofs.flatMap(proof => proof.cases);
     requireCI(cases.length === plan.expectedCount, 'complete selected case count');
     requireCI(new Set(cases.map(c => canonical(c))).size === cases.length, 'no duplicate actual cases across jobs');
     const files = [...new Set(cases.map(c => c.file))].sort();
