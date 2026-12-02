@@ -1,0 +1,34 @@
+{
+  "collectionId": "2008h20h-fe-pm",
+  "number": 11,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "answerPage": 1,
+  "answer": [
+    "エ",
+    "ウ",
+    "イ",
+    "ウ",
+    "エ",
+    "オ"
+  ],
+  "paperSHA256": "53ba34d2dc4365725bef8a73ba2d8e05ce353eafecf09506efd36c106f5be550",
+  "answersSHA256": "917aaaab3ac6b1ed51234e8c102cde08da64bcb86a21ecacc64004e2abd84c4f",
+  "sources": {
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_ans.pdf",
+    "archive-list-frame.html": "https://warp.ndl.go.jp/20200719/20200713151058/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4"
+  },
+  "rightsBoundary": "IPAのCOBOLプログラムと議席配分の例、入出力レコードと変更表を教材側で組版。作業用カウンタと商の精度・同点順を明示し、表1の列順を入力順とする教材条件を加えた。選挙実務への法的指示は含まず、問題のアルゴリズムを扱う。",
+  "reviewNotes": "原冊子p.39～44と公式解答p.1。999席後の1000と最大49950件の同点件数を保持。整数除算の偶然の同点を実際の比例商と区別し、999以下の二分母間で異なる商の差は1/999²以上のため小数6桁で厳密な順序を保持する。再呼出し時の新行を1に初期化。原表1の15議席（8,4,3,0）と警告のm/nを独立な有理比較で照合。 表1の直前でA、B、C、Dの入力順を示す。各党の次の候補商を整数の交差乗算で比較して1議席ずつ割り当て、全4条件の表の党別・除数別の表示順位、選外、空欄を照合する。645票が2党の10議席では、第10位から2党が同点で、得票ファイルの先頭のA党が10番目の議席を得る。"
+}

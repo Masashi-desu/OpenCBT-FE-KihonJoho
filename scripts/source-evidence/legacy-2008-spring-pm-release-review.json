@@ -3,7 +3,7 @@
   "taskId": "S3-036",
   "status": "reviewed_source_and_normal_app",
   "releaseUnitReady": true,
-  "wholeScopeReady": false,
+  "wholeScopeReady": true,
   "expectedTotal": 13,
   "includedNumbers": [
     1,
@@ -11,50 +11,39 @@
     3,
     4,
     5,
+    6,
     7,
     8,
     9,
     10,
+    11,
     12,
     13
   ],
-  "held": [
-    {
-      "number": 6,
-      "status": "original_answer_ambiguous",
-      "reason": "原冊子p.22–24のプログラムはfgetcの戻り値をcharへ格納して負のEOFと比較する。charの符号は処理系依存で原冊子に指定がなく、unsigned charでは終端を検出できない。公式解答例・採点講評にもこの前提の指定がないため、原条件で正答を保証できる根拠が得られるまで保留。",
-      "bodyPublished": false
-    },
-    {
-      "number": 11,
-      "status": "original_answer_ambiguous",
-      "reason": "原冊子p.39–42では999議席が許容されるが、SEAT-CNTはPIC 9(03)であり、公式の空欄b（ウ）のSEAT-CNT > NUM-SEATSが成立しない。独立再現では2政党・999議席で999件の代わりに1,998件を読み込むため、原条件で正答を保証できる根拠が得られるまで保留。",
-      "bodyPublished": false
-    }
-  ],
+  "held": [],
   "questionPaperSHA256": "53ba34d2dc4365725bef8a73ba2d8e05ce353eafecf09506efd36c106f5be550",
   "rootSourceReview": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-036-2008-spring-pm/ROOT-SOURCE-ACCEPTANCE.json",
-      "sha256": "ebf4c08cf23db33bb3412e9148779b9e92e682ca7750228385b88f262ee4d0ba",
-      "byteLength": 3716
+      "path": "output/verification/edited-2008-spring-pm/rootSourceReview.json",
+      "sha256": "9f524f6b82c3f1058f260f89136055ba8bd91f5e0a1e5cbee73f8a1b2e63c449",
+      "byteLength": 858
     }
   },
   "independent": {
     "status": "pass",
     "evidence": {
-      "path": "output/source-review/s3-036-2008-spring-pm/ROOT-INDEPENDENT-ACCEPTANCE.json",
-      "sha256": "584a2e253c3dcad12454ebc4abd1ab96e46a5e965ac243fc50430d3ffaafd4d1",
-      "byteLength": 3256
+      "path": "output/verification/edited-2008-spring-pm/independent.json",
+      "sha256": "e2249ceab6954112f5a04420a187c6189bfeb748107aed9bdc0407f10de0e255",
+      "byteLength": 2977
     }
   },
   "normalApp": {
     "status": "pass",
     "evidence": {
-      "path": "output/playwright/s3-036/local.json",
-      "sha256": "fa03dc109599149bca7bc2a8b190f81c386724ffe8f7b49f64f0f69194c9e84a",
-      "byteLength": 2919
+      "path": "output/verification/edited-2008-spring-pm/normalApp.json",
+      "sha256": "032be62bded1c955091f75356bb4f8a5b96d66688547cf3ef6c323557a4958f8",
+      "byteLength": 1074
     }
   },
   "questions": [
@@ -134,6 +123,23 @@
       ]
     },
     {
+      "number": 6,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2008-spring-pm-6-source-review.json",
+      "testFiles": [
+        "tests/content/2008-spring-pm/legacy-2008-spring-pm-6.test.ts",
+        "tests/content/2008-spring-pm/legacy-2008-spring-pm-integration.test.ts",
+        "tests/booklets/2008-spring-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 7,
       "checks": {
         "transcription": "pass",
@@ -194,6 +200,23 @@
       ]
     },
     {
+      "number": 11,
+      "edition": "fixed_editorial_adaptation",
+      "review": "scripts/source-evidence/legacy-2008-spring-pm-11-source-review.json",
+      "testFiles": [
+        "tests/content/2008-spring-pm/legacy-2008-spring-pm-11.test.ts",
+        "tests/content/2008-spring-pm/legacy-2008-spring-pm-integration.test.ts",
+        "tests/booklets/2008-spring-pm/random-bindings.test.ts"
+      ],
+      "checks": {
+        "transcription": "pass",
+        "rights": "pass",
+        "originalSemantics": "pass",
+        "generatorSemantics": "pass",
+        "rendering": "pass"
+      }
+    },
+    {
       "number": 12,
       "checks": {
         "transcription": "pass",
@@ -223,5 +246,19 @@
         "tests/booklets/2008-spring-pm/random-bindings.test.ts"
       ]
     }
-  ]
+  ],
+  "supplements": [
+    {
+      "question": 6,
+      "reviewedSource": "scripts/source-evidence/legacy-2008-spring-pm-6-source-review.json",
+      "initialSourceAndNormalAppChecksCover": "初回の画像版11大問",
+      "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+    }
+  ],
+  "supplement": {
+    "question": 11,
+    "reviewedSource": "scripts/source-evidence/legacy-2008-spring-pm-11-source-review.json",
+    "initialSourceAndNormalAppChecksCover": "初回の画像版11大問",
+    "verification": "教材編集版を固定・生成で収録。公式解答、原典と資料範囲、問題別検算、冊子統合、二つの学習経路、390px表示、保存・採点を確認。"
+  }
 }

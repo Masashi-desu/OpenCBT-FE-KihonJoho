@@ -135,20 +135,7 @@
     },
     {
       "collectionId": "2008h20h-fe-pm",
-      "excluded": [
-        {
-          "number": 6,
-          "sourceId": "source-ipa-2008h20h-fe-pm-qs",
-          "checkedOn": "2026-11-15",
-          "reason": "原冊子p.22–24のプログラムはfgetcの戻り値をcharへ格納して負のEOFと比較する。charの符号は処理系依存で原冊子に指定がなく、unsigned charでは終端を検出できない。公式解答例・採点講評にもこの前提の指定がないため、原条件で正答を保証できる根拠が得られるまで保留。"
-        },
-        {
-          "number": 11,
-          "sourceId": "source-ipa-2008h20h-fe-pm-qs",
-          "checkedOn": "2026-11-15",
-          "reason": "原冊子p.39–42では999議席が許容されるが、SEAT-CNTはPIC 9(03)であり、公式の空欄b（ウ）のSEAT-CNT > NUM-SEATSが成立しない。独立再現では2政党・999議席で999件の代わりに1,998件を読み込むため、原条件で正答を保証できる根拠が得られるまで保留。"
-        }
-      ]
+      "excluded": []
     },
     {
       "collectionId": "2007h19a-fe-am",

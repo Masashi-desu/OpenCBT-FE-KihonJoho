@@ -1,5 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import type { BookletFigureProps, BookletFigureRenderer } from './booklet-figure-renderer-contract';
+import { markupExample } from '../core/generators/legacy-2008-spring-pm-6-model';
 import { drawingAlt, figureNames, profile, type FigureName } from '../core/generators/legacy-2008-spring-pm-06-09-figures';
 import { kettleEmpty, kettleHasWater, surveyCases, surveyChanges, tokenCases,
   tokenExample } from '../core/generators/legacy-2008-spring-pm-06-09-model';
@@ -99,7 +100,18 @@ function Output(props: Props) {
   return <Frame {...props}><pre style={{ ...panel, ...scaled }}><code>{drawingAlt(props.name, props.values[0])}</code></pre></Frame>;
 }
 
+function MarkupExample(props: Props) {
+  const { input, output } = markupExample(props.values[0]);
+  const style: CSSProperties = { ...panel, whiteSpace:'pre-wrap', overflowWrap:'anywhere', maxWidth:'65ch', fontSize:scaled.fontSize };
+  return <Frame {...props}>
+    <div>（元の文書の例）</div><pre style={style}>{input}</pre>
+    <div aria-hidden="true" style={{textAlign:'center'}}>↓</div>
+    <div>（処理後の文書の例）</div><pre style={style}>{output}</pre>
+  </Frame>;
+}
+
 const components = {
+  '6-example': MarkupExample,
   '7-record': SurveyRecord, '7-output': Output, '7-changes': SurveyChanges,
   '8-state': KettleState, '8-result': Output, '9-execution': TokenExample,
 };

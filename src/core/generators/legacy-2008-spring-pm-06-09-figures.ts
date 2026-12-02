@@ -1,13 +1,15 @@
 import type { BookletFigureDefinition } from '../booklet-figure-extension-contract';
+import { markupExample } from './legacy-2008-spring-pm-6-model';
 import { figure } from './definition';
 import { selectCase } from './legacy-2016-autumn-pm-09-13-support';
 import { kettleEmpty, kettleHasWater, kettleOutput, surveyCases, surveyChanges, surveyDisplay,
   tokenCases, tokenExample } from './legacy-2008-spring-pm-06-09-model';
 
-export const figureNames = ['7-record', '7-output', '7-changes', '8-state', '8-result', '9-execution'] as const;
+export const figureNames = ['6-example', '7-record', '7-output', '7-changes', '8-state', '8-result', '9-execution'] as const;
 export type FigureName = typeof figureNames[number];
 export const profile = (name: FigureName) => 'legacy-2008-spring-pm-' + name;
 const captions: Record<FigureName, string> = {
+  '6-example': '図　プログラムの実行例',
   '7-record': '図1　アンケート結果ファイルのレコード様式',
   '7-output': '図2　集計結果の例', '7-changes': '表　プログラムの変更内容',
   '8-state': '図1　電気ポットの状態遷移図', '8-result': '図2　メソッドmainの実行結果',
@@ -16,6 +18,10 @@ const captions: Record<FigureName, string> = {
 
 export function drawingAlt(name: FigureName, index: number): string {
   switch (name) {
+    case '6-example': {
+      const {input,output}=markupExample(index);
+      return '元の文書の例\n'+input+'\n処理後の文書の例\n'+output;
+    }
     case '7-record': {
       const { codes, events } = surveyCases[index];
       return '従業員番号：6けた｜イベント：' + events.map((event, i) => event + '（' + codes[i] + '）1けた').join('｜');

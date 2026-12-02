@@ -23,7 +23,8 @@ import { Content } from '../../../src/ui/Content';
 const bundle = readDistributionBundle();
 const collection = review.collectionId;
 const setId = 'set-annual-2008-spring-pm';
-const held = review.held.map((row: { number: number }) => row.number);
+const edited=[6,11];
+const held: number[] = review.held.map(row=>row.number).filter(number=>!edited.includes(number));
 const published = review.questions.filter(row => !held.includes(row.number));
 const totalFields = published.reduce((count, row) => count + row.answerSlots, 0);
 const totalMarks = published.reduce((count, row) => count + row.selectionMarks, 0);
@@ -48,13 +49,13 @@ function correctParts(question: Question) {
   }));
 }
 
-test('S3-036 keeps the 13 official majors, matches the 66 official and 56 admitted answer fields and binds each admitted generator', () => {
+test('S3-036 keeps the 13 official majors, matches the 66 official and 66 admitted answer fields and binds each admitted generator', () => {
   assert.deepEqual(review.questions.map(row => row.number), Array.from({ length: 13 }, (_, index) => index + 1));
   assert.equal(review.questions.reduce((count, row) => count + row.answerSlots, 0), 66);
   assert.equal(review.questions.reduce((count, row) => count + row.selectionMarks, 0), 66);
-  assert.deepEqual(held, [6, 11]);
-  assert.equal(totalFields, 56);
-  assert.equal(totalMarks, 56);
+  assert.equal(held.length, 0);
+  assert.equal(totalFields, 66);
+  assert.equal(totalMarks, 66);
   for (const number of held) {
     assert(!bundle.questions.some(row => row.id === ref(number).questionId));
     assert(!bundle.templates.some(row => row.id === `template-source-${collection}-${number}`));
@@ -64,13 +65,17 @@ test('S3-036 keeps the 13 official majors, matches the 66 official and 56 admitt
   assert(mix && mix.generationBindings.length === published.length);
   for (const [index, row] of published.entries()) {
     const question = original(row.number);
-    assert.equal(question.origin.kind, 'official_reprint');
-    assert.equal(question.origin.isModified, false);
-    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), row.pages);
+    assert.equal(question.origin.kind, edited.includes(row.number) ? 'official_adaptation' : 'official_reprint');
+    assert.equal(question.origin.isModified, edited.includes(row.number));
+    assert.deepEqual(question.origin.sourceRefs.map(source => source.locator.page), edited.includes(row.number) ? [row.pages[0]] : row.pages);
+    if (edited.includes(row.number)) {
+      assert.deepEqual(question.origin.derivedFrom, []);
+      assert.deepEqual(question.prompt.attribution.sourceRefs.map(ref => ref.locator.page), row.pages);
+    }
     assert(question.origin.sourceRefs.every(source => source.locator.year === 2008
       && source.locator.period === '春期' && source.locator.timeSlot === '午後'));
     assert.equal(question.correctAnswer.attribution.sourceRefs[0].locator.page, 1);
-    assert.equal(question.explanation.attribution.sourceRefs[0].locator.page, row.commentaryPage);
+    if (!edited.includes(row.number)) assert.equal(question.explanation.attribution.sourceRefs[0].locator.page, row.commentaryPage);
     assert.equal(displayedAnswerParts(question).length, row.answerSlots);
     assert.equal(question.answerParts?.length, row.selectionMarks);
     const correct = correctParts(question);
@@ -150,7 +155,7 @@ test('S3-036 shows IPA and WARP credit while retaining the collection and search
   }
 });
 
-test('S3-036 grades and resumes all 56 answer fields in both practice sources', async () => {
+test('S3-036 grades and resumes all 66 answer fields in both practice sources', async () => {
   for (const kind of ['annual', 'mix'] as const) {
     const config = selection(kind);
     const prepared = selectQuestions(bundle, config, items => items);
@@ -190,18 +195,18 @@ test('S3-036 uses one radio group per answer field and preserves all prompt and 
   }
 });
 
-test('S3-036 uses all 9 admitted two-language choices, seven issued majors and the official 150 minutes', async () => {
+test('S3-036 uses all 16 admitted two-language choices, seven issued majors and the official 150 minutes', async () => {
   const required = [1, 2, 3, 4, 5];
   for (const kind of ['annual', 'mix'] as const) {
     const timed = selection(kind, 'practice');
-    for (const first of [7, 8, 9]) for (const second of [10, 12, 13]) {
+    for (const first of [6, 7, 8, 9]) for (const second of [10, 11, 12, 13]) {
       const expected = [...required, first, second];
       const config = { ...timed, selectedQuestionRefs: [...expected].reverse().map(ref) };
       const prepared = selectQuestions(bundle, config, items => items);
       assert.deepEqual(prepared.questions.map(question => Number(question.origin.sourceRefs[0].locator.questionNumber)), expected);
       assert.equal(prepared.exam.timeLimitSeconds, 9000);
     }
-    for (const invalid of [[1,2,3,4,6,7,10], [1,2,3,4,5,7,8], [1,2,3,4,5,10,12], [1,2,3,4,5,7], [1,2,3,4,5,7,11], [1,2,3,4,5,6,10]]) {
+    for (const invalid of [[1,2,3,4,6,7,10], [1,2,3,4,5,7,8], [1,2,3,4,5,10,12], [1,2,3,4,5,7]]) {
       assert.throws(() => selectQuestions(bundle, { ...timed, selectedQuestionRefs: invalid.map(ref) }), { code: 'QUESTION_SELECTION' });
     }
     const config = { ...timed, selectedQuestionRefs: [...required, 7, 13].map(ref) };

@@ -4,7 +4,7 @@
 
 ## 対象と対応条件
 
-本システムでは、収録した公式公開問題・大問3153件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2560問、旧午後404大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
+本システムでは、収録した公式公開問題・大問3155件すべてに、原問題とは別の改変済み基準問題と登録生成器を一対一で用意する。科目A140問、科目B49問、旧午前2560問、旧午後406大問をそれぞれの問題集に対応したランダムミックスの候補にする。2025年度科目B問6は第三者のJIS文言の利用条件が未確認であり、原問題・生成版とも対象外とする。非公開問題を含めた全FE問題という意味ではない。
 
 年度別オリジナルは冊子順に固定版を表示する。再録版は公式本文・図・数値・正答を維持し、固定改変版は変更内容と原資料を表示する。生成版ではその学習対象と媒体の形式を基に、文章を文章、表を表、図を作図、疑似言語を空欄付きコードとして構造化する。問いの方向・正誤条件・解答対象・選択肢の役割と数は固定する。知識問題では用語・対象・状況、計算問題では数値・条件、アルゴリズムでは引数・添字・処理条件、長文では規則・状況を変数とする。本文・図・選択肢・正答・独自解説は同じ入力から確定する。選択肢の並べ替えだけで生成対応とは扱わない。
 
@@ -2613,10 +2613,12 @@
 | [旧午後問3 p.9](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=9) | generator-source-2008h20h-fe-pm-3@3.2.0 | 差分・増分バックアップと復旧時間。更新領域・バックアップ速度・テープ交換時間：0〜3（0） | 文章・図／16択・5解答欄 |
 | [旧午後問4 p.12](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=12) | generator-source-2008h20h-fe-pm-4@3.2.0 | 単方向リストの自己組織化探索。配列の開始添字・初期リスト・探索文字列：0〜3（0） | 画像・文章・コード・図・表／18択・5解答欄 |
 | [旧午後問5 p.16](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=16) | generator-source-2008h20h-fe-pm-5@3.2.0 | 販売集計のファイル・順位・構成比率。集計種別・ランキング指標・追加集計項目と条件：0〜3（0） | 文章・図／23択・8解答欄 |
+| [旧午後問6 p.22](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=22) | generator-source-2008h20h-fe-pm-6@3.7.0 | C：文書から参考資料名を抽出し参照番号に置換する。囲み文字・参照番号の初期値・参考資料名の容量：0〜3（0） | 文章・図・コード／20択・4解答欄 |
 | [旧午後問7 p.25](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=25) | generator-source-2008h20h-fe-pm-7@3.7.0 | COBOL：複数選択式アンケートのイベント別集計。選択上限・イベント構成・有効票の加算点：0〜3（0） | 文章・図・コード／14択・4解答欄 |
 | [旧午後問8 p.29](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=29) | generator-source-2008h20h-fe-pm-8@3.7.0 | Java：電気ポットの状態遷移と例外処理。加熱を許す最少水量・呼出し時の水量・警告：0〜3（0） | 文章・図・コード／20択・4解答欄 |
 | [旧午後問9 p.32](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=32) | generator-source-2008h20h-fe-pm-9@3.7.0 | CASL II：文字列から単語を切り出し管理テーブルに格納する。終了文字・表要素の予約語数・文字列と開始アドレス：0〜3（0） | 画像・文章・図・コード／18択・3解答欄 |
 | [旧午後問10 p.35](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=35) | generator-source-2008h20h-fe-pm-10@3.7.0 | C：整数・有限小数・循環小数から既約分数へ変換。位取りの基数と循環節：0〜3（0） | 文章・図・コード・表／27択・6解答欄 |
+| [旧午後問11 p.39](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=39) | generator-source-2008h20h-fe-pm-11@3.7.0 | COBOL：比例代表の議席配分。各党の得票と議席定数：0〜3（0） | 文章・図・コード／18択・6解答欄 |
 | [旧午後問12 p.45](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=45) | generator-source-2008h20h-fe-pm-12@3.7.0 | Java：インタフェースによるプロパティ・タグ形式の出力。キーと値の配列順・タグ形式・テスト対象：0〜3（0） | 文章・図・コード／23択・8解答欄 |
 | [旧午後問13 p.50](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=50) | generator-source-2008h20h-fe-pm-13@3.7.0 | CASL II：数字列から最大・最小・平均を集計して出力。入出力の基数とシフト量・入力ファイル：0〜3（0） | 画像・文章・図・コード／28択・6解答欄 |
 
@@ -4502,6 +4504,7 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | legacy-2008-spring-pm-5-interim-records | 0：0〜0 | 問題集が所有する有限入力1組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-5-interim-records」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-5-sale-flow | 0：0〜0 | 問題集が所有する有限入力1組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-5-sale-flow」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-5-sale-extension | 0：0〜0 | 問題集が所有する有限入力1組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-5-sale-extension」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2008-spring-pm-6-example | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-6-example」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-7-record | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-7-record」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-7-output | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-7-output」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-7-changes | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-7-changes」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
@@ -4509,6 +4512,10 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | legacy-2008-spring-pm-8-result | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-8-result」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-9-execution | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-9-execution」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-10-fraction-digits | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-10-fraction-digits」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2008-spring-pm-11-example | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-11-example」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2008-spring-pm-11-input | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-11-input」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2008-spring-pm-11-print | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-11-print」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
+| legacy-2008-spring-pm-11-changes | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-11-changes」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-12-test1-output | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-12-test1-output」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-12-entry-format | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-12-entry-format」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
 | legacy-2008-spring-pm-12-test2-output | 0：0〜3 | 問題集が所有する有限入力4組。位置ごとの値と描画条件の全対応は後掲の「legacy-2008-spring-pm-12-test2-output」を参照。未登録の値・相関条件を満たさない組は拒否する。 |
@@ -19554,6 +19561,19 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 
 </details>
 
+### legacy-2008-spring-pm-6-example
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 元の文書の例 The program language includes C, COBOL, Java, etc\Computer Journal\. The feature of the Java language has been to have taken the idea of object-oriented\Java Report\. In other languages, the idea of object-oriented is being taken\Computer Journal\. 処理後の文書の例 The program language includes C, COBOL, Java, etc[1]. The feature of the Java language has been to have taken the idea of object-oriented[2]. In other languages, the idea of object-oriented is being taken[1].  References [1] Computer Journal [2] Java Report |
+| `[1]` | 元の文書の例 The switch accepts several media types&#124;Port Manual&#124;. Before installation, read the layout&#124;Setup Notes&#124;. For the port limits, see the first guide&#124;Port Manual&#124;. 処理後の文書の例 The switch accepts several media types[3]. Before installation, read the layout[4]. For the port limits, see the first guide[3].  References [3] Port Manual [4] Setup Notes |
+| `[2]` | 元の文書の例 The device starts in its idle state~State Guide~. Review the examples~Test Ledger~ and return to the initial state~State Guide~. A diagram is supplied~Wiring Notes~. 処理後の文書の例 The device starts in its idle state[5]. Review the examples[6] and return to the initial state[5]. A diagram is supplied[7].  References [5] State Guide [6] Test Ledger [7] Wiring Notes |
+| `[3]` | 元の文書の例 The team prepared three summaries^Project Index^. This procedure follows the record layout^File Guide^. Run the same check again^Project Index^. 処理後の文書の例 The team prepared three summaries[7]. This procedure follows the record layout[8]. Run the same check again[7].  References [7] Project Index [8] File Guide |
+
+</details>
+
 ### legacy-2008-spring-pm-7-record
 
 <details><summary>許可する4組と描画条件</summary>
@@ -19642,6 +19662,58 @@ renderer-source-figures@1.0.0はsource_figureのprofileとvaluesだけを受け�
 | `[1]` | 8進数の小数。小数点の後の1は循環節を除く小数部，25が循環節で，同じ25を繰り返す。 |
 | `[2]` | 6進数の小数。小数点の後の4は循環節を除く小数部，13が循環節で，同じ13を繰り返す。 |
 | `[3]` | 9進数の小数。小数点の後の3は循環節を除く小数部，18が循環節で，同じ18を繰り返す。 |
+
+</details>
+
+### legacy-2008-spring-pm-11-example
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 議席定数15。各欄はA～D党順。括弧内は当選順。得票数｜1,000｜550｜350｜100。÷1｜1,000（1）｜550（2）｜350（4）｜100。÷2｜500（3）｜275（6）｜175（10）｜50。÷3｜333（5）｜183（9）｜116（15）｜33。÷4｜250（7）｜137（13）｜87｜25。÷5｜200（8）｜110｜70｜。÷6｜166（11）｜91｜｜。÷7｜142（12）｜｜｜。÷8｜125（14）｜｜｜。÷9｜111｜｜｜。獲得議席数｜8｜4｜3｜0 |
+| `[1]` | 議席定数12。各欄はA～D党順。括弧内は当選順。得票数｜820｜630｜470｜110。÷1｜820（1）｜630（2）｜470（3）｜110。÷2｜410（4）｜315（5）｜235（7）｜。÷3｜273（6）｜210（8）｜156（12）｜。÷4｜205（9）｜157（11）｜117｜。÷5｜164（10）｜126｜｜。÷6｜136｜｜｜。獲得議席数｜5｜4｜3｜0 |
+| `[2]` | 議席定数10。各欄はA～D党順。括弧内は当選順。得票数｜645｜645｜380｜225。÷1｜645（1）｜645（2）｜380（3）｜225（6）。÷2｜322（4）｜322（5）｜190（9）｜112。÷3｜215（7）｜215（8）｜126｜。÷4｜161（10）｜161｜｜。÷5｜129｜｜｜。獲得議席数｜4｜3｜2｜1 |
+| `[3]` | 議席定数16。各欄はA～D党順。括弧内は当選順。得票数｜982｜682｜498｜295。÷1｜982（1）｜682（2）｜498（3）｜295（7）。÷2｜491（4）｜341（5）｜249（8）｜147（15）。÷3｜327（6）｜227（10）｜166（13）｜98。÷4｜245（9）｜170（12）｜124｜。÷5｜196（11）｜136｜｜。÷6｜163（14）｜｜｜。÷7｜140（16）｜｜｜。÷8｜122｜｜｜。獲得議席数｜7｜4｜3｜2 |
+
+</details>
+
+### legacy-2008-spring-pm-11-input
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 得票ファイルは政党ごとに1件。政党名20けた、得票数10けた。 |
+| `[1]` | 得票ファイルは政党ごとに1件。政党名20けた、得票数10けた。 |
+| `[2]` | 得票ファイルは政党ごとに1件。政党名20けた、得票数10けた。 |
+| `[3]` | 得票ファイルは政党ごとに1件。政党名20けた、得票数10けた。 |
+
+</details>
+
+### legacy-2008-spring-pm-11-print
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 見出しは政党名と獲得議席数。印字欄は党名20文字・5文字の間隔・3桁の議席数。 |
+| `[1]` | 見出しは政党名と獲得議席数。印字欄は党名20文字・5文字の間隔・3桁の議席数。 |
+| `[2]` | 見出しは政党名と獲得議席数。印字欄は党名20文字・5文字の間隔・3桁の議席数。 |
+| `[3]` | 見出しは政党名と獲得議席数。印字欄は党名20文字・5文字の間隔・3桁の議席数。 |
+
+</details>
+
+### legacy-2008-spring-pm-11-changes
+
+<details><summary>許可する4組と描画条件</summary>
+
+| values（順序付き） | 対応する描画条件 |
+| --- | --- |
+| `[0]` | 行25～26に作業域、eにSET-BREAK、fにCHECK-EQUAL、行81の後に2段落。SET-BREAKで同値の先頭順位と件数を記録し、CHECK-EQUALで未配分の同数順位を数える。 |
+| `[1]` | 行25～26に作業域、eにSET-BREAK、fにCHECK-EQUAL、行81の後に2段落。SET-BREAKで同値の先頭順位と件数を記録し、CHECK-EQUALで未配分の同数順位を数える。 |
+| `[2]` | 行25～26に作業域、eにSET-BREAK、fにCHECK-EQUAL、行81の後に2段落。SET-BREAKで同値の先頭順位と件数を記録し、CHECK-EQUALで未配分の同数順位を数える。 |
+| `[3]` | 行25～26に作業域、eにSET-BREAK、fにCHECK-EQUAL、行81の後に2段落。SET-BREAKで同値の先頭順位と件数を記録し、CHECK-EQUALで未配分の同数順位を数える。 |
 
 </details>
 

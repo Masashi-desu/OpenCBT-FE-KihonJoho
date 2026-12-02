@@ -621,6 +621,7 @@ WARPに保存されたIPA公式の問題冊子と解答例を照合した。公�
 - 問6は、`fgetc`の戻り値を格納する`char`の符号が指定されず、符号なしの環境ではEOFを検出できないため保留する。関連する処理系依存は[WG14の公開文書 N1624](https://www.open-std.org/jtc1/sc22/WG14/www/docs/n1624.pdf)を参照した。
 - 問11は、原冊子の範囲に含まれる999議席の場合、3桁の`SEAT-CNT`が公式条件の「議席数より大きい」を満たさないため保留する。2政党・999議席では、999件の代わりに1,998件が読み込まれることをGnuCOBOLで再現した。[IBMのPICTURE規則](https://www.ibm.com/docs/en/cobol-zos/6.5.0?topic=clause-symbols-used-in-picture)と[PERFORM VARYING仕様](https://www.ibm.com/docs/en/cobol-aix/5.1.0?topic=statement-perform-varying-phrase)を参照した。
 - 公開対象は11大問・56解答欄。CASL II付属資料p.57は解答に必要な命令とFRの注記までを抜粋し、JIS X 0201文字の符号表の節は配布対象から除いた。出典と抜粋の改変表示は当該資料に付す。
+- 問6・問11の教材編集版を追補し、この問題集の収録は13大問・66解答欄です。 [問6の原資料（p.22）](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=22) [問11の原資料（p.39）](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf#page=39) [公式解答例](https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_ans.pdf#page=1)
 
 ### 第3段階 S3-037 2007年度秋期・旧午前
 

@@ -1,0 +1,30 @@
+{
+  "collectionId": "2008h20h-fe-pm",
+  "number": 6,
+  "checkedOn": "2026-12-02",
+  "pages": [
+    22,
+    23,
+    24
+  ],
+  "answerPage": 1,
+  "answer": [
+    "エ",
+    "イ",
+    "エ",
+    "ア"
+  ],
+  "paperSHA256": "53ba34d2dc4365725bef8a73ba2d8e05ce353eafecf09506efd36c106f5be550",
+  "answersSHA256": "917aaaab3ac6b1ed51234e8c102cde08da64bcb86a21ecacc64004e2abd84c4f",
+  "sources": {
+    "questions.pdf": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_qs.pdf",
+    "answers.pdf": "https://warp.ndl.go.jp/20200719/20200713151058/http:/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20_1/2008h20h_fe_pm_ans.pdf",
+    "archive-list-frame.html": "https://warp.ndl.go.jp/20200719/20200713151058/www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2008h20.html",
+    "faq.html": "https://www.ipa.go.jp/shiken/faq.html",
+    "siteinfo.html": "https://www.ipa.go.jp/siteinfo.html",
+    "warp-help.html": "https://warp.ndl.go.jp/info/help#section5-4",
+    "C99": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1256.pdf"
+  },
+  "rightsBoundary": "IPAのCプログラムと具体的な文字列置換の実行図・解答群を教材として組版。元の例は冊子内の短い例文、表示図は文字データから独自描画する。空欄外の読取り変数をintにし、終端・入出力の成立条件と境界検査を明示した。",
+  "reviewNotes": "問題p.22～24と公式解答p.1、C99 TC3 7.19.7.1。名前を囲む記号は対で現れ、名前に改行なし、原点は1～50個・最大255文字（名前0個の文書でも動作）。外側でEOF比較までintを維持。signed/unsignedの両既定charで、表示のCと独立の置換器を照合。"
+}

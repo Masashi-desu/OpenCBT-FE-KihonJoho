@@ -1,7 +1,7 @@
 {
   "schemaVersion": "3.0.0",
   "id": "catalog-fe-public",
-  "revision": 178,
+  "revision": 180,
   "scope": "distribution",
   "withdrawals": [
     {
@@ -620,6 +620,16 @@
         "path": "sources/pack-c89ee97287e99f180410538f018c6f21e2684c01c657d942960a68109a348fee.json",
         "sha256": "c89ee97287e99f180410538f018c6f21e2684c01c657d942960a68109a348fee",
         "recordCount": 2
+      },
+      {
+        "path": "sources/pack-a153a9e732f637e9f6f8dd426423a1b54b0f7fd0c82884cc37ce1c5e37c63ef5.json",
+        "sha256": "a153a9e732f637e9f6f8dd426423a1b54b0f7fd0c82884cc37ce1c5e37c63ef5",
+        "recordCount": 2
+      },
+      {
+        "path": "sources/pack-1163f9d555732c6aadaf6993141a37668de7c0d658895fa68179f410f7f0e0a2.json",
+        "sha256": "1163f9d555732c6aadaf6993141a37668de7c0d658895fa68179f410f7f0e0a2",
+        "recordCount": 2
       }
     ],
     "rights": [
@@ -1166,6 +1176,16 @@
       {
         "path": "rights/pack-b6d8cc2205846516eafc72302b376abc89b2d75c2300c9915869a99971072ce0.json",
         "sha256": "b6d8cc2205846516eafc72302b376abc89b2d75c2300c9915869a99971072ce0",
+        "recordCount": 1
+      },
+      {
+        "path": "rights/pack-b7b0431d63e1a109f3aa92b687ffe55d6a9947df63b850b3f81e722a8de2ff19.json",
+        "sha256": "b7b0431d63e1a109f3aa92b687ffe55d6a9947df63b850b3f81e722a8de2ff19",
+        "recordCount": 1
+      },
+      {
+        "path": "rights/pack-9056839415ec68b2689a0962ef716a8fc5d190fc20a9420abcc573f9afeb6951.json",
+        "sha256": "9056839415ec68b2689a0962ef716a8fc5d190fc20a9420abcc573f9afeb6951",
         "recordCount": 1
       }
     ],
@@ -2711,12 +2731,22 @@
         "path": "questions/pack-a075ed2d3c86f831f042dada25ffcf63b4dc2aedd311761e2689251b4830dc52.json",
         "sha256": "a075ed2d3c86f831f042dada25ffcf63b4dc2aedd311761e2689251b4830dc52",
         "recordCount": 2
+      },
+      {
+        "path": "questions/pack-7daf2cd3a999e4afbade697f62ed7fdd4e60e83fbcd54825b2c4629715bee5fc.json",
+        "sha256": "7daf2cd3a999e4afbade697f62ed7fdd4e60e83fbcd54825b2c4629715bee5fc",
+        "recordCount": 2
+      },
+      {
+        "path": "questions/pack-8a6687a2bfc7104d43ce0b8bbddcd0448efe64728f748d9a02fbf273a4ba16e2.json",
+        "sha256": "8a6687a2bfc7104d43ce0b8bbddcd0448efe64728f748d9a02fbf273a4ba16e2",
+        "recordCount": 2
       }
     ],
     "sets": [
       {
-        "path": "sets/pack-c1e36b655012e019fb1ff98196765b8441894e1c522469e2d2425283472fadf6.json",
-        "sha256": "c1e36b655012e019fb1ff98196765b8441894e1c522469e2d2425283472fadf6",
+        "path": "sets/pack-80e514a42b7c74d63453aafd05f9b7dec68ed289e1d14c1ce1c7aa4750a7370d.json",
+        "sha256": "80e514a42b7c74d63453aafd05f9b7dec68ed289e1d14c1ce1c7aa4750a7370d",
         "recordCount": 37
       },
       {
@@ -2875,8 +2905,8 @@
         "recordCount": 1
       },
       {
-        "path": "sets/pack-91d791f444d14a75745b65a3286f04b9b158c2413ff5c01b3326cb509c68380a.json",
-        "sha256": "91d791f444d14a75745b65a3286f04b9b158c2413ff5c01b3326cb509c68380a",
+        "path": "sets/pack-0da008c216beb58a8c94392cbb7c2c98b6ad296579b2b45dfd602f02b383dcef.json",
+        "sha256": "0da008c216beb58a8c94392cbb7c2c98b6ad296579b2b45dfd602f02b383dcef",
         "recordCount": 2
       },
       {
@@ -3127,8 +3157,8 @@
         "recordCount": 2
       },
       {
-        "path": "exams/pack-3b6431d87482f0832b8ed3ac31f0473d4192c1e203b49362ad2083e9f03dce72.json",
-        "sha256": "3b6431d87482f0832b8ed3ac31f0473d4192c1e203b49362ad2083e9f03dce72",
+        "path": "exams/pack-6dcd34d7d05647a4d3bbe4a41e45dda1ffd94b2008e7bcc8c53e1976f7d65d15.json",
+        "sha256": "6dcd34d7d05647a4d3bbe4a41e45dda1ffd94b2008e7bcc8c53e1976f7d65d15",
         "recordCount": 4
       },
       {
@@ -3936,6 +3966,16 @@
       {
         "path": "templates/pack-08d44a4036026d44ee9f540bea0fa2dd816a3d754291471492ba4be607c68575.json",
         "sha256": "08d44a4036026d44ee9f540bea0fa2dd816a3d754291471492ba4be607c68575",
+        "recordCount": 1
+      },
+      {
+        "path": "templates/pack-5af33f85012714952d43a557d6f46af2cba02f86f676b2e3f5742467912f5356.json",
+        "sha256": "5af33f85012714952d43a557d6f46af2cba02f86f676b2e3f5742467912f5356",
+        "recordCount": 1
+      },
+      {
+        "path": "templates/pack-24779ec30efe16e669fff7cf2da4c3f88415520863c4338aa3a83b94f037c039.json",
+        "sha256": "24779ec30efe16e669fff7cf2da4c3f88415520863c4338aa3a83b94f037c039",
         "recordCount": 1
       }
     ]
