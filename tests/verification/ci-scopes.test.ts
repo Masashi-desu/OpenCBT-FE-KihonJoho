@@ -318,12 +318,33 @@ test('a deletion retains the old owner and multiple changed booklets are selecte
 });
 test('strict pool append scopes only new references while preserving every old value, binding, order and revision', () => {
     const a = fixture();
-    a.records.sets = [{ id: 'set-shared', revision: 1, subject: 'B', questionRefs: [{ questionId: 'one', revision: 1 }] }] as any;
+    a.records.questions.push(question('three', 2017, '春期'));
+    const ref = (questionId: string) => ({ questionId, revision: 1 });
+    const binding = (questionId: string) => ({ questionRef: ref(questionId), templateRef: { id: 'template-' + questionId, revision: 1 } });
+    a.records.sets = [{
+        id: 'set-shared', revision: 1, subject: 'B', questionRefs: [ref('one')], generationBindings: [binding('one')],
+    }];
     const b = structuredClone(a);
     b.records.sets[0].revision = 2;
-    b.records.sets[0].questionRefs.push({ questionId: 'two', revision: 1 });
-    const result = compareDistribution(own(a), own(b));
-    assert.deepEqual(result.scopes, ['2017-spring-pm']);
+    b.records.sets[0].questionRefs.push(ref('two'));
+    b.records.sets[0].generationBindings.push(binding('two'));
+    assert.deepEqual(compareDistribution(own(a), own(b)).scopes, ['2017-spring-pm']);
+
+    const batched = structuredClone(b);
+    const pool = batched.records.sets[0];
+    pool.revision = 3;
+    pool.questionRefs.push(ref('three'));
+    pool.generationBindings.push(binding('three'));
+    assert.deepEqual(compareDistribution(own(a), own(batched)).scopes, ['2017-spring-pm']);
+
+    for (const revision of [1, 4]) {
+        const wrongRevision = structuredClone(batched);
+        wrongRevision.records.sets[0].revision = revision;
+        assert.deepEqual(compareDistribution(own(a), own(wrongRevision)).scopes, ['2016-autumn-pm', '2017-spring-pm']);
+    }
+    const changedBinding = structuredClone(batched);
+    changedBinding.records.sets[0].generationBindings[0].templateRef.revision++;
+    assert.deepEqual(compareDistribution(own(a), own(changedBinding)).scopes, ['2016-autumn-pm', '2017-spring-pm']);
     const wrong = structuredClone(b);
     wrong.records.sets[0].questionRefs.reverse();
     assert.deepEqual(compareDistribution(own(a), own(wrong)).scopes, ['2016-autumn-pm', '2017-spring-pm']);

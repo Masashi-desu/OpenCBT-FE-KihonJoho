@@ -146,13 +146,15 @@ export function compareDistribution(before, after) {
 }
 /** A logical pool append retains every previous reference/binding and other
  * field. Global pool-contract tests still execute; only new families require
- * repeated exhaustive generation work. Any edit/reorder/removal widens again. */
+ * repeated exhaustive generation work. A batch may include one revision
+ * per appended reference. Any edit, reorder or removal widens the selection. */
 export function appendedSetScopes(before, after, ownership) {
     const fields = r => Object.fromEntries(Object.entries(r).filter(([k]) => !['revision', 'questionRefs', 'generationBindings'].includes(k)));
-    if (stable(fields(before)) !== stable(fields(after)) || after.revision !== before.revision + 1)
+    if (stable(fields(before)) !== stable(fields(after)) || !Number.isSafeInteger(before.revision) || !Number.isSafeInteger(after.revision))
         return null;
-    const a = before.questionRefs, b = after.questionRefs;
-    if (!Array.isArray(a) || !Array.isArray(b) || b.length <= a.length || stable(b.slice(0, a.length)) !== stable(a) || new Set(b.map(stable)).size !== b.length)
+    const a = before.questionRefs, b = after.questionRefs, revisions = after.revision - before.revision;
+    if (!Array.isArray(a) || !Array.isArray(b) || revisions < 1 || revisions > b.length - a.length ||
+        stable(b.slice(0, a.length)) !== stable(a) || new Set(b.map(stable)).size !== b.length)
         return null;
     const added = b.slice(a.length), addedIDs = new Set(added.map(ref => ref.questionId));
     const oldBindings = before.generationBindings, bindings = after.generationBindings;
