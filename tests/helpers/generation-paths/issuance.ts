@@ -48,7 +48,7 @@ const twoLanguageSectionPapers = new Set(["2008-autumn-pm", "2008-spring-pm", "2
 
 const afternoonAdmissions = new Map(declarations.collections
   .filter(collection => collection.collectionId.endsWith("-pm"))
-  .map(collection => [inventoryCollectionIdentity(collection.collectionId).scope, collection.excluded.map(row => row.number)]));
+  .map(collection => [inventoryCollectionIdentity(collection.collectionId).scope, collection.excluded.map((row: { number: number }) => row.number)]));
 
 export function afternoonPaperSelection(scope: string, excluded: readonly number[] = afternoonAdmissions.get(scope) ?? []) {
   const twoLanguageSections = twoLanguageSectionPapers.has(scope);
